@@ -687,20 +687,60 @@ final class ModuleController
             return $this->back('connection', 'error', T::__('Not found.'));
         }
         try {
-            $this->client($site)->register(SiteBase::of($site));
+            $moved = $this->client($site)->register(SiteBase::of($site));
         } catch (ApiError $e) {
             return $this->back('connection', 'error', T::f('Connecting failed: %s', $e->getMessage()), ['site' => $site->getIdentifier()]);
         }
-        return $this->back('connection', 'success', T::__('This site is connected with Qwissit.'), ['site' => $site->getIdentifier()]);
+        return $this->back('connection', 'success', T::__('This site is connected with Qwissit.')
+            . ($moved > 0 ? ' ' . T::n('%d running licence of this site is back.', '%d running licences of this site are back.', $moved) : ''), ['site' => $site->getIdentifier()]);
     }
 
+    /**
+     * Disconnect, after a dialog: Qwissit deletes the data of all learners of this site; results saved here stay,
+     * running licences come back when the site connects again (transfer code).
+     */
     private function disconnect(): ResponseInterface
     {
         $site = $this->site();
-        if ($site !== null) {
-            $this->client($site)->disconnect();
+        if ($site === null) {
+            return $this->back('connection', 'error', T::__('Not found.'));
         }
-        return $this->back('connection', 'success', T::__('The connection was removed. Results on this site stay.'), ['site' => $site ? $site->getIdentifier() : '']);
+        $sid = ['site' => $site->getIdentifier()];
+        $client = $this->client($site);
+        if (empty(((array)$this->request->getParsedBody())['confirm'])) {
+            $running = 0;
+            try {
+                foreach ($client->request('GET', '/lms/v1/licenses?lang=' . rawurlencode(T::lang()))['licenses'] ?? [] as $licence) {
+                    $running += ($licence['status'] ?? '') === 'active' ? 1 : 0;
+                }
+            } catch (ApiError $e) {
+                // the dialog says it without a number
+            }
+            $text = '<p>' . $this->e(T::__('Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.')) . '</p><p>'
+                . $this->e($running > 0
+                    ? T::n('%d licence of this site is running. It is kept: when this site connects again, it comes back.', '%d licences of this site are running. They are kept: when this site connects again, they come back.', $running)
+                    : T::__('Licences of this site are kept: when this site connects again, running ones come back.')) . '</p>';
+            return $this->page('connection', $this->dialog(T::__('Disconnect from Qwissit?'), $text,
+                $this->button('disconnect', T::__('Disconnect and delete'), $sid + ['confirm' => 1], 'btn btn-danger'), $sid) . $this->connectionPage());
+        }
+        try {
+            $done = $client->disconnect();
+        } catch (ApiError $e) {
+            $text = $e->codeName === 'site_blocked' ? self::blockedText() : T::f('Qwissit could not delete the data, so the site stays connected: %s', $e->getMessage());
+            return $this->back('connection', 'error', $text, $sid);
+        }
+        return $this->back('connection', 'success', T::__('The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.')
+            . ' ' . T::n('%d round was deleted.', '%d rounds were deleted.', $done['attempts']), $sid);
+    }
+
+    /** A dialog over the page: title, text, the button that does it, and Cancel (back to the page, nothing changes). */
+    private function dialog(string $title, string $html, string $button, array $sid): string
+    {
+        // open in the page; backend.js makes it modal (top layer: above the module, whose body contains its own layout)
+        return '<dialog class="qw-dialog" open aria-labelledby="qwissit-dialog-title"><div class="qw-card">'
+            . '<h2 id="qwissit-dialog-title">' . $this->e($title) . '</h2>' . $html
+            . '<div class="qw-row">' . $button . '<a class="btn btn-default" autofocus href="' . $this->e($this->url(['action' => 'connection'] + $sid)) . '">' . $this->e(T::__('Cancel')) . '</a></div>'
+            . '</div></dialog>';
     }
 
     private function display(): ResponseInterface
@@ -747,15 +787,50 @@ final class ModuleController
             return $this->back('connection', 'error', T::__('Not found.'));
         }
         $client = $this->client($site);
-        $key = trim((string)(((array)$this->request->getParsedBody())['key'] ?? ''));
+        $sid = ['site' => $site->getIdentifier()];
+        $post = (array)$this->request->getParsedBody();
+        $key = trim((string)($post['key'] ?? ''));
         try {
+            if (empty($post['confirm'])) {
+                // First ask what the key would do: a key for a set with a running licence extends it, after a dialog.
+                $answer = $client->request('POST', '/lms/v1/license/redeem', ['key' => $key, 'check' => true]);
+                $check = is_array($answer['check'] ?? null) ? $answer['check'] : null;
+                if ($check !== null && !empty($check['extends'])) {
+                    return $this->page('connection', $this->extendDialog($client, $check, $key, $sid) . $this->connectionPage());
+                }
+                if ($check === null) {
+                    // Qwissit from before the check redeemed it straight away
+                    $this->licenceChanged($client);
+                    return $this->back('connection', 'success', T::__('The licence is active.'), $sid);
+                }
+            }
             $client->request('POST', '/lms/v1/license/redeem', ['key' => $key]);
         } catch (ApiError $e) {
-            $text = $e->codeName === 'key_moodle_only' ? T::__('This key is valid for Moodle only.') : T::f('The key could not be redeemed: %s', $e->getMessage());
-            return $this->back('connection', 'error', $text, ['site' => $site->getIdentifier()]);
+            $text = $e->codeName === 'key_moodle_only' ? T::__('This key is valid for Moodle only.')
+                : ($e->codeName === 'key_redeemed' ? T::__('This key is redeemed on this site already.') : T::f('The key could not be redeemed: %s', $e->getMessage()));
+            return $this->back('connection', 'error', $text, $sid);
         }
         $this->licenceChanged($client);
         return $this->back('connection', 'success', T::__('The licence is active.'), ['site' => $site->getIdentifier()]);
+    }
+
+    private function extendDialog(Client $client, array $check, string $key, array $sid): string
+    {
+        try {
+            $set = Client::findSet($client->catalog(T::lang()), (int)$check['set']);
+        } catch (ApiError $e) {
+            $set = null;
+        }
+        $months = (int)($check['months'] ?? 0);
+        $text = '<p>' . $this->e(T::f(
+            'This key is for %1$s, %2$s. The licence for this set runs until %3$s. Redeemed, the key extends it until %4$s; one licence stays.',
+            $set ? (string)$set['name'] : '#' . (int)$check['set'],
+            $months > 0 ? T::n('%d month', '%d months', $months) : '–',
+            $this->date((int)strtotime((string)$check['current_until'])),
+            $this->date((int)strtotime((string)$check['until']))
+        )) . '</p>';
+        return $this->dialog(T::__('Extend the licence?'), $text,
+            $this->button('redeem', T::__('Redeem and extend'), $sid + ['key' => $key, 'confirm' => 1], 'btn btn-primary'), $sid);
     }
 
     /**

@@ -21,7 +21,10 @@ final class BackendPage
     {
         $template = GeneralUtility::makeInstance(ModuleTemplateFactory::class)->create($request);
         $template->setTitle($title);
-        GeneralUtility::makeInstance(PageRenderer::class)->addCssFile('EXT:qwissit/Resources/Public/Css/backend.css');
+        $renderer = GeneralUtility::makeInstance(PageRenderer::class);
+        $renderer->addCssFile('EXT:qwissit/Resources/Public/Css/backend.css');
+        // a plain file (no module system): the same in v11 (RequireJS) and v12+ (import maps), allowed by the backend CSP
+        $renderer->addJsFile('EXT:qwissit/Resources/Public/JavaScript/backend.js');
         if (Typo3Version::atLeast(12)) {
             $template->assign('content', $html);
             return $template->renderResponse('Module');

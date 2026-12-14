@@ -395,9 +395,33 @@
 				<source>This site is connected with Qwissit.</source>
 				<target state="translated">Ce site est connecté à Qwissit.</target>
 			</trans-unit>
-			<trans-unit id="The connection was removed. Results on this site stay." resname="The connection was removed. Results on this site stay.">
-				<source>The connection was removed. Results on this site stay.</source>
-				<target state="translated">La connexion a été supprimée. Les résultats de ce site sont conservés.</target>
+			<trans-unit id="Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay." resname="Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.">
+				<source>Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.</source>
+				<target state="translated">Qwissit supprime les données de toutes les personnes qui apprennent sur ce site : leurs manches et leur progression. C’est irréversible. Les résultats enregistrés sur ce site web restent.</target>
+			</trans-unit>
+			<trans-unit id="Licences of this site are kept: when this site connects again, running ones come back." resname="Licences of this site are kept: when this site connects again, running ones come back.">
+				<source>Licences of this site are kept: when this site connects again, running ones come back.</source>
+				<target state="translated">Les licences de ce site sont conservées : quand le site se reconnecte, celles en cours reviennent.</target>
+			</trans-unit>
+			<trans-unit id="Disconnect from Qwissit?" resname="Disconnect from Qwissit?">
+				<source>Disconnect from Qwissit?</source>
+				<target state="translated">Se déconnecter de Qwissit ?</target>
+			</trans-unit>
+			<trans-unit id="Disconnect and delete" resname="Disconnect and delete">
+				<source>Disconnect and delete</source>
+				<target state="translated">Déconnecter et supprimer</target>
+			</trans-unit>
+			<trans-unit id="Qwissit could not delete the data, so the site stays connected: %s" resname="Qwissit could not delete the data, so the site stays connected: %s">
+				<source>Qwissit could not delete the data, so the site stays connected: %s</source>
+				<target state="translated">Qwissit n’a pas pu supprimer les données, le site reste donc connecté : %s</target>
+			</trans-unit>
+			<trans-unit id="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay." resname="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.">
+				<source>The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.</source>
+				<target state="translated">La connexion a été supprimée. Qwissit a supprimé les données des personnes qui apprennent sur ce site. Les résultats de ce site restent.</target>
+			</trans-unit>
+			<trans-unit id="Cancel" resname="Cancel">
+				<source>Cancel</source>
+				<target state="translated">Annuler</target>
 			</trans-unit>
 			<trans-unit id="Saved." resname="Saved.">
 				<source>Saved.</source>
@@ -407,17 +431,33 @@
 				<source>Thank you! Your suggestion has reached Qwissit. It should be available to choose within 3 working days.</source>
 				<target state="translated">Merci ! Ta proposition est bien arrivée chez Qwissit. Elle devrait être disponible dans la liste sous 3 jours ouvrables.</target>
 			</trans-unit>
+			<trans-unit id="The licence is active." resname="The licence is active.">
+				<source>The licence is active.</source>
+				<target state="translated">La licence est active.</target>
+			</trans-unit>
 			<trans-unit id="This key is valid for Moodle only." resname="This key is valid for Moodle only.">
 				<source>This key is valid for Moodle only.</source>
 				<target state="translated">Cette clé n’est valable que pour Moodle.</target>
+			</trans-unit>
+			<trans-unit id="This key is redeemed on this site already." resname="This key is redeemed on this site already.">
+				<source>This key is redeemed on this site already.</source>
+				<target state="translated">Cette clé est déjà utilisée sur ce site.</target>
 			</trans-unit>
 			<trans-unit id="The key could not be redeemed: %s" resname="The key could not be redeemed: %s">
 				<source>The key could not be redeemed: %s</source>
 				<target state="translated">La clé n’a pas pu être utilisée : %s</target>
 			</trans-unit>
-			<trans-unit id="The licence is active." resname="The licence is active.">
-				<source>The licence is active.</source>
-				<target state="translated">La licence est active.</target>
+			<trans-unit id="This key is for %1$s, %2$s. The licence for this set runs until %3$s. Redeemed, the key extends it until %4$s; one licence stays." resname="This key is for %1$s, %2$s. The licence for this set runs until %3$s. Redeemed, the key extends it until %4$s; one licence stays.">
+				<source>This key is for %1$s, %2$s. The licence for this set runs until %3$s. Redeemed, the key extends it until %4$s; one licence stays.</source>
+				<target state="translated">Cette clé est pour %1$s, %2$s. La licence de cette série court jusqu’au %3$s. Une fois utilisée, la clé la prolonge jusqu’au %4$s ; il reste une seule licence.</target>
+			</trans-unit>
+			<trans-unit id="Extend the licence?" resname="Extend the licence?">
+				<source>Extend the licence?</source>
+				<target state="translated">Prolonger la licence ?</target>
+			</trans-unit>
+			<trans-unit id="Redeem and extend" resname="Redeem and extend">
+				<source>Redeem and extend</source>
+				<target state="translated">Utiliser et prolonger</target>
 			</trans-unit>
 			<trans-unit id="The purchase page could not be opened: %s" resname="The purchase page could not be opened: %s">
 				<source>The purchase page could not be opened: %s</source>
@@ -806,6 +846,30 @@
 			<trans-unit id="%d months" resname="%d months">
 				<source>%d months</source>
 				<target state="translated">%d mois</target>
+			</trans-unit>
+			<trans-unit id="%d running licence of this site is back." resname="%d running licence of this site is back.">
+				<source>%d running licence of this site is back.</source>
+				<target state="translated">%d licence en cours de ce site est revenue.</target>
+			</trans-unit>
+			<trans-unit id="%d running licences of this site are back." resname="%d running licences of this site are back.">
+				<source>%d running licences of this site are back.</source>
+				<target state="translated">%d licences en cours de ce site sont revenues.</target>
+			</trans-unit>
+			<trans-unit id="%d licence of this site is running. It is kept: when this site connects again, it comes back." resname="%d licence of this site is running. It is kept: when this site connects again, it comes back.">
+				<source>%d licence of this site is running. It is kept: when this site connects again, it comes back.</source>
+				<target state="translated">%d licence de ce site est en cours. Elle est conservée : quand le site se reconnecte, elle revient.</target>
+			</trans-unit>
+			<trans-unit id="%d licences of this site are running. They are kept: when this site connects again, they come back." resname="%d licences of this site are running. They are kept: when this site connects again, they come back.">
+				<source>%d licences of this site are running. They are kept: when this site connects again, they come back.</source>
+				<target state="translated">%d licences de ce site sont en cours. Elles sont conservées : quand le site se reconnecte, elles reviennent.</target>
+			</trans-unit>
+			<trans-unit id="%d round was deleted." resname="%d round was deleted.">
+				<source>%d round was deleted.</source>
+				<target state="translated">%d manche a été supprimée.</target>
+			</trans-unit>
+			<trans-unit id="%d rounds were deleted." resname="%d rounds were deleted.">
+				<source>%d rounds were deleted.</source>
+				<target state="translated">%d manches ont été supprimées.</target>
 			</trans-unit>
 			<trans-unit id="%d result" resname="%d result">
 				<source>%d result</source>
