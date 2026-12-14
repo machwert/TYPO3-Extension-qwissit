@@ -6,6 +6,7 @@ namespace Makewert\Qwissit\Api;
 
 use Makewert\Qwissit\Compat\Typo3Version;
 use Makewert\Qwissit\Domain\Installation;
+use Makewert\Qwissit\Frontend\PageCache;
 use Makewert\Qwissit\Service\T;
 use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -95,6 +96,12 @@ final class Client
         return hash_hmac('sha256', 'u:' . $userId, $this->installation->salt());
     }
 
+    /** Pseudonym of a backend user who plays a preview without a frontend login (nothing of it is saved). */
+    public function learnerEditor(int $beUserId): string
+    {
+        return hash_hmac('sha256', 'e:' . $beUserId, $this->installation->salt());
+    }
+
     /** Pseudonym of a guest, from the random value of the guest cookie. */
     public function learnerGuest(string $random): string
     {
@@ -109,8 +116,21 @@ final class Client
             return $kept['data'];
         }
         $catalog = $this->request('GET', '/lms/v1/catalog?lang=' . rawurlencode($lang));
-        $this->installation->keep('catalog_' . $lang, $catalog);
+        $this->keepCatalog($lang, $catalog, $kept);
         return $catalog;
+    }
+
+    /**
+     * Keep a new catalogue. If a set runs otherwise than in the kept one (a licence ended or came, a free offer
+     * began or ended, without a step in the module), the pages with elements leave the page cache: they show the
+     * old state until then.
+     */
+    private function keepCatalog(string $lang, array $catalog, ?array $kept): void
+    {
+        $this->installation->keep('catalog_' . $lang, $catalog);
+        if ($kept !== null && is_array($kept['data'] ?? null) && PageCache::states($kept['data']) !== PageCache::states($catalog)) {
+            PageCache::flushElementPages();
+        }
     }
 
     /**
@@ -132,7 +152,7 @@ final class Client
         if ($this->isConnected()) {
             try {
                 $catalog = $this->request('GET', '/lms/v1/catalog?lang=' . rawurlencode($lang), null, true, self::ROUND_TIMEOUT);
-                $this->installation->keep('catalog_' . $lang, $catalog);
+                $this->keepCatalog($lang, $catalog, $kept);
                 return $catalog;
             } catch (ApiError $e) {
                 $this->installation->keep('wait_' . $lang, 1);

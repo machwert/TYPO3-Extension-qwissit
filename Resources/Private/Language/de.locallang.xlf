@@ -183,13 +183,17 @@
 				<source>Connect with Qwissit</source>
 				<target state="translated">Mit Qwissit verbinden</target>
 			</trans-unit>
-			<trans-unit id="Connection" resname="Connection">
-				<source>Connection</source>
-				<target state="translated">Verbindung</target>
+			<trans-unit id="Blocked by Qwissit" resname="Blocked by Qwissit">
+				<source>Blocked by Qwissit</source>
+				<target state="translated">Von Qwissit gesperrt</target>
 			</trans-unit>
 			<trans-unit id="Connected" resname="Connected">
 				<source>Connected</source>
 				<target state="translated">Verbunden</target>
+			</trans-unit>
+			<trans-unit id="Connection" resname="Connection">
+				<source>Connection</source>
+				<target state="translated">Verbindung</target>
 			</trans-unit>
 			<trans-unit id="since %s" resname="since %s">
 				<source>since %s</source>
@@ -271,6 +275,14 @@
 				<source>Suggest a set to us – for an exam, a subject or a curriculum. We usually create new sets within 3 working days; then you find it here in the choice.</source>
 				<target state="translated">Schlag uns ein Set vor – zu einer Prüfung, einem Fach oder einem Lehrplan. Neue Sets erstellen wir normalerweise innerhalb von 3 Werktagen; danach findest du es hier in der Auswahl.</target>
 			</trans-unit>
+			<trans-unit id="Get a licence" resname="Get a licence">
+				<source>Get a licence</source>
+				<target state="translated">Lizenz erwerben</target>
+			</trans-unit>
+			<trans-unit id="The purchase page of Qwissit opens in this window. Afterwards it leads back here." resname="The purchase page of Qwissit opens in this window. Afterwards it leads back here.">
+				<source>The purchase page of Qwissit opens in this window. Afterwards it leads back here.</source>
+				<target state="translated">Die Kaufseite von Qwissit öffnet sich in diesem Fenster. Danach führt sie hierher zurück.</target>
+			</trans-unit>
 			<trans-unit id="active" resname="active">
 				<source>active</source>
 				<target state="translated">aktiv</target>
@@ -286,10 +298,6 @@
 			<trans-unit id="Licences" resname="Licences">
 				<source>Licences</source>
 				<target state="translated">Lizenzen</target>
-			</trans-unit>
-			<trans-unit id="Get a licence" resname="Get a licence">
-				<source>Get a licence</source>
-				<target state="translated">Lizenz erwerben</target>
 			</trans-unit>
 			<trans-unit id="Renew" resname="Renew">
 				<source>Renew</source>
@@ -370,6 +378,10 @@
 			<trans-unit id="The command qwissit:sync-results last ran on %s. Plan it hourly in the Scheduler." resname="The command qwissit:sync-results last ran on %s. Plan it hourly in the Scheduler.">
 				<source>The command qwissit:sync-results last ran on %s. Plan it hourly in the Scheduler.</source>
 				<target state="translated">Der Befehl qwissit:sync-results lief zuletzt am %s. Plane ihn stündlich im Scheduler.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit has blocked the connection of this site: rounds cannot start, results already saved stay on this website. Questions to contact@qwissit.com." resname="Qwissit has blocked the connection of this site: rounds cannot start, results already saved stay on this website. Questions to contact@qwissit.com.">
+				<source>Qwissit has blocked the connection of this site: rounds cannot start, results already saved stay on this website. Questions to contact@qwissit.com.</source>
+				<target state="translated">Qwissit hat die Verbindung dieser Site gesperrt: Runden können nicht starten, bereits gespeicherte Ergebnisse bleiben auf dieser Website. Fragen an contact@qwissit.com.</target>
 			</trans-unit>
 			<trans-unit id="Not found." resname="Not found.">
 				<source>Not found.</source>
@@ -491,6 +503,10 @@
 				<source>Only logged-in users play</source>
 				<target state="translated">Nur angemeldete Benutzer spielen</target>
 			</trans-unit>
+			<trans-unit id="Practise" resname="Practise">
+				<source>Practise</source>
+				<target state="translated">Üben</target>
+			</trans-unit>
 			<trans-unit id="Easy" resname="Easy">
 				<source>Easy</source>
 				<target state="translated">Einfach</target>
@@ -534,10 +550,6 @@
 			<trans-unit id="Learning page" resname="Learning page">
 				<source>Learning page</source>
 				<target state="translated">Lernseite</target>
-			</trans-unit>
-			<trans-unit id="Practise" resname="Practise">
-				<source>Practise</source>
-				<target state="translated">Üben</target>
 			</trans-unit>
 			<trans-unit id="Levels" resname="Levels">
 				<source>Levels</source>
@@ -726,6 +738,10 @@
 			<trans-unit id="Qwissit cannot be reached at the moment. Please try again later." resname="Qwissit cannot be reached at the moment. Please try again later.">
 				<source>Qwissit cannot be reached at the moment. Please try again later.</source>
 				<target state="translated">Qwissit ist gerade nicht erreichbar. Bitte versuch es später noch einmal.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit is not available on this website at the moment." resname="Qwissit is not available on this website at the moment.">
+				<source>Qwissit is not available on this website at the moment.</source>
+				<target state="translated">Qwissit ist auf dieser Website gerade nicht verfügbar.</target>
 			</trans-unit>
 			<trans-unit id="The round cannot start." resname="The round cannot start.">
 				<source>The round cannot start.</source>

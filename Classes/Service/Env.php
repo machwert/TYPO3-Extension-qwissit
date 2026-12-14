@@ -116,6 +116,13 @@ final class Env
     }
 
     /** The editor with a backend session who may edit the page: plays previews. */
+    /** uid of the backend user of this request (0 = none). */
+    public function backendUserId(): int
+    {
+        $beUser = $GLOBALS['BE_USER'] ?? null;
+        return is_object($beUser) && is_array($beUser->user ?? null) ? (int)($beUser->user['uid'] ?? 0) : 0;
+    }
+
     public function isEditor(int $pageUid): bool
     {
         $beUser = $GLOBALS['BE_USER'] ?? null;

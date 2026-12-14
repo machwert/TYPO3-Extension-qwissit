@@ -13,15 +13,16 @@ use Makewert\Qwissit\Compat\Typo3Version;
 use Makewert\Qwissit\Content\Settings;
 use Makewert\Qwissit\Domain\Installation;
 use Makewert\Qwissit\Frontend\Block;
+use Makewert\Qwissit\Frontend\PageCache;
 use Makewert\Qwissit\Results\Results;
 use Makewert\Qwissit\Service\Db;
 use Makewert\Qwissit\Service\Privacy;
 use Makewert\Qwissit\Service\T;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Backend\Routing\RouteRedirect;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
-use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Http\Response;
@@ -42,6 +43,10 @@ final class ModuleController
     private ServerRequestInterface $request;
     private string $notice = '';
     private string $noticeType = 'success';
+    /** The request runs in the whole window (route qwissit_checkout), not in the frame of the module. */
+    private bool $window = false;
+    /** Qwissit answered that it blocked this installation (online admin): no "connect again", a contact instead. */
+    private bool $blocked = false;
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
@@ -50,7 +55,7 @@ final class ModuleController
         T::setLang($lang === '' || $lang === 'default' ? 'en' : $lang);
         $action = (string)($request->getQueryParams()['action'] ?? $request->getParsedBody()['action'] ?? 'results');
         $admin = $this->isAdmin();
-        $adminOnly = ['connection', 'connect', 'disconnect', 'display', 'redeem', 'checkout', 'suggest', 'person', 'forget', 'export'];
+        $adminOnly = ['connection', 'connect', 'disconnect', 'display', 'redeem', 'checkout', 'buy', 'suggest', 'person', 'forget', 'export'];
         if (in_array($action, $adminOnly, true) && !$admin) {
             return $this->forbidden();
         }
@@ -62,6 +67,12 @@ final class ModuleController
             }
         }
         switch ($action) {
+            case 'checkout':
+                return $this->checkout($admin);
+            case 'buy':
+                // Link of a note on a page: the module runs in its frame here, where the purchase page cannot open.
+                // The card asks once more, and its button opens the purchase page in the whole window.
+                return $this->window ? $this->checkout($admin) : $this->page('connection', $this->buyCard() . $this->connectionPage());
             case 'csv':
                 return $this->csv();
             case 'connect':
@@ -72,9 +83,6 @@ final class ModuleController
                 return $this->display();
             case 'redeem':
                 return $this->redeem();
-            case 'checkout':
-            case 'buy':
-                return $this->checkout($admin);
             case 'suggest':
                 return $this->suggest();
             case 'forget':
@@ -87,6 +95,16 @@ final class ModuleController
                 return $this->page('person', $this->personPage());
         }
         return $this->page('results', $this->resultsPage());
+    }
+
+    /**
+     * Route qwissit_checkout: the form "Get a licence" / "Renew" of the module posts here into the whole window, so
+     * that the purchase page of Qwissit opens there (with its address in the address bar) and not in the frame.
+     */
+    public function checkoutRoute(ServerRequestInterface $request): ResponseInterface
+    {
+        $this->window = true;
+        return $this->handle($request->withQueryParams(['action' => 'checkout'] + $request->getQueryParams()));
     }
 
     private function isAdmin(): bool
@@ -105,6 +123,13 @@ final class ModuleController
         return (string)$builder->buildUriFromRoute(Links::ROUTE, $params, $absolute ? UriBuilder::ABSOLUTE_URL : UriBuilder::ABSOLUTE_PATH);
     }
 
+    /** A page of the module for the whole window: the backend with the module in its frame (TYPO3 11–14). */
+    private function windowUrl(array $params = [], bool $absolute = false): string
+    {
+        $builder = GeneralUtility::makeInstance(UriBuilder::class);
+        return (string)$builder->buildUriWithRedirect('main', [], RouteRedirect::create(Links::ROUTE, $params), $absolute ? UriBuilder::ABSOLUTE_URL : UriBuilder::ABSOLUTE_PATH);
+    }
+
     private function forbidden(): ResponseInterface
     {
         $response = new Response('php://temp', 403, ['Content-Type' => 'text/plain; charset=utf-8']);
@@ -116,12 +141,17 @@ final class ModuleController
     private function back(string $action, string $type, string $text, array $params = []): ResponseInterface
     {
         $GLOBALS['BE_USER']->setAndSaveSessionData('qwissit_notice', ['type' => $type, 'text' => $text]);
-        return new RedirectResponse($this->url(['action' => $action] + $params));
+        return new RedirectResponse($this->window ? $this->windowUrl(['action' => $action] + $params) : $this->url(['action' => $action] + $params));
     }
 
     private function form(string $action, string $inner, string $class = 'qw-inline', array $params = []): string
     {
-        return '<form method="post" class="' . $class . '" action="' . $this->e($this->url(['action' => $action] + $params)) . '">'
+        // The purchase page of Qwissit opens in the whole window: the module runs in a frame, and a page with
+        // payment belongs in a window whose address bar shows where it comes from (route qwissit_checkout).
+        $address = $action === 'checkout'
+            ? (string)GeneralUtility::makeInstance(UriBuilder::class)->buildUriFromRoute('qwissit_checkout', $params)
+            : $this->url(['action' => $action] + $params);
+        return '<form method="post" class="' . $class . '"' . ($action === 'checkout' ? ' target="_top"' : '') . ' action="' . $this->e($address) . '">'
             . '<input type="hidden" name="action" value="' . $this->e($action) . '">'
             . '<input type="hidden" name="qwissit_token" value="' . $this->e(FormToken::generate($this->request, $action)) . '">' . $inner . '</form>';
     }
@@ -430,8 +460,14 @@ final class ModuleController
                 . '<a href="https://www.qwissit.com/en/privacy" target="_blank" rel="noopener">' . $this->e(T::__('privacy policy')) . '</a></p>'
                 . '<p>' . $this->button('connect', T::__('Connect with Qwissit'), $sid, 'btn btn-primary') . '</p></div>';
         } else {
-            $html .= '<div class="qw-card"><h2>' . $this->e(T::__('Connection')) . '</h2><p><span class="qw-ok">' . $this->e(T::__('Connected')) . '</span> '
-                . $this->e(T::f('since %s', $this->date($installation->connectedAt()))) . ' · ' . $this->e(SiteBase::of($site)) . '</p>' . $data
+            // The licences first: their answer tells whether Qwissit blocked this installation.
+            $licences = $this->licences($client, $site);
+            $state = $this->blocked
+                ? '<span class="qw-err">' . $this->e(T::__('Blocked by Qwissit')) . '</span> '
+                : '<span class="qw-ok">' . $this->e(T::__('Connected')) . '</span> ';
+            $html .= '<div class="qw-card"><h2>' . $this->e(T::__('Connection')) . '</h2><p>' . $state
+                . ($this->blocked ? '· ' : $this->e(T::f('since %s', $this->date($installation->connectedAt()))) . ' · ') . $this->e(SiteBase::of($site)) . '</p>'
+                . ($this->blocked ? '<p>' . $this->e(self::blockedText()) . '</p>' : '') . $data
                 . '<div class="qw-row"><a class="btn btn-default" href="' . $this->e($this->url(['action' => 'connection', 'check' => 1] + $sid)) . '">' . $this->e(T::__('Check connection')) . '</a>'
                 . $this->button('disconnect', T::__('Disconnect'), $sid) . '</div>';
             if (isset($params['check'])) {
@@ -442,7 +478,7 @@ final class ModuleController
                 }
                 $html .= '</ul>';
             }
-            $html .= '</div>' . $this->licences($client, $site);
+            $html .= '</div>' . $licences;
         }
         $html .= $this->displayCard($client, $site);
         if ($installation->isConnected()) {
@@ -488,6 +524,27 @@ final class ModuleController
             . $this->form('suggest', $inner, '') . '</div>';
     }
 
+    /** The set of a link "Get a licence" from a note on a page, with the button to the purchase page. */
+    private function buyCard(): string
+    {
+        $site = $this->site();
+        $setId = max(0, (int)($this->request->getQueryParams()['set'] ?? 0));
+        if ($site === null || $setId === 0 || !$this->client($site)->installation()->isConnected()) {
+            return '';
+        }
+        try {
+            $set = Client::findSet($this->client($site)->catalog(T::lang()), $setId);
+        } catch (ApiError $e) {
+            $set = null;
+        }
+        if (!$set) {
+            return '';
+        }
+        return '<div class="qw-card" id="qwissit-buy"><h2>' . $this->e(T::__('Get a licence')) . '</h2><p><b>' . $this->e((string)$set['name']) . '</b></p><p>'
+            . $this->e(T::__('The purchase page of Qwissit opens in this window. Afterwards it leads back here.')) . '</p><p>'
+            . $this->button('checkout', T::__('Get a licence'), ['set' => $setId, 'kind' => 'new', 'site' => $site->getIdentifier()], 'btn btn-primary') . '</p></div>';
+    }
+
     private function statusText(string $status): string
     {
         $texts = ['active' => T::__('active'), 'expired' => T::__('expired'), 'ended' => T::__('ended')];
@@ -523,7 +580,8 @@ final class ModuleController
             $licences = $client->request('GET', '/lms/v1/licenses?lang=' . rawurlencode($lang))['licenses'] ?? [];
             $catalog = $client->catalog($lang);
         } catch (ApiError $e) {
-            return $html . '<p>' . $this->e(T::__('Qwissit cannot be reached at the moment.')) . '</p></div>';
+            $this->blocked = $e->codeName === 'site_blocked';
+            return $html . '<p>' . $this->e($this->blocked ? self::blockedText() : T::__('Qwissit cannot be reached at the moment.')) . '</p></div>';
         }
         $used = [];
         foreach ($this->usedSets($site) as $setId) {
@@ -590,7 +648,9 @@ final class ModuleController
         } catch (ApiError $e) {
             $rows[] = $e->codeName === 'unreachable'
                 ? ['error', T::__('Qwissit cannot be reached from this server.') . ' ' . $e->getMessage()]
-                : ['error', T::__('Qwissit refuses the signature of this site. Connect again.') . ' (' . $e->codeName . ')'];
+                : ($e->codeName === 'site_blocked'
+                    ? ['error', self::blockedText()]
+                    : ['error', T::__('Qwissit refuses the signature of this site. Connect again.') . ' (' . $e->codeName . ')']);
         }
         $base = rtrim(SiteBase::ofDefaultLanguage($site), '/');
         $code = 0;
@@ -612,6 +672,12 @@ final class ModuleController
                 ? ['warn', T::f('The command qwissit:sync-results last ran on %s. Plan it hourly in the Scheduler.', $this->date($last) . ' ' . date('H:i', $last))]
                 : ['ok', T::f('Results of closed tabs were last fetched on %s.', $this->date($last) . ' ' . date('H:i', $last))]);
         return $rows;
+    }
+
+    /** Text for an installation Qwissit blocked (it is unblocked there, not by connecting again). */
+    public static function blockedText(): string
+    {
+        return T::__('Qwissit has blocked the connection of this site: rounds cannot start, results already saved stay on this website. Questions to contact@qwissit.com.');
     }
 
     private function connect(): ResponseInterface
@@ -659,7 +725,7 @@ final class ModuleController
             $values['login_page'] = max(0, (int)($post['login_page'] ?? 0));
         }
         $installation->setSettings($values);
-        $this->flushElementPages($site);
+        PageCache::flushElementPages();
         return $this->back('connection', 'success', T::__('Saved.'), ['site' => $site->getIdentifier()]);
     }
 
@@ -713,7 +779,8 @@ final class ModuleController
             $link = $client->request('POST', '/lms/v1/license/checkout', [
                 'set' => $set,
                 'kind' => $kind,
-                'return_url' => $this->url(['action' => 'connection', 'site' => $site->getIdentifier(), 'bought' => $set], true),
+                // Back into the backend with the module in its frame (the purchase page is in the whole window).
+                'return_url' => $this->windowUrl(['action' => 'connection', 'site' => $site->getIdentifier(), 'bought' => $set], true),
                 'lang' => T::lang(),
             ]);
         } catch (ApiError $e) {
@@ -735,21 +802,7 @@ final class ModuleController
     private function licenceChanged(Client $client): void
     {
         $client->installation()->forget();
-        $site = $this->site();
-        if ($site !== null) {
-            $this->flushElementPages($site);
-        }
-    }
-
-    private function flushElementPages(Site $site): void
-    {
-        $tags = [];
-        foreach (Db::rows('tt_content', "SELECT DISTINCT pid FROM tt_content WHERE CType = 'qwissit_quiz' AND deleted = 0") as $row) {
-            $tags[] = 'pageId_' . (int)$row['pid'];
-        }
-        if ($tags) {
-            GeneralUtility::makeInstance(CacheManager::class)->flushCachesInGroupByTags('pages', $tags);
-        }
+        PageCache::flushElementPages();
     }
 
     // ----- Data of a person ----------------------------------------------------------------------------------------
