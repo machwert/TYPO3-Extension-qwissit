@@ -13,3 +13,7 @@
 .qw-be .qw-pct.qw-passed { background: #e3f4e1; color: #1e5e1c; }
 .qw-be .qw-muted { color: #666; }
 .qw-be table.table td, .qw-be table.table th { vertical-align: middle; }
+.qw-be dialog.qw-dialog { border: 0; padding: 0; margin: 0 0 18px; max-width: 560px; width: calc(100% - 40px); background: transparent; }
+.qw-be dialog.qw-dialog:modal { margin: auto; }
+.qw-be dialog.qw-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.qw-be dialog.qw-dialog .qw-card { margin: 0; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }

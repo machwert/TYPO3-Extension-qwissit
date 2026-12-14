@@ -71,23 +71,54 @@ final class Client
     }
 
     /** Register the site with Qwissit as platform "typo3". */
-    public function register(string $url): void
+    /**
+     * Register the site. After a disconnect, the transfer code of Qwissit goes along: the new installation takes
+     * over the running licences of the old one. Returns how many came back.
+     */
+    public function register(string $url): int
     {
+        $transfer = (string)$this->installation->setting('transfer', '');
         $result = $this->request('POST', '/lms/v1/register', [
             'url' => $url,
             'platform' => 'typo3',
             'platform_version' => Typo3Version::full(),
             'plugin_version' => self::version(),
-        ], false);
+        ] + ($transfer !== '' ? ['transfer' => $transfer] : []), false);
         if (empty($result['site_id']) || empty($result['secret'])) {
             throw new ApiError('server', 0, 'register: no site id');
         }
         $this->installation->connect((string)$result['site_id'], (string)$result['secret'], $url);
+        if ($transfer !== '') {
+            $this->installation->setSettings(['transfer' => '']);
+        }
+        return (int)($result['licenses_moved'] ?? 0);
     }
 
-    public function disconnect(): void
+    /**
+     * Disconnect: Qwissit deletes the data of all learners of this site first (rounds, progress) and gives the
+     * transfer code for the licences. Without that answer nothing changes here (the data at Qwissit would stay
+     * out of reach). If Qwissit closed this installation already, only this side is left to do.
+     *
+     * @return array{attempts: int, licenses: int}
+     * @throws ApiError
+     */
+    public function disconnect(): array
     {
+        try {
+            $answer = $this->request('POST', '/lms/v1/site/disconnect', []);
+        } catch (ApiError $e) {
+            if ($e->codeName !== 'site_disconnected') {
+                throw $e;
+            }
+            $answer = [];
+        }
+        $this->installation->setSettings([
+            'transfer' => (string)($answer['transfer'] ?? $this->installation->setting('transfer', '')),
+            // everything of every learner is gone at Qwissit: nothing left to send
+            'delete_queue' => [],
+        ]);
         $this->installation->disconnect();
+        return ['attempts' => (int)($answer['attempts'] ?? 0), 'licenses' => (int)($answer['licenses'] ?? 0)];
     }
 
     /** Pseudonym of a frontend user of this site. */

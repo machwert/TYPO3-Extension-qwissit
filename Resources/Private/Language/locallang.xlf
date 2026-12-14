@@ -297,8 +297,26 @@
 			<trans-unit id="This site is connected with Qwissit." resname="This site is connected with Qwissit.">
 				<source>This site is connected with Qwissit.</source>
 			</trans-unit>
-			<trans-unit id="The connection was removed. Results on this site stay." resname="The connection was removed. Results on this site stay.">
-				<source>The connection was removed. Results on this site stay.</source>
+			<trans-unit id="Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay." resname="Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.">
+				<source>Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.</source>
+			</trans-unit>
+			<trans-unit id="Licences of this site are kept: when this site connects again, running ones come back." resname="Licences of this site are kept: when this site connects again, running ones come back.">
+				<source>Licences of this site are kept: when this site connects again, running ones come back.</source>
+			</trans-unit>
+			<trans-unit id="Disconnect from Qwissit?" resname="Disconnect from Qwissit?">
+				<source>Disconnect from Qwissit?</source>
+			</trans-unit>
+			<trans-unit id="Disconnect and delete" resname="Disconnect and delete">
+				<source>Disconnect and delete</source>
+			</trans-unit>
+			<trans-unit id="Qwissit could not delete the data, so the site stays connected: %s" resname="Qwissit could not delete the data, so the site stays connected: %s">
+				<source>Qwissit could not delete the data, so the site stays connected: %s</source>
+			</trans-unit>
+			<trans-unit id="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay." resname="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.">
+				<source>The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.</source>
+			</trans-unit>
+			<trans-unit id="Cancel" resname="Cancel">
+				<source>Cancel</source>
 			</trans-unit>
 			<trans-unit id="Saved." resname="Saved.">
 				<source>Saved.</source>
@@ -306,14 +324,26 @@
 			<trans-unit id="Thank you! Your suggestion has reached Qwissit. It should be available to choose within 3 working days." resname="Thank you! Your suggestion has reached Qwissit. It should be available to choose within 3 working days.">
 				<source>Thank you! Your suggestion has reached Qwissit. It should be available to choose within 3 working days.</source>
 			</trans-unit>
+			<trans-unit id="The licence is active." resname="The licence is active.">
+				<source>The licence is active.</source>
+			</trans-unit>
 			<trans-unit id="This key is valid for Moodle only." resname="This key is valid for Moodle only.">
 				<source>This key is valid for Moodle only.</source>
+			</trans-unit>
+			<trans-unit id="This key is redeemed on this site already." resname="This key is redeemed on this site already.">
+				<source>This key is redeemed on this site already.</source>
 			</trans-unit>
 			<trans-unit id="The key could not be redeemed: %s" resname="The key could not be redeemed: %s">
 				<source>The key could not be redeemed: %s</source>
 			</trans-unit>
-			<trans-unit id="The licence is active." resname="The licence is active.">
-				<source>The licence is active.</source>
+			<trans-unit id="This key is for %1$s, %2$s. The licence for this set runs until %3$s. Redeemed, the key extends it until %4$s; one licence stays." resname="This key is for %1$s, %2$s. The licence for this set runs until %3$s. Redeemed, the key extends it until %4$s; one licence stays.">
+				<source>This key is for %1$s, %2$s. The licence for this set runs until %3$s. Redeemed, the key extends it until %4$s; one licence stays.</source>
+			</trans-unit>
+			<trans-unit id="Extend the licence?" resname="Extend the licence?">
+				<source>Extend the licence?</source>
+			</trans-unit>
+			<trans-unit id="Redeem and extend" resname="Redeem and extend">
+				<source>Redeem and extend</source>
 			</trans-unit>
 			<trans-unit id="The purchase page could not be opened: %s" resname="The purchase page could not be opened: %s">
 				<source>The purchase page could not be opened: %s</source>
@@ -605,6 +635,24 @@
 			</trans-unit>
 			<trans-unit id="%d months" resname="%d months">
 				<source>%d months</source>
+			</trans-unit>
+			<trans-unit id="%d running licence of this site is back." resname="%d running licence of this site is back.">
+				<source>%d running licence of this site is back.</source>
+			</trans-unit>
+			<trans-unit id="%d running licences of this site are back." resname="%d running licences of this site are back.">
+				<source>%d running licences of this site are back.</source>
+			</trans-unit>
+			<trans-unit id="%d licence of this site is running. It is kept: when this site connects again, it comes back." resname="%d licence of this site is running. It is kept: when this site connects again, it comes back.">
+				<source>%d licence of this site is running. It is kept: when this site connects again, it comes back.</source>
+			</trans-unit>
+			<trans-unit id="%d licences of this site are running. They are kept: when this site connects again, they come back." resname="%d licences of this site are running. They are kept: when this site connects again, they come back.">
+				<source>%d licences of this site are running. They are kept: when this site connects again, they come back.</source>
+			</trans-unit>
+			<trans-unit id="%d round was deleted." resname="%d round was deleted.">
+				<source>%d round was deleted.</source>
+			</trans-unit>
+			<trans-unit id="%d rounds were deleted." resname="%d rounds were deleted.">
+				<source>%d rounds were deleted.</source>
 			</trans-unit>
 			<trans-unit id="%d result" resname="%d result">
 				<source>%d result</source>
