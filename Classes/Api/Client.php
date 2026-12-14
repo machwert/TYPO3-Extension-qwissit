@@ -1,0 +1,239 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Makewert\Qwissit\Api;
+
+use Makewert\Qwissit\Compat\Typo3Version;
+use Makewert\Qwissit\Domain\Installation;
+use Makewert\Qwissit\Service\T;
+use TYPO3\CMS\Core\Http\RequestFactory;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+
+/**
+ * Client of the Qwissit learning platform API (/lms/v1/) for one installation (one site of this instance).
+ *
+ * Every call is signed with the secret the site got at its registration: HMAC-SHA256 over method, path, timestamp,
+ * SHA-256 of the body and a one-time value – the same scheme as the Moodle and WordPress plugins.
+ */
+final class Client
+{
+    public const VERSION = '0.1.0';
+    /** Seconds to reach Qwissit. */
+    public const CONNECT_TIMEOUT = 3;
+    /** Seconds for a call of the administration (catalogue, licences, results). */
+    public const TIMEOUT = 20;
+    /** Seconds for a call a visitor's page waits for (launch). */
+    public const ROUND_TIMEOUT = 8;
+    public const DEFAULT_SERVER = 'https://www.qwissit.com';
+    /** Minutes a catalogue is kept. */
+    public const CATALOG_MINUTES = 10;
+
+    private Installation $installation;
+
+    public function __construct(Installation $installation)
+    {
+        $this->installation = $installation;
+    }
+
+    public function installation(): Installation
+    {
+        return $this->installation;
+    }
+
+    /**
+     * Base address of the Qwissit server without slash at the end. A test system names another one in the
+     * environment variable QWISSIT_SERVER or in $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['server'].
+     */
+    public static function server(): string
+    {
+        $url = (string)getenv('QWISSIT_SERVER');
+        if ($url === '') {
+            $url = (string)($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['server'] ?? '');
+        }
+        $url = preg_match('#^https?://[^\s]+$#', $url) ? $url : self::DEFAULT_SERVER;
+        return rtrim($url, '/');
+    }
+
+    public function isConnected(): bool
+    {
+        return $this->installation->isConnected();
+    }
+
+    /** Register the site with Qwissit as platform "typo3". */
+    public function register(string $url): void
+    {
+        $result = $this->request('POST', '/lms/v1/register', [
+            'url' => $url,
+            'platform' => 'typo3',
+            'platform_version' => Typo3Version::full(),
+            'plugin_version' => self::VERSION,
+        ], false);
+        if (empty($result['site_id']) || empty($result['secret'])) {
+            throw new ApiError('server', 0, 'register: no site id');
+        }
+        $this->installation->connect((string)$result['site_id'], (string)$result['secret'], $url);
+    }
+
+    public function disconnect(): void
+    {
+        $this->installation->disconnect();
+    }
+
+    /** Pseudonym of a frontend user of this site. */
+    public function learnerUser(int $userId): string
+    {
+        return hash_hmac('sha256', 'u:' . $userId, $this->installation->salt());
+    }
+
+    /** Pseudonym of a guest, from the random value of the guest cookie. */
+    public function learnerGuest(string $random): string
+    {
+        return hash_hmac('sha256', 'g:' . $random, $this->installation->salt());
+    }
+
+    /** The catalogue in a language, kept for 10 minutes. @throws ApiError */
+    public function catalog(string $lang, bool $fresh = false): array
+    {
+        $kept = $this->installation->cached('catalog_' . $lang);
+        if (!$fresh && $kept !== null && $kept['t'] > time() - self::CATALOG_MINUTES * 60 && is_array($kept['data'])) {
+            return $kept['data'];
+        }
+        $catalog = $this->request('GET', '/lms/v1/catalog?lang=' . rawurlencode($lang));
+        $this->installation->keep('catalog_' . $lang, $catalog);
+        return $catalog;
+    }
+
+    /**
+     * A catalogue for a page a visitor waits for: the kept one, else one call with the short timeout, else the last
+     * copy of any age. Never throws.
+     */
+    public function pageCatalog(string $lang): array
+    {
+        $kept = $this->installation->cached('catalog_' . $lang);
+        $copy = $kept !== null && is_array($kept['data']) ? $kept['data'] : null;
+        if ($copy !== null && $kept['t'] > time() - self::CATALOG_MINUTES * 60) {
+            return $copy;
+        }
+        $wait = $this->installation->cached('wait_' . $lang);
+        // After a failed call, the copy serves for 5 minutes before Qwissit is asked again.
+        if ($copy !== null && $wait !== null && $wait['t'] > time() - 300) {
+            return $copy;
+        }
+        if ($this->isConnected()) {
+            try {
+                $catalog = $this->request('GET', '/lms/v1/catalog?lang=' . rawurlencode($lang), null, true, self::ROUND_TIMEOUT);
+                $this->installation->keep('catalog_' . $lang, $catalog);
+                return $catalog;
+            } catch (ApiError $e) {
+                $this->installation->keep('wait_' . $lang, 1);
+            }
+        }
+        return $copy ?? [];
+    }
+
+    /** One set of a catalogue, with the key of its subject. */
+    public static function findSet(array $catalog, int $setId): ?array
+    {
+        foreach ($catalog['subjects'] ?? [] as $subject) {
+            foreach ($subject['sets'] ?? [] as $set) {
+                if ((int)$set['id'] === $setId) {
+                    return $set + ['subject' => $subject['key'] ?? ''];
+                }
+            }
+        }
+        return null;
+    }
+
+    public static function findCourse(?array $set, int $courseId): ?array
+    {
+        foreach ($set['courses'] ?? [] as $course) {
+            if ((int)$course['id'] === $courseId) {
+                return $course;
+            }
+        }
+        return null;
+    }
+
+    /** "Your set is not there?": a suggestion for a new set. '' when sent, else a message. */
+    public function suggest(string $wish, string $email, string $lang): string
+    {
+        $wish = trim(str_replace("\r\n", "\n", $wish));
+        $email = trim($email);
+        if (mb_strlen($wish) < 3 || mb_strlen($wish) > 1000) {
+            return T::__('Please describe the set in 3 to 1000 characters.');
+        }
+        if ($email !== '' && !GeneralUtility::validEmail($email)) {
+            return T::__('The e-mail address is not valid.');
+        }
+        try {
+            $this->request('POST', '/lms/v1/suggest', ['wish' => $wish, 'email' => $email, 'lang' => $lang]);
+        } catch (ApiError $e) {
+            if ($e->codeName === 'rate_limited') {
+                return T::__('Many suggestions came from this site today already. Please try again tomorrow.');
+            }
+            return T::f('The suggestion could not be sent: %s', $e->getMessage());
+        }
+        return '';
+    }
+
+    /**
+     * Call the API.
+     *
+     * @param string $path with query, e.g. /lms/v1/catalog?lang=de
+     * @return array decoded JSON answer
+     * @throws ApiError
+     */
+    public function request(string $method, string $path, ?array $data = null, bool $signed = true, int $timeout = self::TIMEOUT): array
+    {
+        $method = strtoupper($method);
+        $body = $data === null ? '' : (string)json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $headers = ['Content-Type' => 'application/json', 'Accept' => 'application/json', 'User-Agent' => 'Qwissit-TYPO3/' . self::VERSION];
+        if ($signed) {
+            if (!$this->isConnected()) {
+                throw new ApiError('not_connected');
+            }
+            $headers += $this->sign($method, $path, $body);
+        }
+        $options = [
+            'headers' => $headers,
+            'timeout' => $timeout,
+            'connect_timeout' => self::CONNECT_TIMEOUT,
+            'allow_redirects' => false,
+            'http_errors' => false,
+        ];
+        if ($method === 'POST') {
+            $options['body'] = $body;
+        }
+        try {
+            $response = GeneralUtility::makeInstance(RequestFactory::class)->request(self::server() . $path, $method, $options);
+        } catch (\Throwable $e) {
+            throw new ApiError('unreachable', 0, substr(strip_tags($e->getMessage()), 0, 300));
+        }
+        $status = $response->getStatusCode();
+        $json = json_decode((string)$response->getBody(), true);
+        if (!is_array($json)) {
+            throw new ApiError('unreachable', $status);
+        }
+        if ($status !== 200) {
+            $message = is_string($json['message'] ?? null) ? strip_tags(substr($json['message'], 0, 300)) : '';
+            $code = preg_replace('/[^a-z0-9_]/', '', strtolower((string)($json['error'] ?? 'server')));
+            throw new ApiError($code !== '' ? $code : 'server', $status, $message);
+        }
+        return $json;
+    }
+
+    /** Headers of a signed call. @return array<string,string> */
+    public function sign(string $method, string $path, string $body, int $time = 0, string $nonce = ''): array
+    {
+        $time = (string)($time ?: time());
+        $nonce = $nonce !== '' ? $nonce : bin2hex(random_bytes(16));
+        $canonical = strtoupper($method) . "\n" . $path . "\n" . $time . "\n" . hash('sha256', $body) . "\n" . $nonce;
+        return [
+            'X-Qwissit-Site' => $this->installation->siteKey(),
+            'X-Qwissit-Timestamp' => $time,
+            'X-Qwissit-Nonce' => $nonce,
+            'X-Qwissit-Signature' => hash_hmac('sha256', $canonical, $this->installation->secret()),
+        ];
+    }
+}

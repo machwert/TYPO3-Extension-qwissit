@@ -1,0 +1,44 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Makewert\Qwissit\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Domain/*'
+      - '../Classes/Event/*'
+      - '../Classes/Api/*'
+      - '../Classes/Service/*'
+      - '../Classes/Content/*'
+      - '../Classes/Local/*'
+      - '../Classes/Results/*'
+      - '../Classes/Frontend/Block.php'
+      - '../Classes/Frontend/Mosaic.php'
+      - '../Classes/Http/Endpoints.php'
+      - '../Classes/Http/EndpointError.php'
+      - '../Classes/Http/Proxy.php'
+
+  Makewert\Qwissit\Frontend\Renderer:
+    public: true
+
+  Makewert\Qwissit\Backend\ModuleController:
+    public: true
+    tags: ['backend.controller']
+
+  Makewert\Qwissit\Backend\ItemsProc:
+    public: true
+
+  Makewert\Qwissit\Backend\PreviewRenderer:
+    public: true
+
+  Makewert\Qwissit\Hooks\DataHandlerHook:
+    public: true
+
+  Makewert\Qwissit\Command\SyncResultsCommand:
+    tags:
+      - name: console.command
+        command: 'qwissit:sync-results'
+        description: 'Qwissit: fetch results the browser could not save, send waiting deletions, end exams whose time is up.'
+        schedulable: true

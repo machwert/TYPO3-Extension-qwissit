@@ -1,0 +1,160 @@
+/* Qwissit block: light widget colours, in every theme the same. The colours are custom properties without any
+   weight of their own (:where), so a site overrides them with any selector, e.g. .qw-block { --qw-accent: #c00 }
+   or .wp-block-qwissit-quiz { … }; a course opened inside a set block takes them from the set block. */
+:where(.qw-block:not(.qw-embedded)) {
+	--qw-bg: #fff;
+	--qw-ink: #1a1f36;
+	--qw-muted: #495057;
+	--qw-line: #dee2e6;
+	--qw-accent: #e8b04b;
+	--qw-mosaic: #2a3352;
+	--qw-tile: #34477c;
+	--qw-soft: #f4f5f9;
+}
+.qw-block {
+	box-sizing: border-box;
+	border: 1px solid var(--qw-line);
+	border-radius: 14px;
+	background: var(--qw-bg);
+	color: var(--qw-ink);
+	font-family: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
+	overflow: hidden;
+	margin-block: 1.5em;
+}
+.qw-block *, .qw-block *::before, .qw-block *::after { box-sizing: border-box; min-width: 0; }
+/* Themes give buttons shadows and outlines of their own: not inside the block. */
+.qw-block button, .qw-block button:hover, .qw-block button:focus { box-shadow: none; text-shadow: none; }
+.qw-block.qw-hint { padding: 12px 16px; border-style: dashed; color: var(--qw-muted); font-size: 14px; }
+.qw-block.qw-hint p { margin: 0; }
+.qw-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--qw-line); }
+.qw-head b { font-size: 17px; }
+.qw-head small { display: block; color: var(--qw-muted); font-size: 13px; font-weight: 400; }
+.qw-head-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.qw-head .qw-icon { display: block; flex: none; width: 40px; height: 40px; }
+.qw-pv { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #e3f4e1; color: #2a6b27; flex: none; }
+.qw-pv[hidden] { display: none; }
+.qw-tabs { display: flex; gap: 2px; padding: 0 10px; border-bottom: 1px solid var(--qw-line); overflow-x: auto; }
+.qw-tabs button { border: 0; background: none; padding: 12px; min-height: 44px; cursor: pointer; color: var(--qw-muted); border-bottom: 3px solid transparent; border-radius: 0; font: inherit; font-weight: 600; flex: none; margin: 0; }
+.qw-tabs button[aria-selected="true"] { color: var(--qw-ink); border-bottom-color: var(--qw-accent); }
+.qw-body { padding: 20px 18px; }
+.qw-pane[hidden] { display: none; }
+.qw-levels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.qw-levels button { border: 1px solid var(--qw-line); background: var(--qw-bg); border-radius: 10px; padding: 8px 14px; min-height: 44px; cursor: pointer; color: var(--qw-ink); font: inherit; font-weight: 600; margin: 0; }
+.qw-levels button[aria-pressed="true"] { background: var(--qw-mosaic); color: #fff; border-color: var(--qw-mosaic); }
+.qw-start { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: 20px; align-items: center; }
+.qw-art { margin: 0; }
+.qw-mosaic { display: grid; grid-template-columns: repeat(var(--qw-cols, 5), 1fr); gap: 4px; background: var(--qw-mosaic); padding: 8px; border-radius: 10px; }
+.qw-mosaic i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--qw-tile); }
+.qw-mosaic i.qw-on { background: var(--qw-accent); }
+.qw-mosaiccap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.qw-startinfo h3 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; color: var(--qw-ink); }
+.qw-startinfo p { margin: 0 0 12px; color: var(--qw-muted); font-size: 15px; }
+.qw-go, .qw-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; margin: 0; }
+.qw-go { border: 0; background: var(--qw-accent); color: #1a1f36; }
+.qw-go:disabled { opacity: .6; cursor: default; }
+.qw-ghost { min-height: 44px; padding: 0 16px; border: 1px solid var(--qw-line); background: none; color: var(--qw-ink); font-weight: 600; }
+.qw-go:hover, .qw-go:focus, .qw-ghost:hover, .qw-ghost:focus { color: #1a1f36; text-decoration: none; }
+/* Buttons that are links: without the underline themes give links. */
+.qw-block a.qw-go, .qw-block a.qw-ghost, .qw-block a.qw-go:hover, .qw-block a.qw-ghost:hover { text-decoration: none; box-shadow: none; }
+.qw-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.qw-pass { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #e3f4e1; color: #2a6b27; margin-left: 4px; }
+.qw-note { margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 14px; background: #fff7e3; color: #5c4a1e; border: 1px solid #f0dca6; }
+.qw-note-admin { background: #eef4fb; color: #1d3d63; border-color: #c9dcf0; }
+.qw-saved { margin: 0 0 10px; font-weight: 600; }
+.qw-frame { display: block; width: 100%; height: 60vh; border: 0; }
+.qw-review { margin-top: 16px; }
+.qw-review[hidden] { display: none; }
+/* Set block: list of courses, a course opens in the block */
+.qw-embedded { border: 0; border-radius: 0; margin: 0; }
+.qw-sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 0 0 12px; color: var(--qw-muted); font-size: 14px; }
+.qw-rows { display: grid; gap: 8px; }
+.qw-crow { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; margin: 0; padding: 10px 14px; min-height: 64px; border: 1px solid var(--qw-line); border-radius: 12px; background: var(--qw-bg); color: var(--qw-ink); font: inherit; text-align: left; cursor: pointer; }
+.qw-crow:hover, .qw-crow:focus-visible { border-color: #b9c0cf; background: var(--qw-bg); color: var(--qw-ink); }
+.qw-crow .qw-icon { display: block; width: 44px; height: 44px; justify-self: center; }
+.qw-crow-name b { display: block; font-size: 16px; line-height: 1.3; }
+.qw-crow-name small { display: block; color: var(--qw-muted); font-size: 13px; }
+.qw-crow-exam { background: var(--qw-soft); }
+.qw-dots { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--qw-muted); white-space: nowrap; }
+.qw-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--qw-tile); }
+.qw-dot-played { background: linear-gradient(90deg, var(--qw-tile) 50%, transparent 50%); }
+.qw-dot-passed { background: #3fb39a; border-color: #3fb39a; }
+.qw-back { display: flex; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--qw-line); background: var(--qw-soft); }
+.qw-back button { border: 0; background: none; color: var(--qw-ink); font: inherit; font-weight: 600; min-height: 44px; padding: 0 8px; margin: 0; cursor: pointer; }
+.qw-set-list[hidden], .qw-set-course[hidden] { display: none; }
+.qw-loading { padding: 20px 18px; margin: 0; color: var(--qw-muted); }
+/* Below the learning page of a trial; the small link to qwissit.com (if switched on) */
+.qw-endnote { margin-top: 12px; }
+.qw-block p.qw-credit { display: flex; justify-content: flex-end; margin: 0; padding: 8px 18px 10px; border-top: 1px solid var(--qw-line); font-size: 13px; line-height: 1.4; }
+.qw-block .qw-credit a, .qw-block .qw-credit a:hover, .qw-block .qw-credit a:focus { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; color: var(--qw-muted); text-decoration: none; box-shadow: none; border: 0; }
+.qw-block .qw-credit a:hover b, .qw-block .qw-credit a:focus b { text-decoration: underline; }
+.qw-mark { display: inline-grid; grid-template-columns: 6px 6px; gap: 1.5px; }
+.qw-mark i { width: 6px; height: 6px; border-radius: 1.5px; background: var(--qw-tile); }
+/* Full screen: the button in the head, the block filling the window */
+.qw-head-end { display: flex; align-items: center; gap: 8px; flex: none; }
+.qw-block .qw-fullbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin: 0; padding: 0 12px; border: 1px solid var(--qw-mosaic); border-radius: 8px; background: var(--qw-mosaic); color: #fff; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer; flex: none; }
+.qw-block .qw-fullbtn:hover, .qw-block .qw-fullbtn:focus { background: var(--qw-mosaic); color: #fff; opacity: .88; }
+.qw-full-out, .qw-full .qw-full-in { display: none; }
+.qw-full .qw-full-out { display: inline; }
+.qw-back { justify-content: space-between; gap: 8px; padding-right: 18px; }
+html.qw-full-on, html.qw-full-on body { overflow: hidden; }
+/* Background "transparent" (default): the page shows through; the rows and buttons stay white-ish, lightly tinted. */
+.qw-block[data-qw-bg="transparent"] { background: transparent; }
+.qw-block[data-qw-bg="transparent"] .qw-embedded { background: transparent; }
+.qw-block[data-qw-bg="transparent"] .qw-crow, .qw-block[data-qw-bg="transparent"] .qw-levels button:not([aria-pressed="true"]) { background: rgba(255, 255, 255, .6); }
+.qw-block[data-qw-bg="transparent"] .qw-crow-exam, .qw-block[data-qw-bg="transparent"] .qw-back { background: rgba(26, 31, 54, .04); }
+.qw-block .qw-embedded { background: transparent; }
+/* In full screen the block needs a ground of its own: with "transparent" the one of the page (set by the script). */
+.qw-block.qw-full[data-qw-bg="transparent"] { background: var(--qw-page, #fff); }
+/* Themes place wide blocks with rules of their own: in full screen the place is the window, whatever they say. */
+.qw-block.qw-full { position: fixed !important; inset: 0 !important; z-index: 100000; width: auto !important; max-width: none !important; height: auto !important; margin: 0 !important; transform: none !important; border: 0; border-radius: 0; overflow: auto; overscroll-behavior: contain; }
+/* Lines and bars run over the whole width; what is in them stays in the middle, at most 1100 px wide. */
+.qw-block.qw-full .qw-head, .qw-block.qw-full .qw-body, .qw-block.qw-full p.qw-credit { padding-inline: max(18px, calc((100% - 1100px) / 2 + 18px)); }
+.qw-block.qw-full .qw-tabs, .qw-block.qw-full .qw-back { padding-inline: max(10px, calc((100% - 1100px) / 2 + 10px)); }
+.qw-block.qw-full .qw-embedded .qw-body { padding-inline: max(18px, calc((100% - 1100px) / 2 + 18px)); }
+.qw-block.qw-full .qw-back { padding-right: max(18px, calc((100% - 1100px) / 2 + 18px)); }
+.qw-block.qw-full .qw-frame { min-height: 70vh; }
+/* My progress */
+.qw-progress { display: grid; gap: 14px; }
+.qw-progress-item { border: 1px solid var(--qw-line); border-radius: 12px; padding: 14px; }
+.qw-progress-item header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 10px; }
+.qw-progress-item header small { display: block; color: var(--qw-muted); font-size: 13px; }
+.qw-progress-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.qw-progress-levels .qw-mosaic { padding: 5px; gap: 3px; }
+.qw-progress-levels b { display: block; margin-top: 6px; font-size: 15px; }
+.qw-progress-levels span { font-size: 13px; color: var(--qw-muted); }
+@media (max-width: 480px) {
+	.qw-block .qw-fullbtn { padding: 0 9px; }
+	.qw-block .qw-fullbtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+	.qw-crow { grid-template-columns: 44px minmax(0, 1fr); }
+	.qw-crow .qw-dots { grid-column: 2; }
+	.qw-start { grid-template-columns: minmax(0, 1fr); }
+	.qw-start .qw-art { max-width: 200px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.qw-go, .qw-levels button { transition: transform .12s; }
+	.qw-go:active { transform: scale(.97); }
+}
+/* Learning page of an own set (in the tab, no frame). */
+.qw-learn { padding: 4px 0 8px; }
+.qw-learn-toc ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.qw-learn-toc a { display: inline-block; padding: 4px 12px; border: 1px solid var(--qw-line); border-radius: 999px; color: var(--qw-ink); font-size: 14px; text-decoration: none; }
+.qw-learn-toc a:hover, .qw-learn-toc a:focus-visible { border-color: var(--qw-ink); }
+.qw-learn-level h3 { margin: 20px 0 10px; font-size: 18px; line-height: 1.3; scroll-margin-top: 80px; }
+.qw-lq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 14px 16px; margin-bottom: 12px; border: 1px solid var(--qw-line); border-radius: 12px; background: var(--qw-bg); }
+.qw-lq.qw-lq-img { grid-template-columns: minmax(0, 1fr) minmax(120px, 34%); }
+.qw-lq-num { margin: 0 0 2px; color: var(--qw-muted); font-size: 13px; }
+.qw-lq h4 { margin: 0 0 10px; font-size: 16px; line-height: 1.4; }
+.qw-lq-answers { margin: 0; padding: 0; list-style: none; }
+.qw-lq-answers li { position: relative; margin: 0 0 6px; padding: 6px 10px 6px 32px; border: 1px solid var(--qw-line); border-radius: 8px; font-size: 15px; }
+.qw-lq-answers li.qw-lq-right { border-color: #2e9a5a; background: #eaf6ee; color: #14502c; font-weight: 600; }
+.qw-lq-mark { position: absolute; left: 10px; top: 6px; color: #2e9a5a; font-weight: 700; }
+.qw-lq-x { margin-top: 10px; color: var(--qw-muted); font-size: 15px; }
+.qw-lq-x p { margin: 0 0 6px; }
+.qw-lq-figure { margin: 0; }
+.qw-lq-figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 600px) { .qw-lq.qw-lq-img { grid-template-columns: minmax(0, 1fr); } }
+.qw-block .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

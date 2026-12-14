@@ -1,0 +1,846 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Makewert\Qwissit\Backend;
+
+use Makewert\Qwissit\Compat\SiteBase;
+use Makewert\Qwissit\Api\ApiError;
+use Makewert\Qwissit\Api\Client;
+use Makewert\Qwissit\Compat\BackendPage;
+use Makewert\Qwissit\Compat\FormToken;
+use Makewert\Qwissit\Compat\Typo3Version;
+use Makewert\Qwissit\Content\Settings;
+use Makewert\Qwissit\Domain\Installation;
+use Makewert\Qwissit\Frontend\Block;
+use Makewert\Qwissit\Results\Results;
+use Makewert\Qwissit\Service\Db;
+use Makewert\Qwissit\Service\Privacy;
+use Makewert\Qwissit\Service\T;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Backend\Routing\UriBuilder;
+use TYPO3\CMS\Backend\Utility\BackendUtility;
+use TYPO3\CMS\Core\Cache\CacheManager;
+use TYPO3\CMS\Core\Http\RedirectResponse;
+use TYPO3\CMS\Core\Http\RequestFactory;
+use TYPO3\CMS\Core\Http\Response;
+use TYPO3\CMS\Core\Http\Stream;
+use TYPO3\CMS\Core\Site\Entity\Site;
+use TYPO3\CMS\Core\Site\SiteFinder;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+
+/**
+ * Backend module "Qwissit" (main module Web): results (everyone with access to the module, filtered by the page
+ * tree), connection and licences, display and the data of a person (administrators only). Actions come as
+ * ?action=; every form carries a token of TYPO3's form protection.
+ */
+final class ModuleController
+{
+    private const MODES = ['easy', 'medium', 'hard', 'extra', 'exam', 'trial'];
+
+    private ServerRequestInterface $request;
+    private string $notice = '';
+    private string $noticeType = 'success';
+
+    public function handle(ServerRequestInterface $request): ResponseInterface
+    {
+        $this->request = $request;
+        $lang = (string)($GLOBALS['BE_USER']->user['lang'] ?? 'en');
+        T::setLang($lang === '' || $lang === 'default' ? 'en' : $lang);
+        $action = (string)($request->getQueryParams()['action'] ?? $request->getParsedBody()['action'] ?? 'results');
+        $admin = $this->isAdmin();
+        $adminOnly = ['connection', 'connect', 'disconnect', 'display', 'redeem', 'checkout', 'suggest', 'person', 'forget', 'export'];
+        if (in_array($action, $adminOnly, true) && !$admin) {
+            return $this->forbidden();
+        }
+        if ($request->getMethod() === 'POST') {
+            $post = (array)$request->getParsedBody();
+            // Not "token": that name belongs to the route token of TYPO3, which reads it from the form first.
+            if (!FormToken::valid($request, $action, (string)($post['qwissit_token'] ?? ''))) {
+                return $this->forbidden();
+            }
+        }
+        switch ($action) {
+            case 'csv':
+                return $this->csv();
+            case 'connect':
+                return $this->connect();
+            case 'disconnect':
+                return $this->disconnect();
+            case 'display':
+                return $this->display();
+            case 'redeem':
+                return $this->redeem();
+            case 'checkout':
+            case 'buy':
+                return $this->checkout($admin);
+            case 'suggest':
+                return $this->suggest();
+            case 'forget':
+                return $this->forget();
+            case 'export':
+                return $this->export();
+            case 'connection':
+                return $this->page('connection', $this->connectionPage());
+            case 'person':
+                return $this->page('person', $this->personPage());
+        }
+        return $this->page('results', $this->resultsPage());
+    }
+
+    private function isAdmin(): bool
+    {
+        return is_object($GLOBALS['BE_USER'] ?? null) && $GLOBALS['BE_USER']->isAdmin();
+    }
+
+    private function e(string $text): string
+    {
+        return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+
+    private function url(array $params = [], bool $absolute = false): string
+    {
+        $builder = GeneralUtility::makeInstance(UriBuilder::class);
+        return (string)$builder->buildUriFromRoute(Links::ROUTE, $params, $absolute ? UriBuilder::ABSOLUTE_URL : UriBuilder::ABSOLUTE_PATH);
+    }
+
+    private function forbidden(): ResponseInterface
+    {
+        $response = new Response('php://temp', 403, ['Content-Type' => 'text/plain; charset=utf-8']);
+        $response->getBody()->write(T::__('Sorry, you are not allowed to do that.'));
+        return $response;
+    }
+
+    /** Back to a page of the module with a message (kept in the session of the backend user for one view). */
+    private function back(string $action, string $type, string $text, array $params = []): ResponseInterface
+    {
+        $GLOBALS['BE_USER']->setAndSaveSessionData('qwissit_notice', ['type' => $type, 'text' => $text]);
+        return new RedirectResponse($this->url(['action' => $action] + $params));
+    }
+
+    private function form(string $action, string $inner, string $class = 'qw-inline', array $params = []): string
+    {
+        return '<form method="post" class="' . $class . '" action="' . $this->e($this->url(['action' => $action] + $params)) . '">'
+            . '<input type="hidden" name="action" value="' . $this->e($action) . '">'
+            . '<input type="hidden" name="qwissit_token" value="' . $this->e(FormToken::generate($this->request, $action)) . '">' . $inner . '</form>';
+    }
+
+    private function button(string $action, string $label, array $fields = [], string $class = 'btn btn-default', array $params = []): string
+    {
+        $hidden = '';
+        foreach ($fields as $name => $value) {
+            $hidden .= '<input type="hidden" name="' . $this->e((string)$name) . '" value="' . $this->e((string)$value) . '">';
+        }
+        return $this->form($action, $hidden . '<button type="submit" class="' . $class . '">' . $this->e($label) . '</button>', 'qw-inline', $params);
+    }
+
+    /** @return Site[] */
+    private function sites(): array
+    {
+        return GeneralUtility::makeInstance(SiteFinder::class)->getAllSites();
+    }
+
+    private function site(): ?Site
+    {
+        $sites = $this->sites();
+        $id = (string)($this->request->getQueryParams()['site'] ?? $this->request->getParsedBody()['site'] ?? '');
+        return $sites[$id] ?? (reset($sites) ?: null);
+    }
+
+    private function client(Site $site): Client
+    {
+        return new Client(Installation::forSite($site->getIdentifier(), SiteBase::of($site)));
+    }
+
+    private function page(string $current, string $body): ResponseInterface
+    {
+        $notice = $GLOBALS['BE_USER']->getSessionData('qwissit_notice');
+        $GLOBALS['BE_USER']->setAndSaveSessionData('qwissit_notice', null);
+        $html = '<div class="qw-be"><h1>' . $this->e(T::__('Qwissit')) . '</h1><nav class="qw-nav">';
+        $tabs = ['results' => T::__('Results')];
+        if ($this->isAdmin()) {
+            $tabs['connection'] = T::__('Connection and licences');
+            $tabs['person'] = T::__('Data of a person');
+        }
+        foreach ($tabs as $action => $label) {
+            $html .= '<a href="' . $this->e($this->url(['action' => $action])) . '"' . ($action === $current ? ' aria-current="page"' : '') . '>' . $this->e($label) . '</a>';
+        }
+        $html .= '</nav>';
+        if (is_array($notice) && !empty($notice['text'])) {
+            $html .= '<div class="alert alert-' . ($notice['type'] === 'error' ? 'danger' : 'success') . '">' . $this->e((string)$notice['text']) . '</div>';
+        }
+        return BackendPage::response($this->request, 'Qwissit', $html . $body . '</div>');
+    }
+
+    // ----- Results -----------------------------------------------------------------------------------------------
+
+    /** The catch-up when no scheduled task ran for an hour (as WP-Cron): at most once an hour per installation. */
+    private function catchUp(): void
+    {
+        foreach (Installation::connected() as $installation) {
+            if ($installation->lastSync() < time() - 3600) {
+                Results::sync(new Client($installation));
+            }
+        }
+    }
+
+    /** Elements with results the backend user may see (read access to the page). */
+    private function activities(): array
+    {
+        $rows = Db::rows(Results::TABLE, 'SELECT installation, activity, content_uid, page, MAX(finished_at) AS last FROM ' . Results::TABLE . ' GROUP BY installation, activity, content_uid, page ORDER BY MAX(finished_at) DESC');
+        $list = [];
+        $user = $GLOBALS['BE_USER'];
+        foreach ($rows as $row) {
+            $page = (int)$row['page'];
+            $record = BackendUtility::getRecord('pages', $page);
+            if (!$user->isAdmin() && (!is_array($record) || !$user->doesUserHaveAccess($record, 1))) {
+                continue;
+            }
+            $parsed = Settings::parseActivity((string)$row['activity']);
+            $settings = $parsed ? Results::elementSettings($parsed[0], $parsed[1]) : null;
+            $name = '';
+            if ($settings) {
+                $name = $this->elementName($settings);
+            }
+            $title = is_array($record) ? (string)$record['title'] : '#' . $page;
+            $key = $row['installation'] . ':' . $row['activity'];
+            $list[$key] = [
+                'installation' => (int)$row['installation'],
+                'activity' => (string)$row['activity'],
+                'label' => $title . ($name !== '' ? ' · ' . $name : '') . ($settings ? '' : ' · ' . T::__('content element removed')),
+                'settings' => $settings,
+            ];
+        }
+        return $list;
+    }
+
+    private function elementName(array $settings): string
+    {
+        $installation = null;
+        try {
+            $site = GeneralUtility::makeInstance(SiteFinder::class)->getSiteByPageId((int)$settings['page']);
+            $installation = Installation::forSite($site->getIdentifier(), SiteBase::of($site));
+        } catch (\Throwable $e) {
+            return '';
+        }
+        $kept = $installation->cached('catalog_' . T::lang()) ?? $installation->cached('catalog_en');
+        $set = is_array($kept['data'] ?? null) ? Client::findSet($kept['data'], (int)$settings['set']) : null;
+        $course = $set && $settings['course'] ? Client::findCourse($set, (int)$settings['course']) : null;
+        return $course ? (string)$course['name'] : (string)($set['name'] ?? '');
+    }
+
+    /** Per person best result per mode, rounds and last round of an element. */
+    private function rows(int $installation, string $activity): array
+    {
+        $raw = Db::rows(
+            Results::TABLE,
+            'SELECT learner, MAX(fe_user) AS fe_user, mode, MAX(grade) AS best, COUNT(*) AS rounds, MAX(finished_at) AS last FROM ' . Results::TABLE
+            . ' WHERE installation = ? AND activity = ? GROUP BY learner, mode',
+            [$installation, $activity]
+        );
+        $people = [];
+        foreach ($raw as $r) {
+            $key = (string)$r['learner'];
+            if (!isset($people[$key])) {
+                $user = (int)$r['fe_user'] > 0 ? BackendUtility::getRecord('fe_users', (int)$r['fe_user'], 'uid,username,name,first_name,last_name') : null;
+                $name = $user ? trim((string)($user['name'] ?: trim($user['first_name'] . ' ' . $user['last_name']))) : '';
+                $people[$key] = [
+                    'name' => $user ? ($name !== '' ? $name . ' (' . $user['username'] . ')' : (string)$user['username'])
+                        : ((int)$r['fe_user'] > 0 ? T::__('Deleted user') : T::__('Guest') . ' · ' . substr($key, 0, 4)),
+                    'best' => [],
+                    'rounds' => 0,
+                    'last' => 0,
+                ];
+            }
+            $people[$key]['best'][(string)$r['mode']] = (int)$r['best'];
+            $people[$key]['rounds'] += (int)$r['rounds'];
+            $people[$key]['last'] = max($people[$key]['last'], (int)$r['last']);
+        }
+        uasort($people, static fn($a, $b) => $b['last'] <=> $a['last']);
+        return array_values($people);
+    }
+
+    private function columns(?array $settings, array $rows): array
+    {
+        $seen = [];
+        foreach ($rows as $row) {
+            $seen += $row['best'];
+        }
+        $modes = ['easy', 'medium', 'hard'];
+        if (isset($seen['extra'])) {
+            $modes[] = 'extra';
+        }
+        if (!$settings || $settings['exam'] || isset($seen['exam'])) {
+            $modes[] = 'exam';
+        }
+        if (isset($seen['trial'])) {
+            $modes[] = 'trial';
+        }
+        return $modes;
+    }
+
+    private function date(int $time): string
+    {
+        $format = (string)($GLOBALS['TYPO3_CONF_VARS']['SYS']['ddmmyy'] ?? 'd.m.Y');
+        return $time > 0 ? date($format, $time) : '–';
+    }
+
+    private function resultsPage(): string
+    {
+        $this->catchUp();
+        $list = $this->activities();
+        $last = 0;
+        foreach (Installation::connected() as $installation) {
+            $last = max($last, $installation->lastSync());
+        }
+        $syncNote = $last > 0 ? '<p class="qw-muted">' . $this->e(T::f('Results of closed tabs were last fetched on %s.', $this->date($last) . ' ' . date('H:i', $last))) . '</p>' : '';
+        if (!$list) {
+            return '<div class="qw-card"><p>' . $this->e(T::__('No results yet. They appear here when someone finishes a round in a Qwissit content element.')) . '</p>' . $syncNote . '</div>';
+        }
+        $current = (string)($this->request->getQueryParams()['activity'] ?? '');
+        if (!isset($list[$current])) {
+            $current = (string)array_key_first($list);
+        }
+        $item = $list[$current];
+        $rows = $this->rows($item['installation'], $item['activity']);
+        $modes = $this->columns($item['settings'], $rows);
+        $pass = $item['settings'] ? (int)$item['settings']['pass'] : 0;
+        $html = '<div class="qw-card"><form method="get" action="' . $this->e($this->url()) . '" class="qw-row">';
+        foreach ($this->hiddenRouteParams() as $name => $value) {
+            $html .= '<input type="hidden" name="' . $this->e($name) . '" value="' . $this->e($value) . '">';
+        }
+        $html .= '<input type="hidden" name="action" value="results"><label for="qw-activity">' . $this->e(T::__('Content')) . '</label>'
+            . '<select id="qw-activity" name="activity" class="form-select form-control" style="max-width:600px" onchange="this.form.submit()">';
+        foreach ($list as $key => $entry) {
+            $html .= '<option value="' . $this->e($key) . '"' . ($key === $current ? ' selected' : '') . '>' . $this->e($entry['label']) . '</option>';
+        }
+        $html .= '</select><noscript><button class="btn btn-default">' . $this->e(T::__('Show')) . '</button></noscript>'
+            . '<a class="btn btn-default" href="' . $this->e($this->url(['action' => 'csv', 'activity' => $current])) . '">' . $this->e(T::__('Download CSV')) . '</a></form>';
+        $html .= '<div class="table-fit"><table class="table table-striped table-hover"><thead><tr><th>' . $this->e(T::__('Person')) . '</th>';
+        foreach ($modes as $mode) {
+            $html .= '<th>' . $this->e(Block::levelName($mode)) . '</th>';
+        }
+        $html .= '<th>' . $this->e(T::__('Rounds')) . '</th><th>' . $this->e(T::__('Last')) . '</th></tr></thead><tbody>';
+        foreach ($rows as $row) {
+            $html .= '<tr><td>' . $this->e($row['name']) . '</td>';
+            foreach ($modes as $mode) {
+                $value = $row['best'][$mode] ?? null;
+                if ($value === null) {
+                    $html .= '<td>–</td>';
+                    continue;
+                }
+                $passed = $mode !== 'trial' && $pass > 0 && $value >= $pass;
+                $html .= '<td><span class="qw-pct' . ($passed ? ' qw-passed' : '') . '">' . $this->e($value . ' %') . '</span></td>';
+            }
+            $html .= '<td>' . (int)$row['rounds'] . '</td><td>' . $this->e($this->date((int)$row['last'])) . '</td></tr>';
+        }
+        $html .= '</tbody></table></div><p class="qw-muted">' . $this->e(T::__('Best result per level.') . ($pass > 0 ? ' ' . T::f('Green = passed (from %d %%).', $pass) : '')) . '</p>' . $syncNote . '</div>';
+        return $html;
+    }
+
+    /** In v11 the route goes as a parameter of index.php; a GET form must keep it (and the token). */
+    private function hiddenRouteParams(): array
+    {
+        $query = (string)parse_url($this->url(), PHP_URL_QUERY);
+        parse_str($query, $params);
+        return array_map('strval', array_filter($params, 'is_scalar'));
+    }
+
+    private function csv(): ResponseInterface
+    {
+        $key = (string)($this->request->getQueryParams()['activity'] ?? '');
+        $list = $this->activities();
+        if (!isset($list[$key])) {
+            return $this->forbidden();
+        }
+        $item = $list[$key];
+        $rows = $this->rows($item['installation'], $item['activity']);
+        $modes = $this->columns($item['settings'], $rows);
+        $out = fopen('php://temp', 'w+');
+        fwrite($out, "\xEF\xBB\xBF");
+        $head = [T::__('Person')];
+        foreach ($modes as $mode) {
+            $head[] = Block::levelName($mode);
+        }
+        $head[] = T::__('Rounds');
+        $head[] = T::__('Last');
+        fputcsv($out, $head, ',', '"', '');
+        foreach ($rows as $row) {
+            // A name never starts a formula in a spreadsheet.
+            $line = [preg_match('/^[=+\-@\t\r]/', $row['name']) ? "'" . $row['name'] : $row['name']];
+            foreach ($modes as $mode) {
+                $line[] = isset($row['best'][$mode]) ? (string)$row['best'][$mode] : '';
+            }
+            $line[] = (string)$row['rounds'];
+            $line[] = gmdate('Y-m-d H:i:s', (int)$row['last']);
+            fputcsv($out, $line, ',', '"', '');
+        }
+        rewind($out);
+        $csv = (string)stream_get_contents($out);
+        fclose($out);
+        $response = new Response('php://temp', 200, [
+            'Content-Type' => 'text/csv; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="qwissit-' . preg_replace('/[^A-Za-z0-9_-]/', '-', $item['activity']) . '.csv"',
+            'Cache-Control' => 'no-store',
+        ]);
+        $response->getBody()->write($csv);
+        return $response;
+    }
+
+    // ----- Connection and licences -------------------------------------------------------------------------------
+
+    private function connectionPage(): string
+    {
+        $sites = $this->sites();
+        if (!$sites) {
+            return '<div class="qw-card"><p>' . $this->e(T::__('This TYPO3 has no site yet. Create a site in the module Site Management first.')) . '</p></div>';
+        }
+        $site = $this->site();
+        $client = $this->client($site);
+        $installation = $client->installation();
+        $params = $this->request->getQueryParams();
+        $html = '';
+        if (count($sites) > 1) {
+            $html .= '<div class="qw-card"><p>' . $this->e(T::__('Every site of this TYPO3 is connected on its own, with its own licences.')) . '</p><div class="qw-nav">';
+            foreach ($sites as $id => $s) {
+                $state = Installation::forSite($id, SiteBase::of($s))->isConnected() ? ' ✓' : '';
+                $html .= '<a href="' . $this->e($this->url(['action' => 'connection', 'site' => $id])) . '"' . ($id === $site->getIdentifier() ? ' aria-current="page"' : '') . '>'
+                    . $this->e($id . ' · ' . SiteBase::of($s) . $state) . '</a>';
+            }
+            $html .= '</div></div>';
+        }
+        if (isset($params['bought'])) {
+            $this->licenceChanged($client);
+            $html .= '<div class="alert alert-info">' . $this->e(T::__('Back from the purchase page. A paid licence shows up below within a minute.')) . '</div>';
+        }
+        $sid = ['site' => $site->getIdentifier()];
+        $data = '<p>' . $this->e(T::__('Only a pseudonym per person, the rounds played and the answers are sent. No names, no e-mail addresses. Player files run through this website: visitors do not connect to qwissit.com.')) . '</p>';
+        if ($installation->isConnected() && $installation->setting('show_link') === null) {
+            $html .= '<div class="qw-card" id="qwissit-link"><h2>' . $this->e(T::__('Link to Qwissit.com')) . '</h2><p><b>'
+                . $this->e(T::__('Should a small link “Qwissit.com” appear at the bottom right below the Qwissit content elements?')) . '</b></p><p>'
+                . $this->e(T::__('It applies to all content elements of this site, for free and paid sets. Visitors see where the questions come from; the link opens www.qwissit.com in a new tab. You can change it at any time under Display.')) . '</p>'
+                . '<div class="qw-row">' . $this->button('display', T::__('Yes, show the link'), ['site' => $site->getIdentifier(), 'show_link' => '1', 'link_field' => '1', 'keep_background' => '1'])
+                . $this->button('display', T::__('No'), ['site' => $site->getIdentifier(), 'show_link' => '0', 'link_field' => '1', 'keep_background' => '1']) . '</div></div>';
+        }
+        if (!$installation->isConnected()) {
+            $html .= '<div class="qw-card"><h2>' . $this->e(T::__('Use sets of Qwissit')) . '</h2><p>'
+                . $this->e(T::f('Ready-made sets for certifications and exams come from Qwissit. Connecting registers the site %s with Qwissit (address of the site, TYPO3 and extension version) and gives it its own key. Until then this website sends nothing to Qwissit.', SiteBase::of($site))) . '</p>' . $data
+                . '<p>' . $this->e(T::__('Terms and privacy:')) . ' <a href="https://www.qwissit.com/en/lms-licence-terms" target="_blank" rel="noopener">' . $this->e(T::__('licence terms')) . '</a> · '
+                . '<a href="https://www.qwissit.com/en/privacy" target="_blank" rel="noopener">' . $this->e(T::__('privacy policy')) . '</a></p>'
+                . '<p>' . $this->button('connect', T::__('Connect with Qwissit'), $sid, 'btn btn-primary') . '</p></div>';
+        } else {
+            $html .= '<div class="qw-card"><h2>' . $this->e(T::__('Connection')) . '</h2><p><span class="qw-ok">' . $this->e(T::__('Connected')) . '</span> '
+                . $this->e(T::f('since %s', $this->date($installation->connectedAt()))) . ' · ' . $this->e(SiteBase::of($site)) . '</p>' . $data
+                . '<div class="qw-row"><a class="btn btn-default" href="' . $this->e($this->url(['action' => 'connection', 'check' => 1] + $sid)) . '">' . $this->e(T::__('Check connection')) . '</a>'
+                . $this->button('disconnect', T::__('Disconnect'), $sid) . '</div>';
+            if (isset($params['check'])) {
+                $html .= '<ul class="list-unstyled">';
+                foreach ($this->check($client, $site) as [$state, $text]) {
+                    $mark = ['ok' => ['✓', 'qw-ok'], 'warn' => ['!', 'qw-warn'], 'error' => ['✗', 'qw-err']][$state];
+                    $html .= '<li><span class="' . $mark[1] . '">' . $mark[0] . '</span> ' . $this->e($text) . '</li>';
+                }
+                $html .= '</ul>';
+            }
+            $html .= '</div>' . $this->licences($client, $site);
+        }
+        $html .= $this->displayCard($client, $site);
+        if ($installation->isConnected()) {
+            $html .= $this->suggestCard($site);
+        }
+        return $html;
+    }
+
+    private function displayCard(Client $client, Site $site): string
+    {
+        $installation = $client->installation();
+        $kind = (string)$installation->setting('background', 'transparent');
+        $color = (string)$installation->setting('background_color', '#f5f0e8');
+        $login = (int)$installation->setting('login_page', 0);
+        $inner = '<input type="hidden" name="site" value="' . $this->e($site->getIdentifier()) . '">';
+        if ($installation->isConnected() && $installation->setting('show_link') !== null) {
+            $inner .= '<input type="hidden" name="link_field" value="1"><div class="form-check"><input type="checkbox" class="form-check-input" id="qw-show-link" name="show_link" value="1"'
+                . ($installation->setting('show_link') ? ' checked' : '') . '> <label class="form-check-label" for="qw-show-link">' . $this->e(T::__('Show a small link to qwissit.com below the Qwissit content elements')) . '</label></div>';
+        }
+        $inner .= '<fieldset class="mt-3"><legend class="h5">' . $this->e(T::__('Background')) . '</legend>';
+        foreach (['transparent' => T::__('Transparent: the background of the page shows through'), 'theme' => T::__('White'), 'custom' => T::__('Colour of your own')] as $value => $label) {
+            $inner .= '<div class="form-check"><input class="form-check-input" type="radio" id="qw-bg-' . $value . '" name="background" value="' . $value . '"' . ($kind === $value ? ' checked' : '') . '> '
+                . '<label class="form-check-label" for="qw-bg-' . $value . '">' . $this->e($label) . '</label>'
+                . ($value === 'custom' ? ' <input type="color" name="background_color" value="' . $this->e($color) . '" aria-label="' . $this->e(T::__('Colour of your own')) . '">' : '') . '</div>';
+        }
+        $inner .= '<p class="qw-muted">' . $this->e(T::__('Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.')) . '</p></fieldset>';
+        $inner .= '<div class="mt-3"><label for="qw-login">' . $this->e(T::__('Login page for guests (page uid)')) . '</label> <input type="number" min="0" class="form-control" style="max-width:160px" id="qw-login" name="login_page" value="' . $login . '">'
+            . '<p class="qw-muted">' . $this->e(T::__('Shown on content elements only for logged-in users, unless the element names its own login page.')) . '</p></div>';
+        return '<div class="qw-card" id="qwissit-display"><h2>' . $this->e(T::__('Display')) . '</h2>'
+            . $this->form('display', $inner . '<p><button type="submit" class="btn btn-default">' . $this->e(T::__('Save')) . '</button></p>', '') . '</div>';
+    }
+
+    private function suggestCard(Site $site): string
+    {
+        $inner = '<input type="hidden" name="site" value="' . $this->e($site->getIdentifier()) . '">'
+            . '<p><label for="qw-wish"><b>' . $this->e(T::__('Your suggestion')) . '</b></label><textarea id="qw-wish" name="wish" rows="3" class="form-control" required minlength="3" maxlength="1000" placeholder="'
+            . $this->e(T::__('e.g. “Biology: genetics” or “Basics of project management”')) . '"></textarea></p>'
+            . '<p><label for="qw-email"><b>' . $this->e(T::__('E-mail for an answer (optional)')) . '</b></label><input type="email" id="qw-email" name="email" class="form-control" style="max-width:400px" maxlength="255"></p>'
+            . '<p class="qw-muted">' . $this->e(T::__('Your text, the language and – only if you give it – your e-mail address go to Qwissit (qwissit.com). We use the address only for questions and to let you know when the set is ready.')) . '</p>'
+            . '<p><button type="submit" class="btn btn-default">' . $this->e(T::__('Send suggestion')) . '</button></p>';
+        return '<div class="qw-card" id="qwissit-suggest"><h2>' . $this->e(T::__('Your set is not there?')) . '</h2><p>'
+            . $this->e(T::__('Suggest a set to us – for an exam, a subject or a curriculum. We usually create new sets within 3 working days; then you find it here in the choice.')) . '</p>'
+            . $this->form('suggest', $inner, '') . '</div>';
+    }
+
+    private function statusText(string $status): string
+    {
+        $texts = ['active' => T::__('active'), 'expired' => T::__('expired'), 'ended' => T::__('ended')];
+        return $texts[$status] ?? $status;
+    }
+
+    /** Sets used in Qwissit elements of the pages of a site. */
+    private function usedSets(Site $site): array
+    {
+        $sets = [];
+        foreach (Db::rows('tt_content', "SELECT uid, pid, CType, pi_flexform, sys_language_uid, l18n_parent FROM tt_content WHERE CType = 'qwissit_quiz' AND deleted = 0") as $row) {
+            try {
+                if (GeneralUtility::makeInstance(SiteFinder::class)->getSiteByPageId((int)$row['pid'])->getIdentifier() !== $site->getIdentifier()) {
+                    continue;
+                }
+            } catch (\Throwable $e) {
+                continue;
+            }
+            $settings = Settings::fromRow($row);
+            if ($settings && $settings['source'] === 'qwissit' && $settings['set']) {
+                $sets[$settings['set']] = $settings['set'];
+            }
+        }
+        return array_values($sets);
+    }
+
+    private function licences(Client $client, Site $site): string
+    {
+        $lang = T::lang();
+        $sid = ['site' => $site->getIdentifier()];
+        $html = '<div class="qw-card" id="qwissit-licences"><h2>' . $this->e(T::__('Licences')) . '</h2>';
+        try {
+            $licences = $client->request('GET', '/lms/v1/licenses?lang=' . rawurlencode($lang))['licenses'] ?? [];
+            $catalog = $client->catalog($lang);
+        } catch (ApiError $e) {
+            return $html . '<p>' . $this->e(T::__('Qwissit cannot be reached at the moment.')) . '</p></div>';
+        }
+        $used = [];
+        foreach ($this->usedSets($site) as $setId) {
+            $set = Client::findSet($catalog, $setId);
+            if ($set && empty($set['usable'])) {
+                $used[$setId] = $set;
+            }
+        }
+        $current = [];
+        foreach ($licences as $l) {
+            if (($l['status'] ?? 'active') !== 'ended') {
+                $current[(int)$l['set']] = true;
+            }
+        }
+        $rows = '';
+        foreach ($licences as $l) {
+            $actions = '';
+            $status = (string)($l['status'] ?? 'active');
+            if ($status === 'ended') {
+                if (isset($current[(int)$l['set']])) {
+                    continue;
+                }
+                $current[(int)$l['set']] = true;
+                $actions .= $this->button('checkout', T::__('Get a licence'), ['set' => $l['set'], 'kind' => 'new'] + $sid, 'btn btn-primary');
+            }
+            if (!empty($l['can_renew'])) {
+                $actions .= $this->button('checkout', T::__('Renew'), ['set' => $l['set'], 'kind' => 'renew'] + $sid);
+            }
+            unset($used[(int)$l['set']]);
+            $months = (int)($l['months'] ?? 0);
+            $term = $months > 0 ? T::n('%d month', '%d months', $months) : '–';
+            $until = !empty($l['valid_until']) ? $this->date((int)strtotime((string)$l['valid_until'])) : '–';
+            $rows .= '<tr><td>' . $this->e((string)$l['set_name']) . '</td><td>' . $this->e($term) . '</td><td>' . $this->e($until) . '</td><td>' . $this->e($this->statusText($status)) . '</td><td>' . $actions . '</td></tr>';
+        }
+        foreach ($used as $set) {
+            $rows .= '<tr><td>' . $this->e((string)$set['name']) . '</td><td colspan="3">' . $this->e(!empty($set['trial']) ? T::__('Trial – no licence') : T::__('No licence')) . '</td><td>'
+                . $this->button('checkout', T::__('Get a licence'), ['set' => $set['id'], 'kind' => 'new'] + $sid, 'btn btn-primary') . '</td></tr>';
+        }
+        if ($rows === '') {
+            $html .= '<p>' . $this->e(T::__('No licences yet. Free sets need none; paid sets run as a trial until a licence is there.')) . '</p>';
+        } else {
+            $html .= '<div class="table-fit"><table class="table table-striped"><thead><tr><th>' . $this->e(T::__('Set')) . '</th><th>' . $this->e(T::__('Term')) . '</th><th>'
+                . $this->e(T::__('Valid until')) . '</th><th>' . $this->e(T::__('Status')) . '</th><th></th></tr></thead><tbody>' . $rows . '</tbody></table></div>'
+                . '<p class="qw-muted">' . $this->e(T::__('A licence is for everyone on this website, with no limit on the number of people. It ends by itself; from 30 days before the end (7 days for a licence of one month) it can be renewed here.')) . '</p>';
+        }
+        $key = '<input type="hidden" name="site" value="' . $this->e($site->getIdentifier()) . '"><div class="qw-row"><label for="qwissit-key-field">' . $this->e(T::__('Licence key')) . '</label>'
+            . '<input type="text" id="qwissit-key-field" name="key" class="form-control" style="max-width:360px" autocomplete="off" required>'
+            . '<button type="submit" class="btn btn-default">' . $this->e(T::__('Redeem')) . '</button></div>';
+        return $html . '<div id="qwissit-key">' . $this->form('redeem', $key, '') . '</div></div>';
+    }
+
+    /** Self-check: reachability, signature, proxy (as a browser sees it), scheduled task. */
+    private function check(Client $client, Site $site): array
+    {
+        $rows = [];
+        $start = microtime(true);
+        try {
+            $status = $client->request('GET', '/lms/v1/status', null, true, Client::ROUND_TIMEOUT);
+            $rows[] = ['ok', T::f('Qwissit reachable (%d ms)', (int)round((microtime(true) - $start) * 1000))];
+            $rows[] = ['ok', T::__('Signature correct')];
+            if (($status['status'] ?? 'active') !== 'active') {
+                $rows[] = ['warn', T::f('Qwissit names this installation as "%s".', (string)$status['status'])];
+            }
+        } catch (ApiError $e) {
+            $rows[] = $e->codeName === 'unreachable'
+                ? ['error', T::__('Qwissit cannot be reached from this server.') . ' ' . $e->getMessage()]
+                : ['error', T::__('Qwissit refuses the signature of this site. Connect again.') . ' (' . $e->codeName . ')'];
+        }
+        $base = rtrim(SiteBase::ofDefaultLanguage($site), '/');
+        $code = 0;
+        $type = '';
+        try {
+            $probe = GeneralUtility::makeInstance(RequestFactory::class)->request($base . '/_qwissit/p/widget/v1/qwissit-widget.js', 'GET', ['timeout' => 20, 'http_errors' => false, 'verify' => false]);
+            $code = $probe->getStatusCode();
+            $type = $probe->getHeaderLine('Content-Type');
+        } catch (\Throwable $e) {
+            $code = 0;
+        }
+        $rows[] = $code === 200 && str_contains($type, 'javascript')
+            ? ['ok', T::__('Proxy delivers player, fonts and pictures')]
+            : ['error', T::f('The proxy of this site does not answer as expected (HTTP %d). Check that requests to unknown paths reach TYPO3 (index.php).', $code)];
+        $last = $client->installation()->lastSync();
+        $rows[] = $last === 0
+            ? ['warn', T::__('The command qwissit:sync-results has not run yet. Plan it hourly in the Scheduler (task "Execute console commands").')]
+            : ($last < time() - 2 * 3600
+                ? ['warn', T::f('The command qwissit:sync-results last ran on %s. Plan it hourly in the Scheduler.', $this->date($last) . ' ' . date('H:i', $last))]
+                : ['ok', T::f('Results of closed tabs were last fetched on %s.', $this->date($last) . ' ' . date('H:i', $last))]);
+        return $rows;
+    }
+
+    private function connect(): ResponseInterface
+    {
+        $site = $this->site();
+        if ($site === null) {
+            return $this->back('connection', 'error', T::__('Not found.'));
+        }
+        try {
+            $this->client($site)->register(SiteBase::of($site));
+        } catch (ApiError $e) {
+            return $this->back('connection', 'error', T::f('Connecting failed: %s', $e->getMessage()), ['site' => $site->getIdentifier()]);
+        }
+        return $this->back('connection', 'success', T::__('This site is connected with Qwissit.'), ['site' => $site->getIdentifier()]);
+    }
+
+    private function disconnect(): ResponseInterface
+    {
+        $site = $this->site();
+        if ($site !== null) {
+            $this->client($site)->disconnect();
+        }
+        return $this->back('connection', 'success', T::__('The connection was removed. Results on this site stay.'), ['site' => $site ? $site->getIdentifier() : '']);
+    }
+
+    private function display(): ResponseInterface
+    {
+        $site = $this->site();
+        if ($site === null) {
+            return $this->back('connection', 'error', T::__('Not found.'));
+        }
+        $post = (array)$this->request->getParsedBody();
+        $installation = $this->client($site)->installation();
+        $values = [];
+        if (!empty($post['link_field'])) {
+            $values['show_link'] = !empty($post['show_link']);
+        }
+        if (empty($post['keep_background'])) {
+            $kind = (string)($post['background'] ?? 'transparent');
+            $values['background'] = in_array($kind, ['transparent', 'theme', 'custom'], true) ? $kind : 'transparent';
+            $color = strtolower((string)($post['background_color'] ?? ''));
+            if (preg_match('/^#[0-9a-f]{6}$/', $color)) {
+                $values['background_color'] = $color;
+            }
+            $values['login_page'] = max(0, (int)($post['login_page'] ?? 0));
+        }
+        $installation->setSettings($values);
+        $this->flushElementPages($site);
+        return $this->back('connection', 'success', T::__('Saved.'), ['site' => $site->getIdentifier()]);
+    }
+
+    private function suggest(): ResponseInterface
+    {
+        $site = $this->site();
+        $post = (array)$this->request->getParsedBody();
+        $error = $site ? $this->client($site)->suggest((string)($post['wish'] ?? ''), (string)($post['email'] ?? ''), T::lang()) : T::__('Not found.');
+        if ($error !== '') {
+            return $this->back('connection', 'error', $error, ['site' => $site ? $site->getIdentifier() : '']);
+        }
+        return $this->back('connection', 'success', T::__('Thank you! Your suggestion has reached Qwissit. It should be available to choose within 3 working days.'), ['site' => $site->getIdentifier()]);
+    }
+
+    private function redeem(): ResponseInterface
+    {
+        $site = $this->site();
+        if ($site === null) {
+            return $this->back('connection', 'error', T::__('Not found.'));
+        }
+        $client = $this->client($site);
+        $key = trim((string)(((array)$this->request->getParsedBody())['key'] ?? ''));
+        try {
+            $client->request('POST', '/lms/v1/license/redeem', ['key' => $key]);
+        } catch (ApiError $e) {
+            $text = $e->codeName === 'key_moodle_only' ? T::__('This key is valid for Moodle only.') : T::f('The key could not be redeemed: %s', $e->getMessage());
+            return $this->back('connection', 'error', $text, ['site' => $site->getIdentifier()]);
+        }
+        $this->licenceChanged($client);
+        return $this->back('connection', 'success', T::__('The licence is active.'), ['site' => $site->getIdentifier()]);
+    }
+
+    /**
+     * Purchase or renewal: to the purchase page of Qwissit, back to the module afterwards. A form of the module
+     * (POST with token) or the link "Get a licence" of a note on the page (GET, administrators only).
+     */
+    private function checkout(bool $admin): ResponseInterface
+    {
+        if (!$admin) {
+            return $this->forbidden();
+        }
+        $site = $this->site();
+        if ($site === null) {
+            return $this->back('connection', 'error', T::__('Not found.'));
+        }
+        $client = $this->client($site);
+        $input = $this->request->getMethod() === 'POST' ? (array)$this->request->getParsedBody() : $this->request->getQueryParams();
+        $set = max(0, (int)($input['set'] ?? 0));
+        $kind = in_array($input['kind'] ?? 'new', ['new', 'renew'], true) ? (string)($input['kind'] ?? 'new') : 'new';
+        try {
+            $link = $client->request('POST', '/lms/v1/license/checkout', [
+                'set' => $set,
+                'kind' => $kind,
+                'return_url' => $this->url(['action' => 'connection', 'site' => $site->getIdentifier(), 'bought' => $set], true),
+                'lang' => T::lang(),
+            ]);
+        } catch (ApiError $e) {
+            return $this->back('connection', 'error', T::f('The purchase page could not be opened: %s', $e->getMessage()), ['site' => $site->getIdentifier()]);
+        }
+        if (($link['status'] ?? '') === 'licensed' || empty($link['url'])) {
+            $this->licenceChanged($client);
+            return $this->back('connection', 'success', T::__('This set has a licence already.'), ['site' => $site->getIdentifier()]);
+        }
+        // The purchase page lies at Qwissit: only an address of the configured server.
+        $url = (string)$link['url'];
+        if (parse_url($url, PHP_URL_HOST) !== parse_url(Client::server(), PHP_URL_HOST)) {
+            return $this->back('connection', 'error', T::f('The purchase page could not be opened: %s', 'host'), ['site' => $site->getIdentifier()]);
+        }
+        return new RedirectResponse($url);
+    }
+
+    /** A licence came or changed: fresh catalogue and the pages with Qwissit elements out of the page cache. */
+    private function licenceChanged(Client $client): void
+    {
+        $client->installation()->forget();
+        $site = $this->site();
+        if ($site !== null) {
+            $this->flushElementPages($site);
+        }
+    }
+
+    private function flushElementPages(Site $site): void
+    {
+        $tags = [];
+        foreach (Db::rows('tt_content', "SELECT DISTINCT pid FROM tt_content WHERE CType = 'qwissit_quiz' AND deleted = 0") as $row) {
+            $tags[] = 'pageId_' . (int)$row['pid'];
+        }
+        if ($tags) {
+            GeneralUtility::makeInstance(CacheManager::class)->flushCachesInGroupByTags('pages', $tags);
+        }
+    }
+
+    // ----- Data of a person ----------------------------------------------------------------------------------------
+
+    private function personUser(): ?array
+    {
+        $input = $this->request->getMethod() === 'POST' ? (array)$this->request->getParsedBody() : $this->request->getQueryParams();
+        $who = trim((string)($input['who'] ?? ''));
+        if ($who === '') {
+            return null;
+        }
+        $row = ctype_digit($who)
+            ? Db::row('fe_users', 'SELECT uid, username, name, email FROM fe_users WHERE uid = ? AND deleted = 0', [(int)$who])
+            : Db::row('fe_users', 'SELECT uid, username, name, email FROM fe_users WHERE (username = ? OR email = ?) AND deleted = 0', [$who, $who]);
+        return $row;
+    }
+
+    /** Results of a frontend user on all sites of this TYPO3. */
+    private function personResults(int $userId): array
+    {
+        $out = [];
+        foreach (Installation::all() as $installation) {
+            $learner = (new Client($installation))->learnerUser($userId);
+            foreach (Db::rows(Results::TABLE, 'SELECT * FROM ' . Results::TABLE . ' WHERE installation = ? AND learner = ? ORDER BY finished_at', [$installation->uid(), $learner]) as $row) {
+                $out[] = [
+                    'site' => $installation->siteIdentifier(),
+                    'activity' => $row['activity'],
+                    'page' => (int)$row['page'],
+                    'mode' => $row['mode'],
+                    'grade' => (int)$row['grade'],
+                    'correct' => (int)$row['correct'],
+                    'total' => (int)$row['total'],
+                    'finished_at' => gmdate('c', (int)$row['finished_at']),
+                ];
+            }
+        }
+        return $out;
+    }
+
+    private function personPage(): string
+    {
+        $user = $this->personUser();
+        $who = (string)($this->request->getQueryParams()['who'] ?? '');
+        $html = '<div class="qw-card"><h2>' . $this->e(T::__('Data of a person')) . '</h2><p>' . $this->e(T::__('Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself.')) . '</p>'
+            . '<form method="get" action="' . $this->e($this->url()) . '" class="qw-row">';
+        foreach ($this->hiddenRouteParams() as $name => $value) {
+            $html .= '<input type="hidden" name="' . $this->e($name) . '" value="' . $this->e($value) . '">';
+        }
+        $html .= '<input type="hidden" name="action" value="person"><label for="qw-who">' . $this->e(T::__('User name, e-mail or uid')) . '</label>'
+            . '<input type="text" id="qw-who" name="who" class="form-control" style="max-width:320px" value="' . $this->e($who) . '" required>'
+            . '<button class="btn btn-default">' . $this->e(T::__('Show')) . '</button></form>';
+        if ($who !== '' && $user === null) {
+            $html .= '<p>' . $this->e(T::__('No frontend user found.')) . '</p>';
+        }
+        if ($user !== null) {
+            $results = $this->personResults((int)$user['uid']);
+            $html .= '<p><b>' . $this->e((string)$user['username']) . '</b> · ' . $this->e(T::n('%d result', '%d results', count($results))) . '</p><div class="qw-row">'
+                . $this->button('export', T::__('Export as JSON'), ['who' => (string)$user['uid']])
+                . $this->button('forget', T::__('Delete the data of this person'), ['who' => (string)$user['uid']], 'btn btn-danger') . '</div>';
+        }
+        $html .= '</div><div class="qw-card"><h2>' . $this->e(T::__('Text for your privacy policy')) . '</h2><p>'
+            . $this->e(T::__('This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.'))
+            . '</p></div>';
+        return $html;
+    }
+
+    private function export(): ResponseInterface
+    {
+        $user = $this->personUser();
+        if ($user === null) {
+            return $this->back('person', 'error', T::__('No frontend user found.'));
+        }
+        $json = (string)json_encode(['user' => (int)$user['uid'], 'username' => (string)$user['username'], 'results' => $this->personResults((int)$user['uid'])], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $response = new Response('php://temp', 200, [
+            'Content-Type' => 'application/json; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="qwissit-user-' . (int)$user['uid'] . '.json"',
+            'Cache-Control' => 'no-store',
+        ]);
+        $response->getBody()->write($json);
+        return $response;
+    }
+
+    private function forget(): ResponseInterface
+    {
+        $user = $this->personUser();
+        if ($user === null) {
+            return $this->back('person', 'error', T::__('No frontend user found.'));
+        }
+        [$removed, $open] = Privacy::forgetUser((int)$user['uid']);
+        $text = ($removed ? T::__('The results on this website were deleted.') : T::__('There were no results on this website.'))
+            . ' ' . ($open ? T::__('Qwissit could not be reached; the deletion there is sent again within the hour.') : T::__('The data at Qwissit were deleted as well.'));
+        return $this->back('person', 'success', $text);
+    }
+}

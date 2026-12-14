@@ -1,0 +1,399 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Makewert\Qwissit\Http;
+
+use Makewert\Qwissit\Api\ApiError;
+use Makewert\Qwissit\Api\Client;
+use Makewert\Qwissit\Content\Access;
+use Makewert\Qwissit\Content\Settings;
+use Makewert\Qwissit\Frontend\Block;
+use Makewert\Qwissit\Local\Engine;
+use Makewert\Qwissit\Local\LocalError;
+use Makewert\Qwissit\Results\Results;
+use Makewert\Qwissit\Service\Env;
+use Makewert\Qwissit\Service\T;
+use TYPO3\CMS\Core\Cache\CacheManager;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+
+/**
+ * Endpoints of the element's script under <site language>/_qwissit/api/: pane, start, learning, result, course,
+ * overview. The same JSON as the routes of the WordPress plugin, so the script is shared. The browser names only
+ * page, uid, mode (and course); set, course and the rest are read from the saved content element.
+ */
+final class Endpoints
+{
+    /** Cookie of a guest: a random value, its pseudonym is made from it with the salt of the site. */
+    public const GUEST_COOKIE = 'qwissit_guest';
+    public const GUESTS_PER_HOUR = 10;
+    public const MODES = ['easy', 'medium', 'hard', 'extra', 'exam', 'trial'];
+
+    private Env $env;
+    private array $body;
+    /** @var array<string,string> cookies for the answer */
+    public array $cookies = [];
+
+    public function __construct(Env $env, array $body)
+    {
+        $this->env = $env;
+        $this->body = $body;
+    }
+
+    /** @return array{0:int,1:array} status, JSON */
+    public function handle(string $route): array
+    {
+        try {
+            switch ($route) {
+                case 'pane':
+                    return [200, $this->pane()];
+                case 'start':
+                    return [200, $this->start()];
+                case 'learning':
+                    return [200, $this->learning()];
+                case 'result':
+                    return [200, $this->result()];
+                case 'course':
+                    return [200, $this->course()];
+                case 'overview':
+                    return [200, $this->overview()];
+            }
+            return self::error(404, 'Not found.');
+        } catch (EndpointError $e) {
+            return self::error($e->status, $e->getMessage());
+        }
+    }
+
+    public static function error(int $status, string $message): array
+    {
+        return [$status, ['code' => 'qwissit', 'message' => T::__($message), 'data' => ['status' => $status]]];
+    }
+
+    private function page(): int
+    {
+        $page = (int)($this->body['post'] ?? 0);
+        $uid = (string)($this->body['uid'] ?? '');
+        if ($page < 1 || !preg_match('/^[1-9]\d{0,9}(c[1-9]\d{0,9})?$/', $uid)) {
+            throw new EndpointError(400, 'Not found.');
+        }
+        return $page;
+    }
+
+    /** The element the call names (the one of the default language, visible to this person). */
+    private function element(): array
+    {
+        $page = $this->page();
+        $uid = (string)$this->body['uid'];
+        $contentUid = (int)$uid;
+        $row = Access::element($this->env, $page, $contentUid);
+        $element = $row ? Settings::fromRow($row) : null;
+        if ($element === null) {
+            throw new EndpointError(404, 'Not found.');
+        }
+        return $element;
+    }
+
+    /** The block a call names, with set, course and state. */
+    private function block(): array
+    {
+        $element = $this->element();
+        $settings = Settings::find($element, (string)$this->body['uid']);
+        if (!$settings || ($settings['source'] !== 'local' && !$this->env->client->isConnected())) {
+            throw new EndpointError(404, 'Not found.');
+        }
+        $this->useLocale($settings);
+        [$set, $course] = Block::lookup($this->env, $settings);
+        // A course of a set element must belong to the set.
+        if (isset($settings['parent']) && $settings['course'] && !$course) {
+            throw new EndpointError(404, 'Not available.');
+        }
+        $state = Block::state($set, $course);
+        if ($state === null || $state === 'locked' || ($settings['course'] && !$course)) {
+            throw new EndpointError(404, 'Not available.');
+        }
+        return [
+            'settings' => $settings,
+            'set' => $set,
+            'course' => $course,
+            'state' => $state,
+            'activity' => Settings::activity($settings['uid']),
+            'tabs' => Block::tabs($settings, $course, $state),
+            // Editors of the page play previews: no result is saved.
+            'preview' => $this->env->isEditor((int)$settings['page']),
+        ];
+    }
+
+    /** An element of an own set answers in the language its page names (only a language of the site). */
+    private function useLocale(array $settings): void
+    {
+        if ($settings['source'] === 'local' && isset($this->body['locale']) && is_string($this->body['locale'])) {
+            \Makewert\Qwissit\Local\Languages::useLocale($this->env, $this->body['locale']);
+        }
+    }
+
+    private function setBlock(): array
+    {
+        $element = $this->element();
+        if ($element['scope'] !== 'set' || (string)$this->body['uid'] !== $element['uid'] || ($element['source'] !== 'local' && !$this->env->client->isConnected())) {
+            throw new EndpointError(404, 'Not found.');
+        }
+        $this->useLocale($element);
+        [$set] = Block::lookup($this->env, $element);
+        if (!$set || (empty($set['usable']) && empty($set['trial']))) {
+            throw new EndpointError(404, 'Not available.');
+        }
+        return ['settings' => $element, 'set' => $set];
+    }
+
+    /** course {post, uid, course}: a course of a set element (or "exam") as an element of its own. */
+    private function course(): array
+    {
+        $block = $this->setBlock();
+        $which = (string)($this->body['course'] ?? '');
+        if ($which === 'exam') {
+            if (!$block['settings']['setExam'] || empty($block['set']['usable'])) {
+                throw new EndpointError(404, 'Not available.');
+            }
+            $settings = Settings::setExam($block['settings']);
+            $title = T::__('Exam of the whole set');
+        } elseif (preg_match('/^[1-9]\d{0,9}$/', $which)) {
+            $course = Client::findCourse($block['set'], (int)$which);
+            if (!$course) {
+                throw new EndpointError(404, 'Not available.');
+            }
+            $settings = Settings::forCourse($block['settings'], (int)$which);
+            $title = (string)$course['name'];
+        } else {
+            throw new EndpointError(400, 'Not available.');
+        }
+        return ['title' => $title, 'html' => Block::render($this->env, $settings, true)];
+    }
+
+    /** overview {post, uid}: best results of this person in the courses of a set element. */
+    private function overview(): array
+    {
+        $block = $this->setBlock();
+        $who = $this->learner($block, false);
+        $courses = [];
+        if ($who !== null) {
+            $source = $block['settings']['source'] === 'local' ? Results::SOURCE_LOCAL : Results::SOURCE_QWISSIT;
+            $courses = Results::overview($this->env->client->installation()->uid(), Settings::activity($block['settings']['uid']), $who[0], $source);
+        }
+        return ['courses' => (object)$courses];
+    }
+
+    private function hasMode(array $block, string $mode): bool
+    {
+        if ($block['state'] === 'trial') {
+            return $mode === 'trial' && in_array('practise', $block['tabs'], true);
+        }
+        if ($mode === 'exam') {
+            return in_array('exam', $block['tabs'], true);
+        }
+        return in_array('practise', $block['tabs'], true) && isset(Block::levels($block['course'])[$mode]);
+    }
+
+    /**
+     * Pseudonym of the person: the frontend user, or a guest with the cookie. Null if the element is for users only
+     * or a new guest is refused.
+     *
+     * @return array{0:string,1:int}|null learner, frontend user (0 = guest)
+     */
+    public function learner(array $block, bool $create): ?array
+    {
+        $client = $this->env->client;
+        $userId = $this->env->userId();
+        if ($userId > 0) {
+            $learner = $client->learnerUser($userId);
+            Results::rememberUser($client->installation()->uid(), $learner, $userId);
+            return [$learner, $userId];
+        }
+        if (empty($block['settings']['guests'])) {
+            return null;
+        }
+        $random = (string)($this->env->request->getCookieParams()[self::GUEST_COOKIE] ?? '');
+        if (!preg_match('/^[a-f0-9]{64}$/', $random)) {
+            if (!$create || !$this->newGuestAllowed()) {
+                return null;
+            }
+            $random = bin2hex(random_bytes(32));
+            $this->cookies[self::GUEST_COOKIE] = $random;
+        }
+        return [$client->learnerGuest($random), 0];
+    }
+
+    /** Limit of new guests per address and hour, so no script fills Qwissit with pseudonyms. */
+    private function newGuestAllowed(): bool
+    {
+        $limit = (int)($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['guestsPerHour'] ?? self::GUESTS_PER_HOUR);
+        if ($limit <= 0) {
+            return true;
+        }
+        $cache = GeneralUtility::makeInstance(CacheManager::class)->getCache('qwissit');
+        $key = 'guests_' . substr(hash_hmac('sha256', $this->env->clientIp() . '|' . gmdate('YmdH'), $this->env->client->installation()->salt()), 0, 20);
+        $count = (int)$cache->get($key);
+        if ($count >= $limit) {
+            return false;
+        }
+        $cache->set($key, $count + 1, [], 3600);
+        return true;
+    }
+
+    private function launchBody(array $block, string $learner, string $mode, bool $resumeOnly, bool $withFinished = false): array
+    {
+        return [
+            'with_finished' => $withFinished,
+            'activity' => $block['activity'],
+            'learner' => $learner,
+            'lang' => $this->env->lang,
+            'target' => Settings::target($block['settings'], $mode),
+            'preview' => $block['preview'],
+            'resume_only' => $resumeOnly,
+            // Own sets: the language of the page (stays on this site).
+            'locale' => $block['settings']['source'] === 'local' ? (string)$this->env->language->getLanguageId() : '',
+            // Where the player loads its files from: part of the signed call, the browser cannot choose it.
+            'base' => $this->env->proxyBase(),
+        ];
+    }
+
+    /** @throws ApiError|LocalError */
+    private function launch(array $block, array $body): array
+    {
+        if ($block['settings']['source'] === 'local') {
+            return Engine::launch($this->env, $block['settings'], $body);
+        }
+        unset($body['user'], $body['locale']);
+        return $this->env->client->request('POST', '/lms/v1/launch', $body, true, Client::ROUND_TIMEOUT);
+    }
+
+    private function common(array $block): array
+    {
+        return [
+            'preview' => $block['preview'],
+            'note' => $block['state'] === 'trial' ? Block::licenceNote($this->env, $block['set'], 'trial') : '',
+            'play' => $this->env->proxyUrl('lms/v1/play'),
+        ];
+    }
+
+    private function refused(\Throwable $e): string
+    {
+        $code = $e instanceof ApiError ? $e->codeName : 'local';
+        if ($code === 'unreachable') {
+            $text = T::__('Qwissit cannot be reached at the moment. Please try again later.');
+        } else {
+            $text = T::__('The round cannot start.') . ($this->env->isAdmin() ? ' (' . $code . ')' : '');
+        }
+        return '<div class="qw-note">' . htmlspecialchars($text) . '</div>';
+    }
+
+    /** pane {post, uid, mode}: the start screen of a mode for this person, or the running round. */
+    private function pane(): array
+    {
+        $block = $this->block();
+        $mode = (string)($this->body['mode'] ?? '');
+        if ($mode === '') {
+            $mode = $block['state'] === 'trial' ? 'trial' : (in_array('practise', $block['tabs'], true) ? (string)array_key_first(Block::levels($block['course'])) : 'exam');
+        }
+        if (!in_array($mode, self::MODES, true) || !$this->hasMode($block, $mode)) {
+            throw new EndpointError(400, 'Not available.');
+        }
+        $answer = $this->common($block) + ['mode' => $mode];
+        $who = $this->learner($block, false);
+        if ($who === null) {
+            $answer['html'] = empty($block['settings']['guests'])
+                ? Block::loginScreen($this->env, $block['settings'], $block['set'], $block['course'])
+                : Block::startScreen($block['settings'], $block['set'], $block['course'], $mode, null, [null, 0], true);
+            return $answer;
+        }
+        try {
+            $launch = $this->launch($block, $this->launchBody($block, $who[0], $mode, true, $mode !== 'exam'));
+        } catch (ApiError | LocalError $e) {
+            return $answer + ['html' => $this->refused($e)];
+        }
+        return $answer + $this->screen($block, $who[0], $mode, $launch);
+    }
+
+    /** Screen for a launch: the running round (token for the player), the finished one or the start screen. */
+    private function screen(array $block, string $learner, string $mode, array $launch): array
+    {
+        $installation = $this->env->client->installation()->uid();
+        $standing = Results::standing($installation, $block['activity'], $learner, $mode);
+        $progress = is_array($launch['progress'] ?? null) ? $launch['progress'] : null;
+        $token = (string)($launch['launch_token'] ?? '');
+        $frame = Block::frame('qw-player-' . $block['settings']['uid'] . '-' . $mode, 'Qwissit');
+        if ($token !== '' && empty($launch['finished'])) {
+            $note = !empty($launch['time_up']) ? '<div class="qw-note">' . htmlspecialchars(T::__('The time of this exam is up. Its result follows.')) . '</div>' : '';
+            return ['html' => $note . '<p class="qw-saved" hidden></p>' . $frame, 'token' => $token, 'review' => false];
+        }
+        if ($token !== '') {
+            $last = Results::lastRound($installation, $block['activity'], $learner, $mode);
+            if ($last) {
+                return [
+                    'html' => Block::finishedScreen($block['settings'], $block['set'], $block['course'], $mode, $last, $standing, $progress)
+                        . '<div class="qw-review" hidden>' . $frame . '</div>',
+                    'token' => $token,
+                    'review' => true,
+                ];
+            }
+        }
+        return ['html' => Block::startScreen($block['settings'], $block['set'], $block['course'], $mode, $progress, $standing, true), 'token' => ''];
+    }
+
+    /** start {post, uid, mode}: open a new round (or continue the running one) and give its start token. */
+    private function start(): array
+    {
+        $block = $this->block();
+        $mode = (string)($this->body['mode'] ?? '');
+        if (!in_array($mode, self::MODES, true) || !$this->hasMode($block, $mode)) {
+            throw new EndpointError(400, 'Not available.');
+        }
+        $answer = $this->common($block) + ['mode' => $mode];
+        $who = $this->learner($block, true);
+        if ($who === null) {
+            $answer['html'] = empty($block['settings']['guests'])
+                ? Block::loginScreen($this->env, $block['settings'], $block['set'], $block['course'])
+                : '<div class="qw-note">' . htmlspecialchars(T::__('Too many new guests from your network. Please try again later or log in.')) . '</div>';
+            return $answer;
+        }
+        try {
+            $launch = $this->launch($block, $this->launchBody($block, $who[0], $mode, false) + ['user' => $who[1]]);
+        } catch (ApiError | LocalError $e) {
+            return $answer + ['html' => $this->refused($e)];
+        }
+        return $answer + $this->screen($block, $who[0], $mode, $launch);
+    }
+
+    /** learning {post, uid}: start token of the learning page (no person needed). */
+    private function learning(): array
+    {
+        $block = $this->block();
+        if (!in_array('learn', $block['tabs'], true) || $block['settings']['source'] === 'local') {
+            throw new EndpointError(400, 'Not available.');
+        }
+        try {
+            $launch = $this->env->client->request('POST', '/lms/v1/learning/launch', [
+                'course' => $block['settings']['course'],
+                'lang' => $this->env->lang,
+                'base' => $this->env->proxyBase(),
+            ], true, Client::ROUND_TIMEOUT);
+        } catch (ApiError $e) {
+            return ['token' => '', 'message' => T::__('The learning page cannot be loaded at the moment.')];
+        }
+        return ['token' => (string)$launch['launch_token'], 'url' => $this->env->proxyUrl('lms/v1/learning')];
+    }
+
+    /** result {post, uid, token}: the signed result of the player, confirmed by Qwissit and stored. */
+    private function result(): array
+    {
+        $block = $this->block();
+        $who = $this->learner($block, false);
+        $token = (string)($this->body['token'] ?? '');
+        if ($who === null || $token === '' || strlen($token) > 4000) {
+            return ['saved' => false, 'message' => T::__('The result could not be saved.')];
+        }
+        if (Engine::isLocal($token)) {
+            return Engine::confirm($this->env, $block['activity'], $who[0], $token);
+        }
+        return Results::confirm($this->env->client, $block['settings'], $block['activity'], $who[0], $who[1], $token);
+    }
+}

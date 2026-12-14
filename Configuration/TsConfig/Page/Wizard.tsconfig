@@ -1,0 +1,21 @@
+mod.wizards.newContentElement.wizardItems.plugins {
+    elements {
+        qwissit_quiz {
+            iconIdentifier = qwissit-quiz
+            title = LLL:EXT:qwissit/Resources/Private/Language/locallang_be.xlf:quiz.title
+            description = LLL:EXT:qwissit/Resources/Private/Language/locallang_be.xlf:quiz.description
+            tt_content_defValues {
+                CType = qwissit_quiz
+            }
+        }
+        qwissit_progress {
+            iconIdentifier = qwissit-progress
+            title = LLL:EXT:qwissit/Resources/Private/Language/locallang_be.xlf:progress.title
+            description = LLL:EXT:qwissit/Resources/Private/Language/locallang_be.xlf:progress.description
+            tt_content_defValues {
+                CType = qwissit_progress
+            }
+        }
+    }
+    show := addToList(qwissit_quiz,qwissit_progress)
+}

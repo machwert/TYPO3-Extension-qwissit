@@ -1,0 +1,15 @@
+.qw-be { max-width: 1100px; }
+.qw-be .qw-card { border: 1px solid #d7d7d7; border-radius: 6px; padding: 16px 20px; margin: 0 0 18px; background: #fff; }
+.qw-be .qw-card h2 { margin-top: 0; font-size: 1.2em; }
+.qw-be .qw-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.qw-be .qw-nav a { padding: 6px 12px; border: 1px solid #c3c3c3; border-radius: 4px; text-decoration: none; }
+.qw-be .qw-nav a[aria-current="page"] { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+.qw-be .qw-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.qw-be form.qw-inline { display: inline; }
+.qw-be .qw-ok { color: #1e7e34; font-weight: 600; }
+.qw-be .qw-warn { color: #8a6300; font-weight: 600; }
+.qw-be .qw-err { color: #b42318; font-weight: 600; }
+.qw-be .qw-pct { display: inline-block; min-width: 44px; text-align: center; padding: 1px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; background: #fcf0d0; color: #6b4e00; }
+.qw-be .qw-pct.qw-passed { background: #e3f4e1; color: #1e5e1c; }
+.qw-be .qw-muted { color: #666; }
+.qw-be table.table td, .qw-be table.table th { vertical-align: middle; }

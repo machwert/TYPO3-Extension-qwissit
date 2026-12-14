@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="fr" datatype="plaintext" original="EXT:qwissit/Resources/Private/Language/locallang_be.xlf" product-name="qwissit">
+		<header/>
+		<body>
+			<trans-unit id="quiz.title" resname="quiz.title">
+				<source>Qwissit quiz</source>
+				<target state="translated">Quiz Qwissit</target>
+			</trans-unit>
+			<trans-unit id="quiz.description" resname="quiz.description">
+				<source>A Qwissit set or an own set: learning page, practice in levels and exam, or a whole set as a list of courses.</source>
+				<target state="translated">Une série Qwissit ou une série propre : page d’apprentissage, entraînement par niveaux et examen, ou une série complète sous forme de liste de cours.</target>
+			</trans-unit>
+			<trans-unit id="quiz.tab" resname="quiz.tab">
+				<source>Qwissit</source>
+				<target state="translated">Qwissit</target>
+			</trans-unit>
+			<trans-unit id="progress.title" resname="progress.title">
+				<source>Qwissit: my progress</source>
+				<target state="translated">Qwissit : ma progression</target>
+			</trans-unit>
+			<trans-unit id="progress.description" resname="progress.description">
+				<source>Shows logged-in visitors their own results of all Qwissit content elements.</source>
+				<target state="translated">Affiche aux visiteurs connectés leurs propres résultats de tous les éléments Qwissit.</target>
+			</trans-unit>
+			<trans-unit id="flex.sheet.content" resname="flex.sheet.content">
+				<source>Set and course</source>
+				<target state="translated">Série et cours</target>
+			</trans-unit>
+			<trans-unit id="flex.set" resname="flex.set">
+				<source>Set</source>
+				<target state="translated">Série</target>
+			</trans-unit>
+			<trans-unit id="flex.scope" resname="flex.scope">
+				<source>Content</source>
+				<target state="translated">Contenu</target>
+			</trans-unit>
+			<trans-unit id="flex.scope.course" resname="flex.scope.course">
+				<source>One course</source>
+				<target state="translated">Un cours</target>
+			</trans-unit>
+			<trans-unit id="flex.scope.set" resname="flex.scope.set">
+				<source>Whole set (list of all courses)</source>
+				<target state="translated">Série complète (liste de tous les cours)</target>
+			</trans-unit>
+			<trans-unit id="flex.scope.exam" resname="flex.scope.exam">
+				<source>Exam of the whole set</source>
+				<target state="translated">Examen de toute la série</target>
+			</trans-unit>
+			<trans-unit id="flex.course" resname="flex.course">
+				<source>Course</source>
+				<target state="translated">Cours</target>
+			</trans-unit>
+			<trans-unit id="flex.setExam" resname="flex.setExam">
+				<source>Exam of the whole set below the courses</source>
+				<target state="translated">Examen de toute la série sous les cours</target>
+			</trans-unit>
+			<trans-unit id="flex.sheet.tabs" resname="flex.sheet.tabs">
+				<source>Tabs and rounds</source>
+				<target state="translated">Onglets et manches</target>
+			</trans-unit>
+			<trans-unit id="flex.learn" resname="flex.learn">
+				<source>Learning page</source>
+				<target state="translated">Page d’apprentissage</target>
+			</trans-unit>
+			<trans-unit id="flex.practise" resname="flex.practise">
+				<source>Practise</source>
+				<target state="translated">S’entraîner</target>
+			</trans-unit>
+			<trans-unit id="flex.exam" resname="flex.exam">
+				<source>Exam</source>
+				<target state="translated">Examen</target>
+			</trans-unit>
+			<trans-unit id="flex.firstTab" resname="flex.firstTab">
+				<source>Tab shown first</source>
+				<target state="translated">Onglet affiché en premier</target>
+			</trans-unit>
+			<trans-unit id="flex.firstTab.auto" resname="flex.firstTab.auto">
+				<source>The first of the order</source>
+				<target state="translated">Le premier de l’ordre</target>
+			</trans-unit>
+			<trans-unit id="flex.tabOrder" resname="flex.tabOrder">
+				<source>Order of the tabs</source>
+				<target state="translated">Ordre des onglets</target>
+			</trans-unit>
+			<trans-unit id="flex.tabOrder.lpe" resname="flex.tabOrder.lpe">
+				<source>Learning page, Practise, Exam</source>
+				<target state="translated">Apprentissage, S’entraîner, Examen</target>
+			</trans-unit>
+			<trans-unit id="flex.tabOrder.ple" resname="flex.tabOrder.ple">
+				<source>Practise, Learning page, Exam</source>
+				<target state="translated">S’entraîner, Apprentissage, Examen</target>
+			</trans-unit>
+			<trans-unit id="flex.tabOrder.pel" resname="flex.tabOrder.pel">
+				<source>Practise, Exam, Learning page</source>
+				<target state="translated">S’entraîner, Examen, Apprentissage</target>
+			</trans-unit>
+			<trans-unit id="flex.tabOrder.elp" resname="flex.tabOrder.elp">
+				<source>Exam, Learning page, Practise</source>
+				<target state="translated">Examen, Apprentissage, S’entraîner</target>
+			</trans-unit>
+			<trans-unit id="flex.questions" resname="flex.questions">
+				<source>Questions per practice round</source>
+				<target state="translated">Questions par manche d’entraînement</target>
+			</trans-unit>
+			<trans-unit id="flex.examQuestions" resname="flex.examQuestions">
+				<source>Questions in the exam</source>
+				<target state="translated">Questions de l’examen</target>
+			</trans-unit>
+			<trans-unit id="flex.timeLimit" resname="flex.timeLimit">
+				<source>Time limit of the exam in minutes (0 = none)</source>
+				<target state="translated">Durée maximale de l’examen en minutes (0 = aucune)</target>
+			</trans-unit>
+			<trans-unit id="flex.pass" resname="flex.pass">
+				<source>Passed from percent (0 = no pass mark)</source>
+				<target state="translated">Réussi à partir de pourcent (0 = sans seuil)</target>
+			</trans-unit>
+			<trans-unit id="flex.sheet.access" resname="flex.sheet.access">
+				<source>Who plays</source>
+				<target state="translated">Qui joue</target>
+			</trans-unit>
+			<trans-unit id="flex.guests" resname="flex.guests">
+				<source>Guests may play without login (progress kept by a cookie; counts towards the licence)</source>
+				<target state="translated">Les invités peuvent jouer sans connexion (progression via cookie ; compte pour la licence)</target>
+			</trans-unit>
+			<trans-unit id="flex.loginPage" resname="flex.loginPage">
+				<source>Login page for guests (else the page of the module setting)</source>
+				<target state="translated">Page de connexion pour les invités (sinon celle du réglage du module)</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

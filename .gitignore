@@ -1,0 +1,7 @@
+/vendor/
+/composer.lock
+/.Build/
+/shots/
+# Build/ holds the scripts of the extension (the repo-wide "build/" would hide it on macOS)
+!/Build/
+__pycache__/

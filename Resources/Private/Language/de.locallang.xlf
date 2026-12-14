@@ -1,0 +1,812 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="de" datatype="plaintext" original="EXT:qwissit/Resources/Private/Language/locallang.xlf" product-name="qwissit">
+		<header/>
+		<body>
+			<trans-unit id="Please describe the set in 3 to 1000 characters." resname="Please describe the set in 3 to 1000 characters.">
+				<source>Please describe the set in 3 to 1000 characters.</source>
+				<target state="translated">Bitte beschreib das Set mit 3 bis 1000 Zeichen.</target>
+			</trans-unit>
+			<trans-unit id="The e-mail address is not valid." resname="The e-mail address is not valid.">
+				<source>The e-mail address is not valid.</source>
+				<target state="translated">Die E-Mail-Adresse ist nicht gültig.</target>
+			</trans-unit>
+			<trans-unit id="Many suggestions came from this site today already. Please try again tomorrow." resname="Many suggestions came from this site today already. Please try again tomorrow.">
+				<source>Many suggestions came from this site today already. Please try again tomorrow.</source>
+				<target state="translated">Von dieser Website kamen heute schon viele Vorschläge. Bitte versuch es morgen noch einmal.</target>
+			</trans-unit>
+			<trans-unit id="The suggestion could not be sent: %s" resname="The suggestion could not be sent: %s">
+				<source>The suggestion could not be sent: %s</source>
+				<target state="translated">Der Vorschlag konnte nicht gesendet werden: %s</target>
+			</trans-unit>
+			<trans-unit id="Own sets of this site" resname="Own sets of this site">
+				<source>Own sets of this site</source>
+				<target state="translated">Eigene Sets dieser Website</target>
+			</trans-unit>
+			<trans-unit id="Not connected to Qwissit: connect the site in the module Qwissit." resname="Not connected to Qwissit: connect the site in the module Qwissit.">
+				<source>Not connected to Qwissit: connect the site in the module Qwissit.</source>
+				<target state="translated">Nicht mit Qwissit verbunden: Verbinde die Site im Modul Qwissit.</target>
+			</trans-unit>
+			<trans-unit id="trial" resname="trial">
+				<source>trial</source>
+				<target state="translated">Kostprobe</target>
+			</trans-unit>
+			<trans-unit id="licence needed" resname="licence needed">
+				<source>licence needed</source>
+				<target state="translated">Lizenz nötig</target>
+			</trans-unit>
+			<trans-unit id="Qwissit cannot be reached at the moment." resname="Qwissit cannot be reached at the moment.">
+				<source>Qwissit cannot be reached at the moment.</source>
+				<target state="translated">Qwissit ist gerade nicht erreichbar.</target>
+			</trans-unit>
+			<trans-unit id="Set %s (not available)" resname="Set %s (not available)">
+				<source>Set %s (not available)</source>
+				<target state="translated">Set %s (nicht verfügbar)</target>
+			</trans-unit>
+			<trans-unit id="No course: exam of the whole set" resname="No course: exam of the whole set">
+				<source>No course: exam of the whole set</source>
+				<target state="translated">Kein Kurs: Prüfung über das ganze Set</target>
+			</trans-unit>
+			<trans-unit id="Course %s (not available)" resname="Course %s (not available)">
+				<source>Course %s (not available)</source>
+				<target state="translated">Kurs %s (nicht verfügbar)</target>
+			</trans-unit>
+			<trans-unit id="Sorry, you are not allowed to do that." resname="Sorry, you are not allowed to do that.">
+				<source>Sorry, you are not allowed to do that.</source>
+				<target state="translated">Das darfst du leider nicht.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit" resname="Qwissit">
+				<source>Qwissit</source>
+				<target state="translated">Qwissit</target>
+			</trans-unit>
+			<trans-unit id="Results" resname="Results">
+				<source>Results</source>
+				<target state="translated">Ergebnisse</target>
+			</trans-unit>
+			<trans-unit id="Connection and licences" resname="Connection and licences">
+				<source>Connection and licences</source>
+				<target state="translated">Verbindung und Lizenzen</target>
+			</trans-unit>
+			<trans-unit id="Data of a person" resname="Data of a person">
+				<source>Data of a person</source>
+				<target state="translated">Daten einer Person</target>
+			</trans-unit>
+			<trans-unit id="content element removed" resname="content element removed">
+				<source>content element removed</source>
+				<target state="translated">Inhaltselement entfernt</target>
+			</trans-unit>
+			<trans-unit id="Deleted user" resname="Deleted user">
+				<source>Deleted user</source>
+				<target state="translated">Gelöschter Benutzer</target>
+			</trans-unit>
+			<trans-unit id="Guest" resname="Guest">
+				<source>Guest</source>
+				<target state="translated">Gast</target>
+			</trans-unit>
+			<trans-unit id="Results of closed tabs were last fetched on %s." resname="Results of closed tabs were last fetched on %s.">
+				<source>Results of closed tabs were last fetched on %s.</source>
+				<target state="translated">Ergebnisse geschlossener Tabs zuletzt abgeholt am %s.</target>
+			</trans-unit>
+			<trans-unit id="No results yet. They appear here when someone finishes a round in a Qwissit content element." resname="No results yet. They appear here when someone finishes a round in a Qwissit content element.">
+				<source>No results yet. They appear here when someone finishes a round in a Qwissit content element.</source>
+				<target state="translated">Noch keine Ergebnisse. Sie erscheinen hier, sobald jemand eine Runde in einem Qwissit-Inhaltselement beendet.</target>
+			</trans-unit>
+			<trans-unit id="Content" resname="Content">
+				<source>Content</source>
+				<target state="translated">Inhalt</target>
+			</trans-unit>
+			<trans-unit id="Show" resname="Show">
+				<source>Show</source>
+				<target state="translated">Anzeigen</target>
+			</trans-unit>
+			<trans-unit id="Download CSV" resname="Download CSV">
+				<source>Download CSV</source>
+				<target state="translated">CSV herunterladen</target>
+			</trans-unit>
+			<trans-unit id="Person" resname="Person">
+				<source>Person</source>
+				<target state="translated">Person</target>
+			</trans-unit>
+			<trans-unit id="Rounds" resname="Rounds">
+				<source>Rounds</source>
+				<target state="translated">Runden</target>
+			</trans-unit>
+			<trans-unit id="Last" resname="Last">
+				<source>Last</source>
+				<target state="translated">Zuletzt</target>
+			</trans-unit>
+			<trans-unit id="Best result per level." resname="Best result per level.">
+				<source>Best result per level.</source>
+				<target state="translated">Bestes Ergebnis je Stufe.</target>
+			</trans-unit>
+			<trans-unit id="Green = passed (from %d %%)." resname="Green = passed (from %d %%).">
+				<source>Green = passed (from %d %%).</source>
+				<target state="translated">Grün = bestanden (ab %d %%).</target>
+			</trans-unit>
+			<trans-unit id="This TYPO3 has no site yet. Create a site in the module Site Management first." resname="This TYPO3 has no site yet. Create a site in the module Site Management first.">
+				<source>This TYPO3 has no site yet. Create a site in the module Site Management first.</source>
+				<target state="translated">Dieses TYPO3 hat noch keine Site. Lege zuerst im Modul Seitenverwaltung eine Site an.</target>
+			</trans-unit>
+			<trans-unit id="Every site of this TYPO3 is connected on its own, with its own licences." resname="Every site of this TYPO3 is connected on its own, with its own licences.">
+				<source>Every site of this TYPO3 is connected on its own, with its own licences.</source>
+				<target state="translated">Jede Site dieses TYPO3 wird für sich verbunden, mit eigenen Lizenzen.</target>
+			</trans-unit>
+			<trans-unit id="Back from the purchase page. A paid licence shows up below within a minute." resname="Back from the purchase page. A paid licence shows up below within a minute.">
+				<source>Back from the purchase page. A paid licence shows up below within a minute.</source>
+				<target state="translated">Zurück von der Kaufseite. Eine bezahlte Lizenz erscheint unten innerhalb einer Minute.</target>
+			</trans-unit>
+			<trans-unit id="Only a pseudonym per person, the rounds played and the answers are sent. No names, no e-mail addresses. Player files run through this website: visitors do not connect to qwissit.com." resname="Only a pseudonym per person, the rounds played and the answers are sent. No names, no e-mail addresses. Player files run through this website: visitors do not connect to qwissit.com.">
+				<source>Only a pseudonym per person, the rounds played and the answers are sent. No names, no e-mail addresses. Player files run through this website: visitors do not connect to qwissit.com.</source>
+				<target state="translated">Übertragen werden nur ein Pseudonym je Person, die gespielten Runden und Antworten. Keine Namen, keine E-Mail-Adressen. Die Spieler-Dateien laufen über diese Website, Besucher verbinden sich nicht mit qwissit.com.</target>
+			</trans-unit>
+			<trans-unit id="Link to Qwissit.com" resname="Link to Qwissit.com">
+				<source>Link to Qwissit.com</source>
+				<target state="translated">Link zu Qwissit.com</target>
+			</trans-unit>
+			<trans-unit id="Should a small link “Qwissit.com” appear at the bottom right below the Qwissit content elements?" resname="Should a small link “Qwissit.com” appear at the bottom right below the Qwissit content elements?">
+				<source>Should a small link “Qwissit.com” appear at the bottom right below the Qwissit content elements?</source>
+				<target state="translated">Soll unten rechts unter den Qwissit-Inhaltselementen ein kleiner Link „Qwissit.com“ erscheinen?</target>
+			</trans-unit>
+			<trans-unit id="It applies to all content elements of this site, for free and paid sets. Visitors see where the questions come from; the link opens www.qwissit.com in a new tab. You can change it at any time under Display." resname="It applies to all content elements of this site, for free and paid sets. Visitors see where the questions come from; the link opens www.qwissit.com in a new tab. You can change it at any time under Display.">
+				<source>It applies to all content elements of this site, for free and paid sets. Visitors see where the questions come from; the link opens www.qwissit.com in a new tab. You can change it at any time under Display.</source>
+				<target state="translated">Das gilt für alle Inhaltselemente dieser Site, bei kostenlosen und bezahlten Sets. Besucher sehen, woher die Fragen stammen; der Link öffnet www.qwissit.com in einem neuen Tab. Du kannst das jederzeit unter Darstellung ändern.</target>
+			</trans-unit>
+			<trans-unit id="Yes, show the link" resname="Yes, show the link">
+				<source>Yes, show the link</source>
+				<target state="translated">Ja, Link anzeigen</target>
+			</trans-unit>
+			<trans-unit id="No" resname="No">
+				<source>No</source>
+				<target state="translated">Nein</target>
+			</trans-unit>
+			<trans-unit id="Use sets of Qwissit" resname="Use sets of Qwissit">
+				<source>Use sets of Qwissit</source>
+				<target state="translated">Sets von Qwissit nutzen</target>
+			</trans-unit>
+			<trans-unit id="Ready-made sets for certifications and exams come from Qwissit. Connecting registers the site %s with Qwissit (address of the site, TYPO3 and extension version) and gives it its own key. Until then this website sends nothing to Qwissit." resname="Ready-made sets for certifications and exams come from Qwissit. Connecting registers the site %s with Qwissit (address of the site, TYPO3 and extension version) and gives it its own key. Until then this website sends nothing to Qwissit.">
+				<source>Ready-made sets for certifications and exams come from Qwissit. Connecting registers the site %s with Qwissit (address of the site, TYPO3 and extension version) and gives it its own key. Until then this website sends nothing to Qwissit.</source>
+				<target state="translated">Fertige Sets für Zertifizierungen und Prüfungen kommen von Qwissit. Beim Verbinden wird die Site %s bei Qwissit angemeldet (Adresse der Site, TYPO3- und Extension-Version) und bekommt einen eigenen Schlüssel. Bis dahin sendet diese Website nichts an Qwissit.</target>
+			</trans-unit>
+			<trans-unit id="Terms and privacy:" resname="Terms and privacy:">
+				<source>Terms and privacy:</source>
+				<target state="translated">Bedingungen und Datenschutz:</target>
+			</trans-unit>
+			<trans-unit id="licence terms" resname="licence terms">
+				<source>licence terms</source>
+				<target state="translated">Lizenzbedingungen</target>
+			</trans-unit>
+			<trans-unit id="privacy policy" resname="privacy policy">
+				<source>privacy policy</source>
+				<target state="translated">Datenschutzerklärung</target>
+			</trans-unit>
+			<trans-unit id="Connect with Qwissit" resname="Connect with Qwissit">
+				<source>Connect with Qwissit</source>
+				<target state="translated">Mit Qwissit verbinden</target>
+			</trans-unit>
+			<trans-unit id="Connection" resname="Connection">
+				<source>Connection</source>
+				<target state="translated">Verbindung</target>
+			</trans-unit>
+			<trans-unit id="Connected" resname="Connected">
+				<source>Connected</source>
+				<target state="translated">Verbunden</target>
+			</trans-unit>
+			<trans-unit id="since %s" resname="since %s">
+				<source>since %s</source>
+				<target state="translated">seit %s</target>
+			</trans-unit>
+			<trans-unit id="Check connection" resname="Check connection">
+				<source>Check connection</source>
+				<target state="translated">Verbindung prüfen</target>
+			</trans-unit>
+			<trans-unit id="Disconnect" resname="Disconnect">
+				<source>Disconnect</source>
+				<target state="translated">Trennen</target>
+			</trans-unit>
+			<trans-unit id="Show a small link to qwissit.com below the Qwissit content elements" resname="Show a small link to qwissit.com below the Qwissit content elements">
+				<source>Show a small link to qwissit.com below the Qwissit content elements</source>
+				<target state="translated">Kleinen Link zu qwissit.com unter den Qwissit-Inhaltselementen zeigen</target>
+			</trans-unit>
+			<trans-unit id="Background" resname="Background">
+				<source>Background</source>
+				<target state="translated">Hintergrund</target>
+			</trans-unit>
+			<trans-unit id="Transparent: the background of the page shows through" resname="Transparent: the background of the page shows through">
+				<source>Transparent: the background of the page shows through</source>
+				<target state="translated">Transparent: der Hintergrund der Seite scheint durch</target>
+			</trans-unit>
+			<trans-unit id="White" resname="White">
+				<source>White</source>
+				<target state="translated">Weiß</target>
+			</trans-unit>
+			<trans-unit id="Colour of your own" resname="Colour of your own">
+				<source>Colour of your own</source>
+				<target state="translated">Eigene Farbe</target>
+			</trans-unit>
+			<trans-unit id="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour." resname="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.">
+				<source>Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.</source>
+				<target state="translated">Hintergrund der Inhaltselemente, der Lernseite und des Spielers. Die Kästen mit Fragen und Antworten bleiben leicht getönt und die Schrift dunkel: Wähle eine helle Farbe.</target>
+			</trans-unit>
+			<trans-unit id="Login page for guests (page uid)" resname="Login page for guests (page uid)">
+				<source>Login page for guests (page uid)</source>
+				<target state="translated">Anmeldeseite für Gäste (Seiten-uid)</target>
+			</trans-unit>
+			<trans-unit id="Shown on content elements only for logged-in users, unless the element names its own login page." resname="Shown on content elements only for logged-in users, unless the element names its own login page.">
+				<source>Shown on content elements only for logged-in users, unless the element names its own login page.</source>
+				<target state="translated">Wird bei Inhaltselementen nur für angemeldete Benutzer gezeigt, wenn das Element keine eigene Anmeldeseite nennt.</target>
+			</trans-unit>
+			<trans-unit id="Display" resname="Display">
+				<source>Display</source>
+				<target state="translated">Anzeige</target>
+			</trans-unit>
+			<trans-unit id="Save" resname="Save">
+				<source>Save</source>
+				<target state="translated">Speichern</target>
+			</trans-unit>
+			<trans-unit id="Your suggestion" resname="Your suggestion">
+				<source>Your suggestion</source>
+				<target state="translated">Dein Vorschlag</target>
+			</trans-unit>
+			<trans-unit id="e.g. “Biology: genetics” or “Basics of project management”" resname="e.g. “Biology: genetics” or “Basics of project management”">
+				<source>e.g. “Biology: genetics” or “Basics of project management”</source>
+				<target state="translated">z. B. „Biologie: Genetik“ oder „Grundlagen des Projektmanagements“</target>
+			</trans-unit>
+			<trans-unit id="E-mail for an answer (optional)" resname="E-mail for an answer (optional)">
+				<source>E-mail for an answer (optional)</source>
+				<target state="translated">E-Mail für Rückmeldung (freiwillig)</target>
+			</trans-unit>
+			<trans-unit id="Your text, the language and – only if you give it – your e-mail address go to Qwissit (qwissit.com). We use the address only for questions and to let you know when the set is ready." resname="Your text, the language and – only if you give it – your e-mail address go to Qwissit (qwissit.com). We use the address only for questions and to let you know when the set is ready.">
+				<source>Your text, the language and – only if you give it – your e-mail address go to Qwissit (qwissit.com). We use the address only for questions and to let you know when the set is ready.</source>
+				<target state="translated">Dein Text, die Sprache und – nur wenn du sie angibst – deine E-Mail-Adresse gehen an Qwissit (qwissit.com). Die Adresse nutzen wir nur für Rückfragen und um dir Bescheid zu geben, wenn das Set fertig ist.</target>
+			</trans-unit>
+			<trans-unit id="Send suggestion" resname="Send suggestion">
+				<source>Send suggestion</source>
+				<target state="translated">Vorschlag senden</target>
+			</trans-unit>
+			<trans-unit id="Your set is not there?" resname="Your set is not there?">
+				<source>Your set is not there?</source>
+				<target state="translated">Dein Set ist nicht dabei?</target>
+			</trans-unit>
+			<trans-unit id="Suggest a set to us – for an exam, a subject or a curriculum. We usually create new sets within 3 working days; then you find it here in the choice." resname="Suggest a set to us – for an exam, a subject or a curriculum. We usually create new sets within 3 working days; then you find it here in the choice.">
+				<source>Suggest a set to us – for an exam, a subject or a curriculum. We usually create new sets within 3 working days; then you find it here in the choice.</source>
+				<target state="translated">Schlag uns ein Set vor – zu einer Prüfung, einem Fach oder einem Lehrplan. Neue Sets erstellen wir normalerweise innerhalb von 3 Werktagen; danach findest du es hier in der Auswahl.</target>
+			</trans-unit>
+			<trans-unit id="active" resname="active">
+				<source>active</source>
+				<target state="translated">aktiv</target>
+			</trans-unit>
+			<trans-unit id="expired" resname="expired">
+				<source>expired</source>
+				<target state="translated">abgelaufen</target>
+			</trans-unit>
+			<trans-unit id="ended" resname="ended">
+				<source>ended</source>
+				<target state="translated">beendet</target>
+			</trans-unit>
+			<trans-unit id="Licences" resname="Licences">
+				<source>Licences</source>
+				<target state="translated">Lizenzen</target>
+			</trans-unit>
+			<trans-unit id="Get a licence" resname="Get a licence">
+				<source>Get a licence</source>
+				<target state="translated">Lizenz erwerben</target>
+			</trans-unit>
+			<trans-unit id="Renew" resname="Renew">
+				<source>Renew</source>
+				<target state="translated">Verlängern</target>
+			</trans-unit>
+			<trans-unit id="Trial – no licence" resname="Trial – no licence">
+				<source>Trial – no licence</source>
+				<target state="translated">Kostprobe – keine Lizenz</target>
+			</trans-unit>
+			<trans-unit id="No licence" resname="No licence">
+				<source>No licence</source>
+				<target state="translated">Keine Lizenz</target>
+			</trans-unit>
+			<trans-unit id="No licences yet. Free sets need none; paid sets run as a trial until a licence is there." resname="No licences yet. Free sets need none; paid sets run as a trial until a licence is there.">
+				<source>No licences yet. Free sets need none; paid sets run as a trial until a licence is there.</source>
+				<target state="translated">Noch keine Lizenzen. Kostenlose Sets brauchen keine; bezahlte laufen als Kostprobe, bis eine Lizenz da ist.</target>
+			</trans-unit>
+			<trans-unit id="Set" resname="Set">
+				<source>Set</source>
+				<target state="translated">Set</target>
+			</trans-unit>
+			<trans-unit id="Term" resname="Term">
+				<source>Term</source>
+				<target state="translated">Laufzeit</target>
+			</trans-unit>
+			<trans-unit id="Valid until" resname="Valid until">
+				<source>Valid until</source>
+				<target state="translated">Gültig bis</target>
+			</trans-unit>
+			<trans-unit id="Status" resname="Status">
+				<source>Status</source>
+				<target state="translated">Status</target>
+			</trans-unit>
+			<trans-unit id="A licence is for everyone on this website, with no limit on the number of people. It ends by itself; from 30 days before the end (7 days for a licence of one month) it can be renewed here." resname="A licence is for everyone on this website, with no limit on the number of people. It ends by itself; from 30 days before the end (7 days for a licence of one month) it can be renewed here.">
+				<source>A licence is for everyone on this website, with no limit on the number of people. It ends by itself; from 30 days before the end (7 days for a licence of one month) it can be renewed here.</source>
+				<target state="translated">Eine Lizenz gilt für alle Personen dieser Website, ohne Begrenzung der Anzahl. Sie endet von selbst; ab 30 Tagen vor dem Ende (bei einer Lizenz für einen Monat 7 Tage) lässt sie sich hier verlängern.</target>
+			</trans-unit>
+			<trans-unit id="Licence key" resname="Licence key">
+				<source>Licence key</source>
+				<target state="translated">Lizenzschlüssel</target>
+			</trans-unit>
+			<trans-unit id="Redeem" resname="Redeem">
+				<source>Redeem</source>
+				<target state="translated">Einlösen</target>
+			</trans-unit>
+			<trans-unit id="Qwissit reachable (%d ms)" resname="Qwissit reachable (%d ms)">
+				<source>Qwissit reachable (%d ms)</source>
+				<target state="translated">Qwissit erreichbar (%d ms)</target>
+			</trans-unit>
+			<trans-unit id="Signature correct" resname="Signature correct">
+				<source>Signature correct</source>
+				<target state="translated">Signatur stimmt</target>
+			</trans-unit>
+			<trans-unit id="Qwissit names this installation as &quot;%s&quot;." resname="Qwissit names this installation as &quot;%s&quot;.">
+				<source>Qwissit names this installation as "%s".</source>
+				<target state="translated">Qwissit führt diese Installation als „%s“.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit cannot be reached from this server." resname="Qwissit cannot be reached from this server.">
+				<source>Qwissit cannot be reached from this server.</source>
+				<target state="translated">Qwissit ist von diesem Server aus nicht erreichbar.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit refuses the signature of this site. Connect again." resname="Qwissit refuses the signature of this site. Connect again.">
+				<source>Qwissit refuses the signature of this site. Connect again.</source>
+				<target state="translated">Qwissit lehnt die Signatur dieser Website ab. Bitte neu verbinden.</target>
+			</trans-unit>
+			<trans-unit id="Proxy delivers player, fonts and pictures" resname="Proxy delivers player, fonts and pictures">
+				<source>Proxy delivers player, fonts and pictures</source>
+				<target state="translated">Proxy liefert Spieler, Schriften und Bilder</target>
+			</trans-unit>
+			<trans-unit id="The proxy of this site does not answer as expected (HTTP %d). Check that requests to unknown paths reach TYPO3 (index.php)." resname="The proxy of this site does not answer as expected (HTTP %d). Check that requests to unknown paths reach TYPO3 (index.php).">
+				<source>The proxy of this site does not answer as expected (HTTP %d). Check that requests to unknown paths reach TYPO3 (index.php).</source>
+				<target state="translated">Der Proxy dieser Site antwortet nicht wie erwartet (HTTP %d). Prüfe, ob Anfragen an unbekannte Pfade bei TYPO3 (index.php) ankommen.</target>
+			</trans-unit>
+			<trans-unit id="The command qwissit:sync-results has not run yet. Plan it hourly in the Scheduler (task &quot;Execute console commands&quot;)." resname="The command qwissit:sync-results has not run yet. Plan it hourly in the Scheduler (task &quot;Execute console commands&quot;).">
+				<source>The command qwissit:sync-results has not run yet. Plan it hourly in the Scheduler (task "Execute console commands").</source>
+				<target state="translated">Der Befehl qwissit:sync-results ist noch nicht gelaufen. Plane ihn stündlich im Scheduler (Aufgabe „Konsolenbefehle ausführen“).</target>
+			</trans-unit>
+			<trans-unit id="The command qwissit:sync-results last ran on %s. Plan it hourly in the Scheduler." resname="The command qwissit:sync-results last ran on %s. Plan it hourly in the Scheduler.">
+				<source>The command qwissit:sync-results last ran on %s. Plan it hourly in the Scheduler.</source>
+				<target state="translated">Der Befehl qwissit:sync-results lief zuletzt am %s. Plane ihn stündlich im Scheduler.</target>
+			</trans-unit>
+			<trans-unit id="Not found." resname="Not found.">
+				<source>Not found.</source>
+				<target state="translated">Nicht gefunden.</target>
+			</trans-unit>
+			<trans-unit id="Connecting failed: %s" resname="Connecting failed: %s">
+				<source>Connecting failed: %s</source>
+				<target state="translated">Verbinden fehlgeschlagen: %s</target>
+			</trans-unit>
+			<trans-unit id="This site is connected with Qwissit." resname="This site is connected with Qwissit.">
+				<source>This site is connected with Qwissit.</source>
+				<target state="translated">Diese Website ist mit Qwissit verbunden.</target>
+			</trans-unit>
+			<trans-unit id="The connection was removed. Results on this site stay." resname="The connection was removed. Results on this site stay.">
+				<source>The connection was removed. Results on this site stay.</source>
+				<target state="translated">Die Verbindung wurde getrennt. Die Ergebnisse auf dieser Website bleiben.</target>
+			</trans-unit>
+			<trans-unit id="Saved." resname="Saved.">
+				<source>Saved.</source>
+				<target state="translated">Gespeichert.</target>
+			</trans-unit>
+			<trans-unit id="Thank you! Your suggestion has reached Qwissit. It should be available to choose within 3 working days." resname="Thank you! Your suggestion has reached Qwissit. It should be available to choose within 3 working days.">
+				<source>Thank you! Your suggestion has reached Qwissit. It should be available to choose within 3 working days.</source>
+				<target state="translated">Danke! Dein Vorschlag ist bei Qwissit angekommen. In 3 Werktagen sollte es auswählbar sein.</target>
+			</trans-unit>
+			<trans-unit id="This key is valid for Moodle only." resname="This key is valid for Moodle only.">
+				<source>This key is valid for Moodle only.</source>
+				<target state="translated">Dieser Schlüssel gilt nur für Moodle.</target>
+			</trans-unit>
+			<trans-unit id="The key could not be redeemed: %s" resname="The key could not be redeemed: %s">
+				<source>The key could not be redeemed: %s</source>
+				<target state="translated">Der Schlüssel konnte nicht eingelöst werden: %s</target>
+			</trans-unit>
+			<trans-unit id="The licence is active." resname="The licence is active.">
+				<source>The licence is active.</source>
+				<target state="translated">Die Lizenz ist aktiv.</target>
+			</trans-unit>
+			<trans-unit id="The purchase page could not be opened: %s" resname="The purchase page could not be opened: %s">
+				<source>The purchase page could not be opened: %s</source>
+				<target state="translated">Die Kaufseite konnte nicht geöffnet werden: %s</target>
+			</trans-unit>
+			<trans-unit id="This set has a licence already." resname="This set has a licence already.">
+				<source>This set has a licence already.</source>
+				<target state="translated">Dieses Set hat schon eine Lizenz.</target>
+			</trans-unit>
+			<trans-unit id="Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself." resname="Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself.">
+				<source>Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself.</source>
+				<target state="translated">Ergebnisse eines Frontend-Benutzers auf dieser Website: hier anzeigen, exportieren oder hier und bei Qwissit löschen. Wird ein Frontend-Benutzer gelöscht, geschieht das von selbst.</target>
+			</trans-unit>
+			<trans-unit id="User name, e-mail or uid" resname="User name, e-mail or uid">
+				<source>User name, e-mail or uid</source>
+				<target state="translated">Benutzername, E-Mail oder uid</target>
+			</trans-unit>
+			<trans-unit id="No frontend user found." resname="No frontend user found.">
+				<source>No frontend user found.</source>
+				<target state="translated">Kein Frontend-Benutzer gefunden.</target>
+			</trans-unit>
+			<trans-unit id="Export as JSON" resname="Export as JSON">
+				<source>Export as JSON</source>
+				<target state="translated">Als JSON exportieren</target>
+			</trans-unit>
+			<trans-unit id="Delete the data of this person" resname="Delete the data of this person">
+				<source>Delete the data of this person</source>
+				<target state="translated">Daten dieser Person löschen</target>
+			</trans-unit>
+			<trans-unit id="Text for your privacy policy" resname="Text for your privacy policy">
+				<source>Text for your privacy policy</source>
+				<target state="translated">Text für deine Datenschutzerklärung</target>
+			</trans-unit>
+			<trans-unit id="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests." resname="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.">
+				<source>This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.</source>
+				<target state="translated">Diese Website nutzt Qwissit (makewert, Deutschland) für Lernquizze. Wenn du eine Runde spielst, werden ein auf dieser Website gebildetes Pseudonym (kein Name, keine E-Mail-Adresse), die Runden und deine Antworten an Qwissit übertragen, um die Fragen zusammenzustellen und auszuwerten. Dein Browser verbindet sich nicht mit Qwissit: Alles läuft über diese Website. Ergebnisse werden auf dieser Website gespeichert. Gäste erhalten ein Cookie mit einem Zufallswert, damit ihr Fortschritt erhalten bleibt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO für angemeldete Benutzer, Art. 6 Abs. 1 lit. f DSGVO für Gäste.</target>
+			</trans-unit>
+			<trans-unit id="The results on this website were deleted." resname="The results on this website were deleted.">
+				<source>The results on this website were deleted.</source>
+				<target state="translated">Die Ergebnisse auf dieser Website wurden gelöscht.</target>
+			</trans-unit>
+			<trans-unit id="There were no results on this website." resname="There were no results on this website.">
+				<source>There were no results on this website.</source>
+				<target state="translated">Auf dieser Website gab es keine Ergebnisse.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit could not be reached; the deletion there is sent again within the hour." resname="Qwissit could not be reached; the deletion there is sent again within the hour.">
+				<source>Qwissit could not be reached; the deletion there is sent again within the hour.</source>
+				<target state="translated">Qwissit war nicht erreichbar; die Löschung dort wird innerhalb einer Stunde erneut gesendet.</target>
+			</trans-unit>
+			<trans-unit id="The data at Qwissit were deleted as well." resname="The data at Qwissit were deleted as well.">
+				<source>The data at Qwissit were deleted as well.</source>
+				<target state="translated">Die Daten bei Qwissit wurden ebenfalls gelöscht.</target>
+			</trans-unit>
+			<trans-unit id="Shows the logged-in visitor their own Qwissit results." resname="Shows the logged-in visitor their own Qwissit results.">
+				<source>Shows the logged-in visitor their own Qwissit results.</source>
+				<target state="translated">Zeigt angemeldeten Besuchern ihre eigenen Qwissit-Ergebnisse.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit: choose a set in the content element." resname="Qwissit: choose a set in the content element.">
+				<source>Qwissit: choose a set in the content element.</source>
+				<target state="translated">Qwissit: Wähle im Inhaltselement ein Set.</target>
+			</trans-unit>
+			<trans-unit id="Set %s" resname="Set %s">
+				<source>Set %s</source>
+				<target state="translated">Set %s</target>
+			</trans-unit>
+			<trans-unit id="Whole set: list of all courses" resname="Whole set: list of all courses">
+				<source>Whole set: list of all courses</source>
+				<target state="translated">Ganzes Set: Liste aller Kurse</target>
+			</trans-unit>
+			<trans-unit id="Exam of the whole set" resname="Exam of the whole set">
+				<source>Exam of the whole set</source>
+				<target state="translated">Prüfung über das ganze Set</target>
+			</trans-unit>
+			<trans-unit id="Course %d" resname="Course %d">
+				<source>Course %d</source>
+				<target state="translated">Kurs %d</target>
+			</trans-unit>
+			<trans-unit id="Guests may play" resname="Guests may play">
+				<source>Guests may play</source>
+				<target state="translated">Gäste dürfen spielen</target>
+			</trans-unit>
+			<trans-unit id="Only logged-in users play" resname="Only logged-in users play">
+				<source>Only logged-in users play</source>
+				<target state="translated">Nur angemeldete Benutzer spielen</target>
+			</trans-unit>
+			<trans-unit id="Easy" resname="Easy">
+				<source>Easy</source>
+				<target state="translated">Einfach</target>
+			</trans-unit>
+			<trans-unit id="Medium" resname="Medium">
+				<source>Medium</source>
+				<target state="translated">Mittel</target>
+			</trans-unit>
+			<trans-unit id="Hard" resname="Hard">
+				<source>Hard</source>
+				<target state="translated">Schwer</target>
+			</trans-unit>
+			<trans-unit id="Extra" resname="Extra">
+				<source>Extra</source>
+				<target state="translated">Extra</target>
+			</trans-unit>
+			<trans-unit id="Exam" resname="Exam">
+				<source>Exam</source>
+				<target state="translated">Prüfung</target>
+			</trans-unit>
+			<trans-unit id="Trial" resname="Trial">
+				<source>Trial</source>
+				<target state="translated">Kostprobe</target>
+			</trans-unit>
+			<trans-unit id="Qwissit: set not found. It was deleted or is not in a folder you can reach." resname="Qwissit: set not found. It was deleted or is not in a folder you can reach.">
+				<source>Qwissit: set not found. It was deleted or is not in a folder you can reach.</source>
+				<target state="translated">Qwissit: Set nicht gefunden. Es wurde gelöscht oder liegt in einem Ordner, auf den du keinen Zugriff hast.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences)." resname="Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences).">
+				<source>Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences).</source>
+				<target state="translated">Qwissit: Diese Site ist noch nicht verbunden (Backend-Modul Qwissit › Verbindung und Lizenzen).</target>
+			</trans-unit>
+			<trans-unit id="Qwissit: this set or course is not available." resname="Qwissit: this set or course is not available.">
+				<source>Qwissit: this set or course is not available.</source>
+				<target state="translated">Qwissit: Dieses Set oder dieser Kurs ist nicht verfügbar.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit: this content element has nothing to show (no tab chosen)." resname="Qwissit: this content element has nothing to show (no tab chosen).">
+				<source>Qwissit: this content element has nothing to show (no tab chosen).</source>
+				<target state="translated">Qwissit: Dieses Inhaltselement hat nichts zu zeigen (kein Reiter gewählt).</target>
+			</trans-unit>
+			<trans-unit id="Learning page" resname="Learning page">
+				<source>Learning page</source>
+				<target state="translated">Lernseite</target>
+			</trans-unit>
+			<trans-unit id="Practise" resname="Practise">
+				<source>Practise</source>
+				<target state="translated">Üben</target>
+			</trans-unit>
+			<trans-unit id="Levels" resname="Levels">
+				<source>Levels</source>
+				<target state="translated">Stufen</target>
+			</trans-unit>
+			<trans-unit id="Here the trial of the learning page ends. With a licence visitors read the whole learning page, practise all questions in the levels and take the exam." resname="Here the trial of the learning page ends. With a licence visitors read the whole learning page, practise all questions in the levels and take the exam.">
+				<source>Here the trial of the learning page ends. With a licence visitors read the whole learning page, practise all questions in the levels and take the exam.</source>
+				<target state="translated">Hier endet die Kostprobe der Lernseite. Mit Lizenz lesen Besucher die ganze Lernseite, üben alle Fragen in den Stufen und legen die Prüfung ab.</target>
+			</trans-unit>
+			<trans-unit id="That was the trial: the beginning of the learning page and 12 questions to practise. The whole learning page, all questions and the exam come as soon as this website unlocks the set." resname="That was the trial: the beginning of the learning page and 12 questions to practise. The whole learning page, all questions and the exam come as soon as this website unlocks the set.">
+				<source>That was the trial: the beginning of the learning page and 12 questions to practise. The whole learning page, all questions and the exam come as soon as this website unlocks the set.</source>
+				<target state="translated">Das war die Kostprobe: der Anfang der Lernseite und 12 Fragen zum Üben. Die ganze Lernseite, alle Fragen und die Prüfung gibt es, sobald diese Website das Set freischaltet.</target>
+			</trans-unit>
+			<trans-unit id="not played yet" resname="not played yet">
+				<source>not played yet</source>
+				<target state="translated">noch nicht gespielt</target>
+			</trans-unit>
+			<trans-unit id="best result %d %%" resname="best result %d %%">
+				<source>best result %d %%</source>
+				<target state="translated">bestes Ergebnis %d %%</target>
+			</trans-unit>
+			<trans-unit id="%1$d of %2$d" resname="%1$d of %2$d">
+				<source>%1$d of %2$d</source>
+				<target state="translated">%1$d von %2$d</target>
+			</trans-unit>
+			<trans-unit id="%1$d of %2$d courses passed in all levels" resname="%1$d of %2$d courses passed in all levels">
+				<source>%1$d of %2$d courses passed in all levels</source>
+				<target state="translated">%1$d von %2$d Kursen in allen Stufen bestanden</target>
+			</trans-unit>
+			<trans-unit id="One trial round of 12 questions per course." resname="One trial round of 12 questions per course.">
+				<source>One trial round of 12 questions per course.</source>
+				<target state="translated">Je Kurs eine Kostprobe mit 12 Fragen.</target>
+			</trans-unit>
+			<trans-unit id="Choose a course: learning page, practice in levels and exam." resname="Choose a course: learning page, practice in levels and exam.">
+				<source>Choose a course: learning page, practice in levels and exam.</source>
+				<target state="translated">Kurs wählen: Lernseite, Üben in Stufen und Prüfung.</target>
+			</trans-unit>
+			<trans-unit id="%1$d questions from all %2$d courses" resname="%1$d questions from all %2$d courses">
+				<source>%1$d questions from all %2$d courses</source>
+				<target state="translated">%1$d Fragen aus allen %2$d Kursen</target>
+			</trans-unit>
+			<trans-unit id="← All courses" resname="← All courses">
+				<source>← All courses</source>
+				<target state="translated">← Alle Kurse</target>
+			</trans-unit>
+			<trans-unit id="Preview – does not count" resname="Preview – does not count">
+				<source>Preview – does not count</source>
+				<target state="translated">Vorschau – zählt nicht</target>
+			</trans-unit>
+			<trans-unit id="Full screen" resname="Full screen">
+				<source>Full screen</source>
+				<target state="translated">Vollbild</target>
+			</trans-unit>
+			<trans-unit id="Exit full screen" resname="Exit full screen">
+				<source>Exit full screen</source>
+				<target state="translated">Vollbild beenden</target>
+			</trans-unit>
+			<trans-unit id="Exam · %d questions" resname="Exam · %d questions">
+				<source>Exam · %d questions</source>
+				<target state="translated">Prüfung · %d Fragen</target>
+			</trans-unit>
+			<trans-unit id="%d minutes" resname="%d minutes">
+				<source>%d minutes</source>
+				<target state="translated">%d Minuten</target>
+			</trans-unit>
+			<trans-unit id="Questions from all levels. You see what was right at the end." resname="Questions from all levels. You see what was right at the end.">
+				<source>Questions from all levels. You see what was right at the end.</source>
+				<target state="translated">Fragen aus allen Stufen. Was richtig war, siehst du erst am Ende.</target>
+			</trans-unit>
+			<trans-unit id="Start exam" resname="Start exam">
+				<source>Start exam</source>
+				<target state="translated">Prüfung starten</target>
+			</trans-unit>
+			<trans-unit id="Trial · %d questions" resname="Trial · %d questions">
+				<source>Trial · %d questions</source>
+				<target state="translated">Kostprobe · %d Fragen</target>
+			</trans-unit>
+			<trans-unit id="Mixed from all levels. Questions answered wrongly come again at the end." resname="Mixed from all levels. Questions answered wrongly come again at the end.">
+				<source>Mixed from all levels. Questions answered wrongly come again at the end.</source>
+				<target state="translated">Gemischt aus allen Stufen. Falsch beantwortete Fragen kommen am Ende noch einmal.</target>
+			</trans-unit>
+			<trans-unit id="Start round" resname="Start round">
+				<source>Start round</source>
+				<target state="translated">Runde starten</target>
+			</trans-unit>
+			<trans-unit id="%1$s · %2$d questions" resname="%1$s · %2$d questions">
+				<source>%1$s · %2$d questions</source>
+				<target state="translated">%1$s · %2$d Fragen</target>
+			</trans-unit>
+			<trans-unit id="So far %1$d of %2$d questions of this level right · best result %3$d %%" resname="So far %1$d of %2$d questions of this level right · best result %3$d %%">
+				<source>So far %1$d of %2$d questions of this level right · best result %3$d %%</source>
+				<target state="translated">Bisher %1$d von %2$d Fragen dieser Stufe richtig · bestes Ergebnis %3$d %%</target>
+			</trans-unit>
+			<trans-unit id="So far %1$d of %2$d questions of this level right" resname="So far %1$d of %2$d questions of this level right">
+				<source>So far %1$d of %2$d questions of this level right</source>
+				<target state="translated">Bisher %1$d von %2$d Fragen dieser Stufe richtig</target>
+			</trans-unit>
+			<trans-unit id="%1$d questions in this level, %2$d per round. Unseen ones come first." resname="%1$d questions in this level, %2$d per round. Unseen ones come first.">
+				<source>%1$d questions in this level, %2$d per round. Unseen ones come first.</source>
+				<target state="translated">%1$d Fragen in dieser Stufe, je Runde %2$d. Ungesehene kommen zuerst.</target>
+			</trans-unit>
+			<trans-unit id="New round" resname="New round">
+				<source>New round</source>
+				<target state="translated">Neue Runde</target>
+			</trans-unit>
+			<trans-unit id="Passed from %d %%." resname="Passed from %d %%.">
+				<source>Passed from %d %%.</source>
+				<target state="translated">Bestanden ab %d %%.</target>
+			</trans-unit>
+			<trans-unit id="%1$s done · %2$d %%" resname="%1$s done · %2$d %%">
+				<source>%1$s done · %2$d %%</source>
+				<target state="translated">%1$s geschafft · %2$d %%</target>
+			</trans-unit>
+			<trans-unit id="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds." resname="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.">
+				<source>%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.</source>
+				<target state="translated">%1$d von %2$d beim ersten Versuch richtig. Bestes Ergebnis bisher: %3$d %% · %4$d Runden.</target>
+			</trans-unit>
+			<trans-unit id="Passed (from %d %%)" resname="Passed (from %d %%)">
+				<source>Passed (from %d %%)</source>
+				<target state="translated">Bestanden (ab %d %%)</target>
+			</trans-unit>
+			<trans-unit id="See the animation again" resname="See the animation again">
+				<source>See the animation again</source>
+				<target state="translated">Animation noch einmal ansehen</target>
+			</trans-unit>
+			<trans-unit id="Please log in to practise" resname="Please log in to practise">
+				<source>Please log in to practise</source>
+				<target state="translated">Zum Üben bitte anmelden</target>
+			</trans-unit>
+			<trans-unit id="Your progress is saved in your account on this website." resname="Your progress is saved in your account on this website.">
+				<source>Your progress is saved in your account on this website.</source>
+				<target state="translated">Dein Fortschritt wird in deinem Konto auf dieser Website gespeichert.</target>
+			</trans-unit>
+			<trans-unit id="Log in" resname="Log in">
+				<source>Log in</source>
+				<target state="translated">Anmelden</target>
+			</trans-unit>
+			<trans-unit id="From %s net for one month." resname="From %s net for one month.">
+				<source>From %s net for one month.</source>
+				<target state="translated">Ab %s netto für einen Monat.</target>
+			</trans-unit>
+			<trans-unit id="%s runs as a trial – one round of 12 free questions per course and the beginning of the learning page. A licence adds the levels Easy, Medium and Hard, the whole learning page and the exam." resname="%s runs as a trial – one round of 12 free questions per course and the beginning of the learning page. A licence adds the levels Easy, Medium and Hard, the whole learning page and the exam.">
+				<source>%s runs as a trial – one round of 12 free questions per course and the beginning of the learning page. A licence adds the levels Easy, Medium and Hard, the whole learning page and the exam.</source>
+				<target state="translated">%s läuft als Kostprobe – je Kurs eine Runde mit 12 freien Fragen und der Anfang der Lernseite. Mit Lizenz kommen die Stufen Einfach, Mittel und Schwer, die ganze Lernseite und die Prüfung dazu.</target>
+			</trans-unit>
+			<trans-unit id="%s needs a licence. Visitors do not see this content element until then." resname="%s needs a licence. Visitors do not see this content element until then.">
+				<source>%s needs a licence. Visitors do not see this content element until then.</source>
+				<target state="translated">%s braucht eine Lizenz. Bis dahin sehen Besucher dieses Inhaltselement nicht.</target>
+			</trans-unit>
+			<trans-unit id="Only visible to administrators:" resname="Only visible to administrators:">
+				<source>Only visible to administrators:</source>
+				<target state="translated">Nur für Administratoren sichtbar:</target>
+			</trans-unit>
+			<trans-unit id="Enter a licence key" resname="Enter a licence key">
+				<source>Enter a licence key</source>
+				<target state="translated">Lizenzschlüssel eintragen</target>
+			</trans-unit>
+			<trans-unit id="One tile for each question of the round" resname="One tile for each question of the round">
+				<source>One tile for each question of the round</source>
+				<target state="translated">Eine Kachel für jede Frage der Runde</target>
+			</trans-unit>
+			<trans-unit id="You know all %d questions of this level" resname="You know all %d questions of this level">
+				<source>You know all %d questions of this level</source>
+				<target state="translated">Du kannst alle %d Fragen dieser Stufe</target>
+			</trans-unit>
+			<trans-unit id="You know %1$d of %2$d questions of this level" resname="You know %1$d of %2$d questions of this level">
+				<source>You know %1$d of %2$d questions of this level</source>
+				<target state="translated">Du kannst %1$d von %2$d Fragen dieser Stufe</target>
+			</trans-unit>
+			<trans-unit id="Log in to see your progress." resname="Log in to see your progress.">
+				<source>Log in to see your progress.</source>
+				<target state="translated">Melde dich an, um deinen Fortschritt zu sehen.</target>
+			</trans-unit>
+			<trans-unit id="No rounds played yet." resname="No rounds played yet.">
+				<source>No rounds played yet.</source>
+				<target state="translated">Noch keine Runden gespielt.</target>
+			</trans-unit>
+			<trans-unit id="Removed content" resname="Removed content">
+				<source>Removed content</source>
+				<target state="translated">Entfernter Inhalt</target>
+			</trans-unit>
+			<trans-unit id="To the page" resname="To the page">
+				<source>To the page</source>
+				<target state="translated">Zur Seite</target>
+			</trans-unit>
+			<trans-unit id="Qwissit cannot be reached at the moment. Please try again later." resname="Qwissit cannot be reached at the moment. Please try again later.">
+				<source>Qwissit cannot be reached at the moment. Please try again later.</source>
+				<target state="translated">Qwissit ist gerade nicht erreichbar. Bitte versuch es später noch einmal.</target>
+			</trans-unit>
+			<trans-unit id="The round cannot start." resname="The round cannot start.">
+				<source>The round cannot start.</source>
+				<target state="translated">Die Runde kann nicht starten.</target>
+			</trans-unit>
+			<trans-unit id="The time of this exam is up. Its result follows." resname="The time of this exam is up. Its result follows.">
+				<source>The time of this exam is up. Its result follows.</source>
+				<target state="translated">Die Zeit dieser Prüfung ist abgelaufen. Das Ergebnis folgt.</target>
+			</trans-unit>
+			<trans-unit id="Too many new guests from your network. Please try again later or log in." resname="Too many new guests from your network. Please try again later or log in.">
+				<source>Too many new guests from your network. Please try again later or log in.</source>
+				<target state="translated">Zu viele neue Gäste aus deinem Netz. Bitte versuch es später noch einmal oder melde dich an.</target>
+			</trans-unit>
+			<trans-unit id="The learning page cannot be loaded at the moment." resname="The learning page cannot be loaded at the moment.">
+				<source>The learning page cannot be loaded at the moment.</source>
+				<target state="translated">Die Lernseite kann gerade nicht geladen werden.</target>
+			</trans-unit>
+			<trans-unit id="The result could not be saved." resname="The result could not be saved.">
+				<source>The result could not be saved.</source>
+				<target state="translated">Das Ergebnis konnte nicht gespeichert werden.</target>
+			</trans-unit>
+			<trans-unit id="The result could not be read." resname="The result could not be read.">
+				<source>The result could not be read.</source>
+				<target state="translated">Das Ergebnis konnte nicht gelesen werden.</target>
+			</trans-unit>
+			<trans-unit id="This result is saved already." resname="This result is saved already.">
+				<source>This result is saved already.</source>
+				<target state="translated">Dieses Ergebnis ist schon gespeichert.</target>
+			</trans-unit>
+			<trans-unit id="The result could not be confirmed. It is saved within the hour." resname="The result could not be confirmed. It is saved within the hour.">
+				<source>The result could not be confirmed. It is saved within the hour.</source>
+				<target state="translated">Das Ergebnis konnte nicht bestätigt werden. Es wird innerhalb einer Stunde gespeichert.</target>
+			</trans-unit>
+			<trans-unit id="This round belongs to someone else." resname="This round belongs to someone else.">
+				<source>This round belongs to someone else.</source>
+				<target state="translated">Diese Runde gehört jemand anderem.</target>
+			</trans-unit>
+			<trans-unit id="Preview: the result is not saved." resname="Preview: the result is not saved.">
+				<source>Preview: the result is not saved.</source>
+				<target state="translated">Vorschau: Das Ergebnis wird nicht gespeichert.</target>
+			</trans-unit>
+			<trans-unit id="Trial round saved: %d %%" resname="Trial round saved: %d %%">
+				<source>Trial round saved: %d %%</source>
+				<target state="translated">Kostprobe gespeichert: %d %%</target>
+			</trans-unit>
+			<trans-unit id="Result saved: %d %%" resname="Result saved: %d %%">
+				<source>Result saved: %d %%</source>
+				<target state="translated">Ergebnis gespeichert: %d %%</target>
+			</trans-unit>
+			<trans-unit id="%d question" resname="%d question">
+				<source>%d question</source>
+				<target state="translated">%d Frage</target>
+			</trans-unit>
+			<trans-unit id="%d questions" resname="%d questions">
+				<source>%d questions</source>
+				<target state="translated">%d Fragen</target>
+			</trans-unit>
+			<trans-unit id="%d month" resname="%d month">
+				<source>%d month</source>
+				<target state="translated">%d Monat</target>
+			</trans-unit>
+			<trans-unit id="%d months" resname="%d months">
+				<source>%d months</source>
+				<target state="translated">%d Monate</target>
+			</trans-unit>
+			<trans-unit id="%d result" resname="%d result">
+				<source>%d result</source>
+				<target state="translated">%d Ergebnis</target>
+			</trans-unit>
+			<trans-unit id="%d results" resname="%d results">
+				<source>%d results</source>
+				<target state="translated">%d Ergebnisse</target>
+			</trans-unit>
+			<trans-unit id="%d course" resname="%d course">
+				<source>%d course</source>
+				<target state="translated">%d Kurs</target>
+			</trans-unit>
+			<trans-unit id="%d courses" resname="%d courses">
+				<source>%d courses</source>
+				<target state="translated">%d Kurse</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

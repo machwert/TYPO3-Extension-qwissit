@@ -1,0 +1,4 @@
+# Content element wizard of TYPO3 12 (from 13 the TCA has group, icon and description; 11 loads it in ext_localconf.php).
+[compatVersion("13.0") == false]
+@import 'EXT:qwissit/Configuration/TsConfig/Page/Wizard.tsconfig'
+[END]
