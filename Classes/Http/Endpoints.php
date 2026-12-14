@@ -9,6 +9,7 @@ use Makewert\Qwissit\Api\Client;
 use Makewert\Qwissit\Content\Access;
 use Makewert\Qwissit\Content\Settings;
 use Makewert\Qwissit\Frontend\Block;
+use Makewert\Qwissit\Frontend\PageCache;
 use Makewert\Qwissit\Local\Engine;
 use Makewert\Qwissit\Local\LocalError;
 use Makewert\Qwissit\Results\Results;
@@ -31,6 +32,9 @@ final class Endpoints
 
     private Env $env;
     private array $body;
+
+    /** The catalogue was fetched anew in this call (licenceGone). */
+    private bool $refreshed = false;
     /** @var array<string,string> cookies for the answer */
     public array $cookies = [];
 
@@ -208,6 +212,11 @@ final class Endpoints
             Results::rememberUser($client->installation()->uid(), $learner, $userId);
             return [$learner, $userId];
         }
+        // An editor of the page plays a preview with the backend session alone, also on an element only for
+        // logged-in users; the server counts and keeps nothing of it.
+        if (!empty($block['preview']) && ($editor = $this->env->backendUserId()) > 0) {
+            return [$client->learnerEditor($editor), 0];
+        }
         if (empty($block['settings']['guests'])) {
             return null;
         }
@@ -275,11 +284,31 @@ final class Endpoints
         ];
     }
 
+    /**
+     * Qwissit refuses a round for want of a licence, though the kept catalogue still had one (it ended or was
+     * refunded within the minutes the catalogue is kept): a fresh catalogue, the pages out of the page cache. True
+     * once per call, so the caller can answer with the state that runs now.
+     */
+    private function licenceGone(\Throwable $e): bool
+    {
+        if ($this->refreshed || !$e instanceof ApiError || !in_array($e->codeName, ['license_required', 'license_expired'], true)) {
+            return false;
+        }
+        $this->refreshed = true;
+        $this->env->client->installation()->forget();
+        PageCache::flushElementPages();
+        return true;
+    }
+
     private function refused(\Throwable $e): string
     {
         $code = $e instanceof ApiError ? $e->codeName : 'local';
         if ($code === 'unreachable') {
             $text = T::__('Qwissit cannot be reached at the moment. Please try again later.');
+        } elseif ($code === 'site_blocked') {
+            // Visitors get no reason; administrators learn what happened and whom to ask.
+            $text = T::__('Qwissit is not available on this website at the moment.')
+                . ($this->env->isAdmin() ? ' ' . \Makewert\Qwissit\Backend\ModuleController::blockedText() : '');
         } else {
             $text = T::__('The round cannot start.') . ($this->env->isAdmin() ? ' (' . $code . ')' : '');
         }
@@ -291,8 +320,14 @@ final class Endpoints
     {
         $block = $this->block();
         $mode = (string)($this->body['mode'] ?? '');
+        $default = $block['state'] === 'trial' ? 'trial' : (in_array('practise', $block['tabs'], true) ? (string)array_key_first(Block::levels($block['course'])) : 'exam');
         if ($mode === '') {
-            $mode = $block['state'] === 'trial' ? 'trial' : (in_array('practise', $block['tabs'], true) ? (string)array_key_first(Block::levels($block['course'])) : 'exam');
+            $mode = $default;
+        } elseif ($mode !== 'exam' && in_array($mode, self::MODES, true) && !$this->hasMode($block, $mode) && $this->hasMode($block, $default)) {
+            // The page came from the page cache while the set ran otherwise (levels of a licence that has ended, or
+            // the trial before a licence): the start screen of what runs now, and the page out of the cache.
+            $mode = $default;
+            PageCache::flushElementPages();
         }
         if (!in_array($mode, self::MODES, true) || !$this->hasMode($block, $mode)) {
             throw new EndpointError(400, 'Not available.');
@@ -308,6 +343,10 @@ final class Endpoints
         try {
             $launch = $this->launch($block, $this->launchBody($block, $who[0], $mode, true, $mode !== 'exam'));
         } catch (ApiError | LocalError $e) {
+            if ($this->licenceGone($e)) {
+                $this->body['mode'] = '';
+                return $this->pane();
+            }
             return $answer + ['html' => $this->refused($e)];
         }
         return $answer + $this->screen($block, $who[0], $mode, $launch);
@@ -358,6 +397,11 @@ final class Endpoints
         try {
             $launch = $this->launch($block, $this->launchBody($block, $who[0], $mode, false) + ['user' => $who[1]]);
         } catch (ApiError | LocalError $e) {
+            if ($this->licenceGone($e)) {
+                // the start screen of what runs now (the trial), one click to start it
+                $this->body['mode'] = '';
+                return $this->pane();
+            }
             return $answer + ['html' => $this->refused($e)];
         }
         return $answer + $this->screen($block, $who[0], $mode, $launch);

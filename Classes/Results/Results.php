@@ -107,7 +107,7 @@ final class Results
     /**
      * Confirm a result token of the player and store it.
      *
-     * @return array{saved:bool,grade:int,message:string,mode:string}
+     * @return array{saved:bool,grade:int,message:string,mode:string,preview?:bool}
      */
     public static function confirm(Client $client, array $settings, string $activity, string $learner, int $userId, string $token): array
     {
@@ -125,7 +125,7 @@ final class Results
         }
         $grade = max(0, min(100, (int)$result['grade']));
         if (!empty($result['preview'])) {
-            return ['saved' => false, 'grade' => $grade, 'message' => T::__('Preview: the result is not saved.'), 'mode' => self::mode($result)];
+            return ['saved' => false, 'preview' => true, 'grade' => $grade, 'message' => T::__('Preview: the result is not saved.'), 'mode' => self::mode($result)];
         }
         if ((int)($result['set'] ?? 0) !== (int)$settings['set'] || !self::store($client, $result, $userId, self::SOURCE_QWISSIT, $settings)) {
             return $fail(T::__('The result could not be saved.'));

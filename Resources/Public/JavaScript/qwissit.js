@@ -174,12 +174,13 @@
 						return;
 					}
 					submitted = true;
-					var reply = function ( ok ) {
-						frame.contentWindow.postMessage( { type: 'qwissit:saved', ok: ok }, '*' );
+					// preview: an editor played, nothing is saved on purpose (the player says so instead of an error)
+					var reply = function ( ok, preview ) {
+						frame.contentWindow.postMessage( { type: 'qwissit:saved', ok: ok, preview: !! preview }, '*' );
 					};
 					call( 'result', { token: data.result } )
 						.then( function ( result ) {
-							reply( !! result.saved );
+							reply( !! result.saved, result.preview );
 							var line = slot.querySelector( '.qw-saved' );
 							if ( line && result.message ) {
 								line.textContent = result.message;
