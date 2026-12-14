@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Makewert\Qwissit\Service;
 
+use Makewert\Qwissit\Compat\Typo3Version;
 use TYPO3\CMS\Core\Localization\LocalizationFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -66,9 +67,11 @@ final class T
     {
         if (!isset(self::$labels[$lang])) {
             $data = GeneralUtility::makeInstance(LocalizationFactory::class)->getParsedData(self::FILE, $lang);
+            // v11–v13: [lang => [key => [0 => [source, target]]]]; v14 (Symfony translator): [key => text].
+            $entries = Typo3Version::atLeast(14) ? $data : (array)($data[$lang] ?? []);
             $labels = [];
-            foreach ((array)($data[$lang] ?? []) as $key => $entry) {
-                $target = $entry[0]['target'] ?? '';
+            foreach ($entries as $key => $entry) {
+                $target = is_string($entry) ? $entry : ($entry[0]['target'] ?? $entry['target'] ?? '');
                 if (is_string($target) && $target !== '') {
                     $labels[(string)$key] = $target;
                 }

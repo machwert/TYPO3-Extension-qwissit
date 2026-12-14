@@ -42,3 +42,10 @@ services:
         command: 'qwissit:sync-results'
         description: 'Qwissit: fetch results the browser could not save, send waiting deletions, end exams whose time is up.'
         schedulable: true
+
+  Makewert\Qwissit\Command\SelftestCompatCommand:
+    tags:
+      - name: console.command
+        command: 'qwissit:selftest-compat'
+        description: 'Qwissit: check the version switches of the extension against this TYPO3.'
+        schedulable: false
