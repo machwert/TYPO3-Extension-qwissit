@@ -32,7 +32,8 @@ final class SiteBase
         if ($base->getHost() !== '') {
             return (string)($base->getScheme() === '' ? $base->withScheme('https') : $base);
         }
-        return rtrim(self::requestHost($request), '/') . '/' . ltrim((string)$base, '/');
+        $host = self::requestHost($request);
+        return $host === '' ? '/' . ltrim((string)$base, '/') : rtrim($host, '/') . '/' . ltrim((string)$base, '/');
     }
 
     private static function requestHost(?ServerRequestInterface $request): string
@@ -40,9 +41,12 @@ final class SiteBase
         $request = $request ?? ($GLOBALS['TYPO3_REQUEST'] ?? null);
         $params = $request instanceof ServerRequestInterface ? $request->getAttribute('normalizedParams') : null;
         if ($params instanceof NormalizedParams) {
-            return $params->getRequestHost();
+            $host = $params->getRequestHost();
+        } else {
+            // CLI without a request: getIndpEnv is deprecated in v14, so only below.
+            $host = (new Typo3Version())->getMajorVersion() < 14 ? (string)GeneralUtility::getIndpEnv('TYPO3_REQUEST_HOST') : '';
         }
-        // CLI (sync command) without a request: getIndpEnv is deprecated in v14, so only below.
-        return (new Typo3Version())->getMajorVersion() < 14 ? (string)GeneralUtility::getIndpEnv('TYPO3_REQUEST_HOST') : '';
+        // Without a server name both give "http://" (command line of v11): that is no host, the base stays relative.
+        return (string)parse_url($host, PHP_URL_HOST) !== '' ? $host : '';
     }
 }

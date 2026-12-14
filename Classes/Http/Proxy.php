@@ -116,7 +116,7 @@ final class Proxy
             'connect_timeout' => Client::CONNECT_TIMEOUT,
             'allow_redirects' => false,
             'http_errors' => false,
-            'headers' => ['User-Agent' => 'Qwissit-TYPO3/' . Client::VERSION],
+            'headers' => ['User-Agent' => 'Qwissit-TYPO3/' . Client::version()],
         ];
         $key = '';
         $cache = GeneralUtility::makeInstance(CacheManager::class)->getCache('qwissit');

@@ -18,7 +18,16 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 final class Client
 {
-    public const VERSION = '0.1.0';
+    /** Version of the extension (ext_emconf.php: 2.x for TYPO3 12–14, 1.x for 11), told at the registration and in the User-Agent. */
+    public static function version(): string
+    {
+        try {
+            return \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::getExtensionVersion('qwissit') ?: '0.0.0';
+        } catch (\Throwable $e) {
+            return '0.0.0';
+        }
+    }
+
     /** Seconds to reach Qwissit. */
     public const CONNECT_TIMEOUT = 3;
     /** Seconds for a call of the administration (catalogue, licences, results). */
@@ -67,7 +76,7 @@ final class Client
             'url' => $url,
             'platform' => 'typo3',
             'platform_version' => Typo3Version::full(),
-            'plugin_version' => self::VERSION,
+            'plugin_version' => self::version(),
         ], false);
         if (empty($result['site_id']) || empty($result['secret'])) {
             throw new ApiError('server', 0, 'register: no site id');
@@ -188,7 +197,7 @@ final class Client
     {
         $method = strtoupper($method);
         $body = $data === null ? '' : (string)json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        $headers = ['Content-Type' => 'application/json', 'Accept' => 'application/json', 'User-Agent' => 'Qwissit-TYPO3/' . self::VERSION];
+        $headers = ['Content-Type' => 'application/json', 'Accept' => 'application/json', 'User-Agent' => 'Qwissit-TYPO3/' . self::version()];
         if ($signed) {
             if (!$this->isConnected()) {
                 throw new ApiError('not_connected');
