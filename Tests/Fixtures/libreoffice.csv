@@ -1,0 +1,8 @@
+course,level,question,answer1,answer2,answer3,answer4,answer5,answer6,correct,explanation,image_url
+Fire safety,easy,Which number do you call when there is a fire?,110,112,116 117,,,,2,"112 reaches the fire brigade, also without an area code.",
+Fire safety,medium,"Which sign shows an ""escape route""?",Green with a running person,Red with a flame,Blue with a hand,,,,1,"Escape routes are green.
+Fire equipment is red.",https://example.org/sign.png
+Fire safety,extra,Unknown level here,a,b,,,,,1,,
+First aid,hard,What comes first?,Safety,Call,Help,,,,4,,
+First aid,hard,How long is one cycle of chest compressions?,30 compressions,10 compressions,60 compressions,,,,1,30 compressions and 2 breaths.,
+First aid,easy,Which number calls the ambulance?,112,110,,,,,1,,

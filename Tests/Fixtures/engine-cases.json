@@ -1,0 +1,158 @@
+{
+    "aliases": [
+        {
+            "question": 7,
+            "count": 4,
+            "salt": "salt",
+            "numbers": [
+                3,
+                4,
+                1,
+                2
+            ]
+        },
+        {
+            "question": 1,
+            "count": 2,
+            "salt": "a",
+            "numbers": [
+                2,
+                1
+            ]
+        },
+        {
+            "question": 123456,
+            "count": 6,
+            "salt": "f00ba4",
+            "numbers": [
+                6,
+                3,
+                4,
+                5,
+                1,
+                2
+            ]
+        },
+        {
+            "question": 42,
+            "count": 3,
+            "salt": "",
+            "numbers": [
+                3,
+                1,
+                2
+            ]
+        },
+        {
+            "question": 9,
+            "count": 5,
+            "salt": "äöü",
+            "numbers": [
+                2,
+                4,
+                1,
+                3,
+                5
+            ]
+        }
+    ],
+    "exam": [
+        {
+            "sizes": {
+                "a": 30,
+                "b": 10,
+                "c": 1
+            },
+            "count": 12,
+            "quota": {
+                "a": 8,
+                "b": 3,
+                "c": 1
+            }
+        },
+        {
+            "sizes": {
+                "easy": 5,
+                "medium": 5,
+                "hard": 5
+            },
+            "count": 10,
+            "quota": {
+                "easy": 4,
+                "medium": 3,
+                "hard": 3
+            }
+        },
+        {
+            "sizes": {
+                "x": 3,
+                "y": 40
+            },
+            "count": 2,
+            "quota": {
+                "x": 1,
+                "y": 1
+            }
+        },
+        {
+            "sizes": {
+                "x": 2,
+                "y": 2
+            },
+            "count": 30,
+            "quota": {
+                "x": 2,
+                "y": 2
+            }
+        },
+        {
+            "sizes": {
+                "p": 7,
+                "q": 0,
+                "r": 9
+            },
+            "count": 5,
+            "quota": {
+                "p": 2,
+                "r": 3
+            }
+        },
+        {
+            "sizes": {
+                "1": 1,
+                "2": 1,
+                "3": 1,
+                "4": 1
+            },
+            "count": 3,
+            "quota": {
+                "1": 1,
+                "2": 1,
+                "3": 1,
+                "4": 0
+            }
+        }
+    ],
+    "summary": [
+        {
+            "html": "<p>Kurz.</p>",
+            "text": "Kurz."
+        },
+        {
+            "html": "<p>Zwei&nbsp;Absätze</p>\n<p>mit <b>fett</b> &amp; Sonderzeichen &quot;x&quot;.</p>",
+            "text": "Zwei Absätze mit fett & Sonderzeichen \"x\"."
+        },
+        {
+            "html": "<script>alert(1)</script><p>Nur Text</p>",
+            "text": "Nur Text"
+        },
+        {
+            "html": "Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, ",
+            "text": "Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über Brandschutz und Feuerlöscher, Ein recht langer Satz über…"
+        },
+        {
+            "html": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+        }
+    ]
+}

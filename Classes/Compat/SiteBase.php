@@ -6,10 +6,8 @@ namespace Makewert\Qwissit\Compat;
 
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\UriInterface;
-use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Site\Entity\Site;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Absolute address of a site: a base like "/" or "/schule/" (allowed in every version, common in v11 setups)
@@ -43,8 +41,8 @@ final class SiteBase
         if ($params instanceof NormalizedParams) {
             $host = $params->getRequestHost();
         } else {
-            // CLI without a request: getIndpEnv is deprecated in v14, so only below.
-            $host = (new Typo3Version())->getMajorVersion() < 14 ? (string)GeneralUtility::getIndpEnv('TYPO3_REQUEST_HOST') : '';
+            // No request (command line): the same values from the server variables, as getIndpEnv() did before v14.
+            $host = NormalizedParams::createFromServerParams($_SERVER)->getRequestHost();
         }
         // Without a server name both give "http://" (command line of v11): that is no host, the base stays relative.
         return (string)parse_url($host, PHP_URL_HOST) !== '' ? $host : '';

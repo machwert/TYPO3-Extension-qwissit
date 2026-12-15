@@ -7,6 +7,7 @@ namespace Makewert\Qwissit\Api;
 use Makewert\Qwissit\Compat\Typo3Version;
 use Makewert\Qwissit\Domain\Installation;
 use Makewert\Qwissit\Frontend\PageCache;
+use Makewert\Qwissit\Service\Privacy;
 use Makewert\Qwissit\Service\T;
 use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -70,10 +71,11 @@ final class Client
         return $this->installation->isConnected();
     }
 
-    /** Register the site with Qwissit as platform "typo3". */
     /**
-     * Register the site. After a disconnect, the transfer code of Qwissit goes along: the new installation takes
-     * over the running licences of the old one. Returns how many came back.
+     * Register the site as platform "typo3". After a disconnect, the transfer code of Qwissit goes along: the new
+     * installation takes over the running licences of the old one and, within the 30 days Qwissit keeps them,
+     * rounds and progress (same pseudonyms: the salt stays). Deletions of persons that waited meanwhile go out right
+     * after. Returns how many licences came back.
      */
     public function register(string $url): int
     {
@@ -88,37 +90,55 @@ final class Client
             throw new ApiError('server', 0, 'register: no site id');
         }
         $this->installation->connect((string)$result['site_id'], (string)$result['secret'], $url);
-        if ($transfer !== '') {
-            $this->installation->setSettings(['transfer' => '']);
-        }
+        $this->installation->setSettings(['transfer' => '', 'delete_after' => '', 'disconnected_at' => 0]);
+        Privacy::retry($this);
         return (int)($result['licenses_moved'] ?? 0);
     }
 
     /**
-     * Disconnect: Qwissit deletes the data of all learners of this site first (rounds, progress) and gives the
-     * transfer code for the licences. Without that answer nothing changes here (the data at Qwissit would stay
-     * out of reach). If Qwissit closed this installation already, only this side is left to do.
+     * Disconnect. With $keep Qwissit keeps rounds and progress of all learners of this site for 30 days and names
+     * the day it deletes them (delete_after); without it Qwissit deletes them at once. Either way the transfer code
+     * for licences (and, within the 30 days, the learning state) comes back. Without that answer nothing changes
+     * here. If Qwissit closed this installation already, only this side is left to do.
      *
-     * @return array{attempts: int, licenses: int}
+     * Deletions of persons not sent yet stay in the queue while Qwissit keeps the data: they go out after the next
+     * connect (register). After "delete now" there is nothing left at Qwissit to delete.
+     *
+     * @return array{attempts: int, licenses: int, delete_after: string} delete_after Y-m-d, '' = deleted at once
      * @throws ApiError
      */
-    public function disconnect(): array
+    public function disconnect(bool $keep = true): array
     {
         try {
-            $answer = $this->request('POST', '/lms/v1/site/disconnect', []);
+            $answer = $this->request('POST', '/lms/v1/site/disconnect', $keep ? ['keep' => true] : []);
+            // an older server ignores keep and deletes at once: then there is no delete_after
+            $deleteAfter = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($answer['delete_after'] ?? '')) ? (string)$answer['delete_after'] : '';
         } catch (ApiError $e) {
             if ($e->codeName !== 'site_disconnected') {
                 throw $e;
             }
             $answer = [];
+            $deleteAfter = (string)$this->installation->setting('delete_after', '');
         }
-        $this->installation->setSettings([
+        $settings = [
             'transfer' => (string)($answer['transfer'] ?? $this->installation->setting('transfer', '')),
+            'delete_after' => $deleteAfter,
+            'disconnected_at' => time(),
+        ];
+        if ($deleteAfter === '') {
             // everything of every learner is gone at Qwissit: nothing left to send
-            'delete_queue' => [],
-        ]);
+            $settings['delete_queue'] = [];
+        }
+        $this->installation->setSettings($settings);
         $this->installation->disconnect();
-        return ['attempts' => (int)($answer['attempts'] ?? 0), 'licenses' => (int)($answer['licenses'] ?? 0)];
+        return ['attempts' => (int)($answer['attempts'] ?? 0), 'licenses' => (int)($answer['licenses'] ?? 0), 'delete_after' => $deleteAfter];
+    }
+
+    /** Qwissit still keeps rounds and progress of this disconnected site: the day they go (Y-m-d), else ''. */
+    public function keptUntil(): string
+    {
+        $until = (string)$this->installation->setting('delete_after', '');
+        return !$this->installation->isConnected() && $until !== '' && $until >= date('Y-m-d') ? $until : '';
     }
 
     /** Pseudonym of a frontend user of this site. */

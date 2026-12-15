@@ -29,7 +29,9 @@ final class BackendPage
             $template->assign('content', $html);
             return $template->renderResponse('Module');
         }
+        // v11 only (guarded above).
         $template->setContent($html);
+        // @extensionScannerIgnoreLine
         return new HtmlResponse($template->renderContent());
     }
 }

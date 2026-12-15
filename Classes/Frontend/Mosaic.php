@@ -169,7 +169,7 @@ final class Mosaic
             $text = T::__('One tile for each question of the round');
         } elseif ( $known >= $total ) {
             /* translators: %d: number of questions */
-            $text = sprintf(T::__('You know all %d questions of this level'), $total );
+            $text = T::n('You know the %d question of this level', 'You know all %d questions of this level', $total);
         } else {
             /* translators: 1: questions known, 2: questions of the level */
             $text = sprintf(T::__('You know %1$d of %2$d questions of this level'), $known, $total );
@@ -211,6 +211,33 @@ final class Mosaic
                     . '" width="4.87" height="4.87" rx="1.5" fill="#fff" opacity="'
                     . ['.28', '.6', '1'][ self::icon_tone( $pattern, $c, $r ) ] . '"/>';
             }
+        }
+        return $svg . '</svg>';
+    }
+
+    /**
+     * The icon of a course as a measure of progress ("My progress"): of its nine tiles in the pattern of the course
+     * as many light up as the percent reached, the others are only outlined. Grey when the level is not available.
+     *
+     * @param string   $color Colour of the set, #RRGGBB.
+     * @param int      $pattern 0 to PATTERNS - 1, or ICON_EXAM.
+     * @param int|null $percent Best result, null = not played.
+     * @param bool     $off The level needs a licence.
+     * @return string SVG
+     */
+    public static function progress_icon( $color, $pattern, $percent, $off = false ) {
+        $color = $off ? '#b9bdc8' : ( preg_match( '/^#[0-9A-Fa-f]{6}$/', (string) $color ) ? $color : self::DEFAULT_COLOR );
+        $lit   = null === $percent ? 0 : (int) round( max( 0, min( 100, (int) $percent ) ) * 9 / 100 );
+        $svg   = '<svg class="qw-icon qw-picon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            . '<rect width="24" height="24" rx="4" fill="' . htmlspecialchars( $color, ENT_QUOTES ) . '"/>';
+        for ( $i = 0; $i < 9; $i++ ) {
+            $c = $i % 3;
+            $r = intdiv( $i, 3 );
+            $x = round( 3 + $c * 6.25, 2 );
+            $y = round( 3 + $r * 6.25, 2 );
+            $svg .= $i < $lit
+                ? '<rect x="' . $x . '" y="' . $y . '" width="5.5" height="5.5" rx="1.3" fill="#fff" opacity="' . ['.28', '.6', '1'][ self::icon_tone( $pattern, $c, $r ) ] . '"/>'
+                : '<rect x="' . ( $x + .25 ) . '" y="' . ( $y + .25 ) . '" width="5" height="5" rx="1.1" fill="none" stroke="#fff" stroke-width=".45" opacity=".6"/>';
         }
         return $svg . '</svg>';
     }

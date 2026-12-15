@@ -28,6 +28,14 @@ final class T
         self::$lang = self::normalize($lang);
     }
 
+    /** Language of the backend user of this request (English without one). */
+    public static function useBackendUser(): void
+    {
+        $user = $GLOBALS['BE_USER'] ?? null;
+        $lang = is_object($user) ? (string)($user->user['lang'] ?? $user->uc['lang'] ?? 'en') : 'en';
+        self::setLang($lang === '' || $lang === 'default' ? 'en' : $lang);
+    }
+
     public static function lang(): string
     {
         return self::$lang;

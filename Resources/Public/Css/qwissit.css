@@ -42,30 +42,80 @@
 .qw-pane[hidden] { display: none; }
 .qw-levels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .qw-levels button { border: 1px solid var(--qw-line); background: var(--qw-bg); border-radius: 10px; padding: 8px 14px; min-height: 44px; cursor: pointer; color: var(--qw-ink); font: inherit; font-weight: 600; margin: 0; }
-.qw-levels button[aria-pressed="true"] { background: var(--qw-mosaic); color: #fff; border-color: var(--qw-mosaic); }
+.qw-levels button[aria-pressed="true"] { background: var(--qw-mosaic); color: var(--qw-on-mosaic, #fff); border-color: var(--qw-mosaic); }
 .qw-start { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: 20px; align-items: center; }
 .qw-art { margin: 0; }
-.qw-mosaic { display: grid; grid-template-columns: repeat(var(--qw-cols, 5), 1fr); gap: 4px; background: var(--qw-mosaic); padding: 8px; border-radius: 10px; }
-.qw-mosaic i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--qw-tile); }
-.qw-mosaic i.qw-on { background: var(--qw-accent); }
+/* Mosaic as in the Moodle plugin: free tiles in three lightnesses of the set's colour (the pattern of the course),
+   strong once known; fixed colours for browsers without color-mix */
+.qw-mosaic {
+	--qw-color: #4566ba;
+	--qw-open0: #f0f2f9; --qw-open1: #d4daee; --qw-open2: #b4bfe1;
+	--qw-known0: #7a91cd; --qw-known1: #4566ba; --qw-known2: #334b89;
+	display: grid; grid-template-columns: repeat(var(--qw-cols, 5), 1fr); gap: 6px;
+}
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+	.qw-mosaic {
+		--qw-open0: color-mix(in srgb, var(--qw-color) 12%, #fff);
+		--qw-open1: color-mix(in srgb, var(--qw-color) 32%, #fff);
+		--qw-open2: color-mix(in srgb, var(--qw-color) 56%, #fff);
+		--qw-known0: color-mix(in srgb, var(--qw-color) 72%, #fff);
+		--qw-known1: var(--qw-color);
+		--qw-known2: color-mix(in srgb, var(--qw-color) 74%, #000);
+	}
+}
+.qw-mosaic i { display: block; aspect-ratio: 1; border-radius: 22%; background: var(--qw-open0); }
+.qw-mosaic i.qw-t1 { background: var(--qw-open1); }
+.qw-mosaic i.qw-t2 { background: var(--qw-open2); }
+.qw-mosaic i.qw-on { background: var(--qw-known0); }
+.qw-mosaic i.qw-t1.qw-on { background: var(--qw-known1); }
+.qw-mosaic i.qw-t2.qw-on { background: var(--qw-known2); }
 .qw-mosaiccap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .qw-startinfo h3 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; color: var(--qw-ink); }
 .qw-startinfo p { margin: 0 0 12px; color: var(--qw-muted); font-size: 15px; }
 .qw-go, .qw-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; margin: 0; }
-.qw-go { border: 0; background: var(--qw-accent); color: #1a1f36; }
+.qw-go { border: 0; background: var(--qw-accent); color: var(--qw-on-accent, #1a1f36); }
 .qw-go:disabled { opacity: .6; cursor: default; }
 .qw-ghost { min-height: 44px; padding: 0 16px; border: 1px solid var(--qw-line); background: none; color: var(--qw-ink); font-weight: 600; }
-.qw-go:hover, .qw-go:focus, .qw-ghost:hover, .qw-ghost:focus { color: #1a1f36; text-decoration: none; }
+.qw-go:hover, .qw-go:focus { color: var(--qw-on-accent, #1a1f36); text-decoration: none; }
+.qw-ghost:hover, .qw-ghost:focus { color: #1a1f36; text-decoration: none; }
 /* Buttons that are links: without the underline themes give links. */
 .qw-block a.qw-go, .qw-block a.qw-ghost, .qw-block a.qw-go:hover, .qw-block a.qw-ghost:hover { text-decoration: none; box-shadow: none; }
 .qw-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.qw-pass { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #e3f4e1; color: #2a6b27; margin-left: 4px; }
+.qw-pass { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #e3f4e1; color: #2a6b27; margin: 0 0 8px; }
+.qw-fail { background: #fbe4e2; color: #a32a22; }
+/* the stamp of the finale on the small mosaic of a passed level (same look as in the player) */
+.qw-stamped { position: relative; container-type: inline-size; }
+.qw-stamp.qw-stamp-fail { border-color: #b3261e; color: #b3261e; box-shadow: inset 0 0 0 .05em #fff, inset 0 0 0 .1em #b3261e; font-size: 14px; font-size: 7.6cqw; }
+.qw-stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-14deg); padding: .12em .5em; border: .12em solid #1d7a35; border-radius: .22em; box-shadow: inset 0 0 0 .05em #fff, inset 0 0 0 .1em #1d7a35; background: rgba(255, 255, 255, .88); color: #1d7a35; font-size: 20px; font-size: 12cqw; font-weight: 800; line-height: 1.15; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
 .qw-note { margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 14px; background: #fff7e3; color: #5c4a1e; border: 1px solid #f0dca6; }
 .qw-note-admin { background: #eef4fb; color: #1d3d63; border-color: #c9dcf0; }
 .qw-saved { margin: 0 0 10px; font-weight: 600; }
 .qw-frame { display: block; width: 100%; height: 60vh; border: 0; }
-.qw-review { margin-top: 16px; }
-.qw-review[hidden] { display: none; }
+.qw-closebar { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+.qw-x { width: 34px; height: 34px; padding: 0; border: 1px solid #d5d9e0; border-radius: 999px; background: #fff; color: #1d2433; font-family: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.qw-x:hover { background: #f1f3f6; }
+.qw-x:focus-visible { outline: 2px solid #e8b04b; outline-offset: 2px; }
+.qw-review { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; background: transparent; overflow: visible; }
+.qw-notice { max-width: min(420px, calc(100vw - 32px)); padding: 22px 24px 20px; border: 0; border-radius: 14px; background: var(--qw-bg, #fff); color: var(--qw-ink, #1a1f36); box-shadow: 0 20px 60px rgba(15, 20, 40, .35); text-align: center; }
+.qw-notice::backdrop { background: rgba(15, 20, 40, .55); }
+.qw-notice p { margin: 0 0 16px; font-size: 16px; line-height: 1.45; }
+.qw-notice .qw-go, .qw-notice .qw-go:hover, .qw-notice .qw-go:focus { min-width: 96px; background: var(--qw-accent); color: var(--qw-on-accent, #1a1f36); }
+.qw-notice .qw-dlgx { position: absolute; top: 10px; right: 10px; }
+.qw-notice > p:first-of-type { padding: 0 30px; }
+.qw-reportdlg > p:first-of-type { padding: 0 34px 0 0; }
+.qw-reportdlg { text-align: left; max-width: min(520px, calc(100vw - 32px)); }
+.qw-reporth { font-weight: 700; margin: 0 0 10px !important; }
+.qw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.qw-chip { min-height: 38px; padding: 6px 14px; border: 1px solid var(--qw-line, #dee2e6); border-radius: 999px; background: #fff; color: var(--qw-ink, #1a1f36); font: inherit; font-size: 15px; cursor: pointer; }
+.qw-chip[aria-pressed="true"] { border-color: var(--qw-ink, #1a1f36); background: var(--qw-soft, #f4f5f9); font-weight: 700; box-shadow: inset 0 0 0 1px var(--qw-ink, #1a1f36); }
+.qw-reporttext { box-sizing: border-box; display: block; width: 100%; min-height: 84px; margin: 0 0 6px; padding: 8px 10px; border: 1px solid var(--qw-line, #dee2e6); border-radius: 10px; font: inherit; font-size: 15px; resize: vertical; }
+.qw-reportnote { margin: 0 0 14px !important; font-size: 13px !important; color: var(--qw-muted, #495057); }
+.qw-reportrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.qw-reportrow .qw-go, .qw-reportrow .qw-go:hover, .qw-reportrow .qw-go:focus { background: var(--qw-accent); color: var(--qw-on-accent, #1a1f36); }
+.qw-review::backdrop { background: rgba(15, 20, 40, .6); }
+.qw-review .qw-frame { height: auto; min-height: 200px; background: transparent; color-scheme: normal; }
+.qw-review .qw-closebar { position: absolute; top: 24px; right: 24px; z-index: 2; margin: 0; }
+.qw-review .qw-x { border: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
 /* Set block: list of courses, a course opens in the block */
 .qw-embedded { border: 0; border-radius: 0; margin: 0; }
 .qw-sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 0 0 12px; color: var(--qw-muted); font-size: 14px; }
@@ -79,7 +129,7 @@
 .qw-dots { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--qw-muted); white-space: nowrap; }
 .qw-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--qw-tile); }
 .qw-dot-played { background: linear-gradient(90deg, var(--qw-tile) 50%, transparent 50%); }
-.qw-dot-passed { background: #3fb39a; border-color: #3fb39a; }
+.qw-dot-passed { background: var(--qw-accent); border-color: var(--qw-accent); }
 .qw-back { display: flex; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--qw-line); background: var(--qw-soft); }
 .qw-back button { border: 0; background: none; color: var(--qw-ink); font: inherit; font-weight: 600; min-height: 44px; padding: 0 8px; margin: 0; cursor: pointer; }
 .qw-set-list[hidden], .qw-set-course[hidden] { display: none; }
@@ -93,8 +143,8 @@
 .qw-mark i { width: 6px; height: 6px; border-radius: 1.5px; background: var(--qw-tile); }
 /* Full screen: the button in the head, the block filling the window */
 .qw-head-end { display: flex; align-items: center; gap: 8px; flex: none; }
-.qw-block .qw-fullbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin: 0; padding: 0 12px; border: 1px solid var(--qw-mosaic); border-radius: 8px; background: var(--qw-mosaic); color: #fff; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer; flex: none; }
-.qw-block .qw-fullbtn:hover, .qw-block .qw-fullbtn:focus { background: var(--qw-mosaic); color: #fff; opacity: .88; }
+.qw-block .qw-fullbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin: 0; padding: 0 12px; border: 1px solid var(--qw-mosaic); border-radius: 8px; background: var(--qw-mosaic); color: var(--qw-on-mosaic, #fff); font: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer; flex: none; }
+.qw-block .qw-fullbtn:hover, .qw-block .qw-fullbtn:focus { background: var(--qw-mosaic); color: var(--qw-on-mosaic, #fff); opacity: .88; }
 .qw-full-out, .qw-full .qw-full-in { display: none; }
 .qw-full .qw-full-out { display: inline; }
 .qw-back { justify-content: space-between; gap: 8px; padding-right: 18px; }
@@ -118,12 +168,16 @@ html.qw-full-on, html.qw-full-on body { overflow: hidden; }
 /* My progress */
 .qw-progress { display: grid; gap: 14px; }
 .qw-progress-item { border: 1px solid var(--qw-line); border-radius: 12px; padding: 14px; }
-.qw-progress-item header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 10px; }
+.qw-progress-item header { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.qw-progress-item header > div { flex: 1; min-width: 0; }
+.qw-progress-item header .qw-icon { display: block; flex: none; width: 44px; height: 44px; }
 .qw-progress-item header small { display: block; color: var(--qw-muted); font-size: 13px; }
-.qw-progress-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
-.qw-progress-levels .qw-mosaic { padding: 5px; gap: 3px; }
+.qw-progress-levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; }
+.qw-progress-levels .qw-picon { display: block; width: 100%; max-width: 112px; height: auto; }
+.qw-progress-levels .qw-ok { color: #1d7a35; font-weight: 700; }
 .qw-progress-levels b { display: block; margin-top: 6px; font-size: 15px; }
 .qw-progress-levels span { font-size: 13px; color: var(--qw-muted); }
+.qw-progress-levels .qw-off { opacity: .55; }
 @media (max-width: 480px) {
 	.qw-block .qw-fullbtn { padding: 0 9px; }
 	.qw-block .qw-fullbtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -132,7 +186,7 @@ html.qw-full-on, html.qw-full-on body { overflow: hidden; }
 	.qw-crow { grid-template-columns: 44px minmax(0, 1fr); }
 	.qw-crow .qw-dots { grid-column: 2; }
 	.qw-start { grid-template-columns: minmax(0, 1fr); }
-	.qw-start .qw-art { max-width: 200px; }
+	.qw-start .qw-art, .qw-start .qw-stamped { max-width: 200px; }
 }
 @media (prefers-reduced-motion: no-preference) {
 	.qw-go, .qw-levels button { transition: transform .12s; }

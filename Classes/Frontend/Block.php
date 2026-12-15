@@ -54,6 +54,20 @@ final class Block
         return $levels;
     }
 
+    /**
+     * Questions of an exam: the set number, at most as many as the course (or, without a course, the whole set) has.
+     * The engine takes no more either.
+     */
+    public static function examSize(array $settings, array $set, ?array $course): int
+    {
+        $courses = $course !== null ? [$course] : ($set['courses'] ?? []);
+        $all = 0;
+        foreach ($courses as $one) {
+            $all += array_sum(self::levels($one));
+        }
+        return $all > 0 ? min($all, (int)$settings['examQuestions']) : (int)$settings['examQuestions'];
+    }
+
     /** @return string[] learn, practise, exam */
     public static function tabs(array $settings, ?array $course, string $state): array
     {
@@ -100,11 +114,11 @@ final class Block
     public static function lookup(Env $env, array $settings): array
     {
         if (($settings['source'] ?? 'qwissit') === 'local') {
-            $set = Sets::catalogSet((int)$settings['set'], $env->language->getLanguageId());
+            $set = Sets::catalogSet((int)$settings['set'], $env->languageId);
             $course = $set && $settings['course'] ? Client::findCourse($set, (int)$settings['course']) : null;
             return [$set, $course];
         }
-        $catalog = $env->client->pageCatalog($env->lang);
+        $catalog = $env->client->pageCatalog($env->langCode);
         $set = Client::findSet($catalog, (int)$settings['set']);
         $course = $settings['course'] ? Client::findCourse($set, (int)$settings['course']) : null;
         return [$set, $course];
@@ -149,7 +163,7 @@ final class Block
         if (!$tabs) {
             return $hint(T::__('Qwissit: this content element has nothing to show (no tab chosen).'));
         }
-        $config = ['post' => (int)$settings['page'], 'uid' => (string)$settings['uid'], 'rest' => $env->restBase()];
+        $config = ['post' => (int)$settings['page'], 'uid' => (string)$settings['uid'], 'rest' => $env->restBase(), 'close' => T::__('Close')];
         $labels = ['learn' => T::__('Learning page'), 'practise' => T::__('Practise'), 'exam' => T::__('Exam')];
         $id = 'qw-' . $settings['uid'];
         $html = '<div class="qw-block' . ($embedded ? ' qw-embedded' : '') . '" id="' . self::e($id) . '"' . ($embedded ? '' : self::backgroundAttrs($env))
@@ -168,8 +182,8 @@ final class Block
         foreach ($tabs as $tab) {
             $html .= '<div class="qw-pane" role="tabpanel" id="' . self::e($id . '-' . $tab) . '" data-qw-pane="' . self::e($tab) . '"' . ($tab === $first ? '' : ' hidden') . '>';
             if ($tab === 'learn' && $settings['source'] === 'local') {
-                // An own set: the learning page right here, no frame and no script needed.
-                $html .= \Makewert\Qwissit\Local\Learning::render($course, $id, $env->language->getLanguageId());
+                // An own set: its content elements right here, no frame.
+                $html .= \Makewert\Qwissit\Local\Learning::render($course);
             } elseif ($tab === 'learn') {
                 $html .= self::frame($id . '-learning', T::__('Learning page'));
                 if ($state === 'trial') {
@@ -270,6 +284,7 @@ final class Block
                 'medium' => self::levelName('medium'),
                 'hard' => self::levelName('hard'),
                 'extra' => self::levelName('extra'),
+                'trial' => self::levelName('trial'),
                 'none' => T::__('not played yet'),
                 'best' => T::__('best result %d %%'),
                 'of' => T::__('%1$d of %2$d'),
@@ -279,21 +294,26 @@ final class Block
         $html = '<div class="qw-block qw-set" id="' . self::e('qwissit-' . $settings['uid']) . '"' . self::backgroundAttrs($env)
             . ' data-qwissit-set="' . self::e((string)json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '">';
         $html .= '<div class="qw-set-list">' . self::setHead($set, true) . '<div class="qw-body">';
-        $html .= '<p class="qw-sum">' . self::e($state === 'trial'
+        $html .= '<p class="qw-sum">' . self::e(($state === 'trial'
             ? T::__('One trial round of 12 questions per course.')
-            : T::__('Choose a course: learning page, practice in levels and exam.')) . '<span data-qw-sum></span></p><div class="qw-rows">';
+            : T::__('Choose a course: learning page, practice in levels and exam.'))
+            . ($settings['pass'] > 0 ? ' ' . T::f('Passed from %d %%.', $settings['pass']) : '')) . '<span data-qw-sum></span></p><div class="qw-rows">';
         foreach ($courses as $i => $course) {
-            $html .= '<button type="button" class="qw-crow" data-qw-course="' . (int)$course['id'] . '">'
+            // the circles of the row: the trial round, or the levels the course has (Extra only once played)
+            $dots = $state === 'trial' ? 'trial' : implode(',', array_diff(array_keys(self::levels($course)), ['extra']));
+            $html .= '<button type="button" class="qw-crow" data-qw-course="' . (int)$course['id'] . '" data-qw-levels="' . self::e($dots) . '">'
                 . Mosaic::icon(Mosaic::color($set), Mosaic::pattern($set, (int)$course['id']))
                 . '<span class="qw-crow-name"><b>' . self::e((string)$course['name']) . '</b><small>' . self::e(T::f('Course %d', $i + 1)) . '</small></span>'
                 . '<span class="qw-dots" data-qw-dots></span></button>';
         }
         if ($settings['setExam'] && $state === 'full') {
-            $text = T::f('%1$d questions from all %2$d courses', $settings['examQuestions'], count($courses));
+            $size = self::examSize($settings, ['courses' => $courses], null);
+            $text = T::n('%1$d question from all %2$d courses', '%1$d questions from all %2$d courses', $size, $size, count($courses));
             $html .= '<button type="button" class="qw-crow qw-crow-exam" data-qw-course="exam">' . Mosaic::icon(Mosaic::color($set), Mosaic::ICON_EXAM)
                 . '<span class="qw-crow-name"><b>' . self::e(T::__('Exam of the whole set')) . '</b><small>' . self::e($text) . '</small></span><span class="qw-dots" data-qw-dots></span></button>';
         }
-        $html .= '</div>' . ($state === 'trial' ? self::licenceNote($env, $set, 'trial') : '') . '</div></div>';
+        // The learning pages of own sets, for courses opened in this element.
+        $html .= '</div>' . ($settings['source'] === 'local' ? \Makewert\Qwissit\Local\Learning::templates($courses) : '') . ($state === 'trial' ? self::licenceNote($env, $set, 'trial') : '') . '</div></div>';
         $html .= '<div class="qw-set-course" hidden><div class="qw-back"><button type="button" data-qw-back>' . self::e(T::__('← All courses')) . '</button>' . self::fullButton() . '</div><div class="qw-set-slot"></div></div>';
         return $html . self::credit($env) . '</div>';
     }
@@ -334,7 +354,7 @@ final class Block
         foreach ($data as $name => $value) {
             $attrs .= ' ' . $name . '="' . self::e((string)$value) . '"';
         }
-        return '<iframe class="qw-frame" id="' . self::e($id) . '" name="' . self::e($id) . '" title="' . self::e($title) . '" sandbox="' . self::SANDBOX . '" referrerpolicy="no-referrer"' . $attrs . '></iframe>';
+        return '<iframe class="qw-frame" id="' . self::e($id) . '" name="' . self::e($id) . '" title="' . self::e($title) . '" sandbox="' . self::SANDBOX . '" allow="autoplay" referrerpolicy="no-referrer"' . $attrs . '></iframe>';
     }
 
     /**
@@ -348,8 +368,8 @@ final class Block
         [$best, $rounds] = $standing;
         $levels = self::levels($course);
         if ($mode === 'exam') {
-            $tiles = $settings['examQuestions'];
-            $title = T::f('Exam · %d questions', $tiles);
+            $tiles = self::examSize($settings, $set, $course);
+            $title = T::n('Exam · %d question', 'Exam · %d questions', $tiles);
             if ($settings['timeLimit'] > 0) {
                 $title .= ' · ' . T::f('%d minutes', $settings['timeLimit']);
             }
@@ -363,18 +383,18 @@ final class Block
         } else {
             $all = (int)($levels[$mode] ?? 0);
             $tiles = $all > 0 ? min($all, $settings['questions']) : $settings['questions'];
-            $title = T::f('%1$s · %2$d questions', self::levelName($mode), $tiles);
+            $title = T::n('%1$s · %2$d question', '%1$s · %2$d questions', $tiles, self::levelName($mode), $tiles);
             $known = (int)($progress['known'] ?? 0);
             if ($known > 0 && $best !== null) {
                 $text = T::f('So far %1$d of %2$d questions of this level right · best result %3$d %%', $known, (int)$progress['total'], $best);
             } elseif ($known > 0) {
                 $text = T::f('So far %1$d of %2$d questions of this level right', $known, (int)$progress['total']);
             } else {
-                $text = T::f('%1$d questions in this level, %2$d per round. Unseen ones come first.', $all, $tiles);
+                $text = T::n('%1$d question in this level, %2$d per round. Unseen ones come first.', '%1$d questions in this level, %2$d per round. Unseen ones come first.', $all, $all, $tiles);
             }
             $button = $rounds > 0 ? T::__('New round') : T::__('Start round');
         }
-        if ($mode !== 'trial' && $settings['pass'] > 0) {
+        if ($settings['pass'] > 0) {
             $text = rtrim($text);
             $text .= $text === '' || in_array(mb_substr($text, -1), ['.', '!', '?', '。'], true) ? ' ' : '. ';
             $text .= T::f('Passed from %d %%.', $settings['pass']);
@@ -391,11 +411,25 @@ final class Block
         [$best, $rounds] = $standing;
         $tiles = max(1, (int)$last['total']);
         $title = T::f('%1$s done · %2$d %%', self::levelName($mode), (int)$last['grade']);
-        $text = T::f('%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.', (int)$last['correct'], $tiles, (int)$best, $rounds);
-        $passed = $mode !== 'trial' && $settings['pass'] > 0 && $best !== null && $best >= $settings['pass'];
-        $badge = $passed ? ' <span class="qw-pass">' . self::e(T::f('Passed (from %d %%)', $settings['pass'])) . '</span>' : '';
-        return '<div class="qw-start">' . self::mosaic($set, $course, $tiles, $progress)
-            . '<div class="qw-startinfo"><h3>' . self::e($title) . '</h3><p>' . self::e($text) . $badge . '</p><div class="qw-row">'
+        $text = T::n('%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d round.', '%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.', (int)$rounds, (int)$last['correct'], $tiles, (int)$best, $rounds);
+        $passed = $settings['pass'] > 0 && $best !== null && $best >= $settings['pass'];
+        // also the trial: the list of a whole set counts a course only once its round reached the pass mark
+        // the badge stands above the heading, what is missing goes into the text
+        $badge = '';
+        if ($passed) {
+            $badge = '<span class="qw-pass">' . self::e(T::__('Passed')) . '</span>';
+        } elseif ($settings['pass'] > 0) {
+            $badge = '<span class="qw-pass qw-fail">' . self::e(T::__('Not passed')) . '</span>';
+            $text .= ' ' . str_replace(' %', "\u{00A0}%", T::f('You need at least %d %%. Play a new round.', $settings['pass']));
+        }
+        $art = self::mosaic($set, $course, $tiles, $progress);
+        if ($settings['pass'] > 0) {
+            // the stamp of the finale, on the small mosaic as well
+            $art = '<div class="qw-stamped">' . $art . '<span class="qw-stamp' . ($passed ? '' : ' qw-stamp-fail') . '" aria-hidden="true">'
+                . self::e($passed ? T::__('Passed') : T::__('Not passed')) . '</span></div>';
+        }
+        return '<div class="qw-start">' . $art
+            . '<div class="qw-startinfo">' . $badge . '<h3>' . self::e($title) . '</h3><p>' . self::e($text) . '</p><div class="qw-row">'
             . '<button type="button" class="qw-go" data-qw-start="' . self::e($mode) . '">' . self::e(T::__('New round')) . '</button>'
             . '<button type="button" class="qw-ghost" data-qw-review>' . self::e(T::__('See the animation again')) . '</button>'
             . '</div></div></div>';

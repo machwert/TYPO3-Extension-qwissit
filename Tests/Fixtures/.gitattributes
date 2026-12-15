@@ -1,0 +1,2 @@
+# Test files as Excel/Google Sheets write them (CRLF, Windows-1252): keep bytes unchanged
+*.csv -text

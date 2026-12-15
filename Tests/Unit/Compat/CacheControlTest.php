@@ -10,9 +10,15 @@ use TYPO3\CMS\Core\Http\ServerRequest;
 
 final class CacheControlTest extends TestCase
 {
-    protected function tearDown(): void
+    private static function tsfe(): object
     {
-        unset($GLOBALS['TSFE']);
+        return new class () {
+            public array $reasons = [];
+            public function set_no_cache(string $reason = ''): void
+            {
+                $this->reasons[] = $reason;
+            }
+        };
     }
 
     public function testInstructionOfRequestIsUsedFromV13(): void
@@ -24,36 +30,26 @@ final class CacheControlTest extends TestCase
                 $this->reasons[] = $reason;
             }
         };
-        $tsfe = new class () {
-            public bool $called = false;
-            public function set_no_cache(string $reason = ''): void
-            {
-                $this->called = true;
-            }
-        };
-        $GLOBALS['TSFE'] = $tsfe;
-        CacheControl::disable((new ServerRequest('https://a.example/'))->withAttribute('frontend.cache.instruction', $instruction), 'editor');
+        $tsfe = self::tsfe();
+        $request = (new ServerRequest('https://a.example/'))
+            ->withAttribute('frontend.cache.instruction', $instruction)
+            ->withAttribute('frontend.controller', $tsfe);
+        CacheControl::disable($request, 'editor');
         self::assertSame(['editor'], $instruction->reasons);
-        self::assertFalse($tsfe->called, 'only one way may be used');
+        self::assertSame([], $tsfe->reasons, 'only one way may be used');
     }
 
-    public function testTsfeBeforeV13(): void
+    public function testFrontendControllerOfRequestBeforeV13(): void
     {
-        $tsfe = new class () {
-            public string $reason = '';
-            public function set_no_cache(string $reason = ''): void
-            {
-                $this->reason = $reason;
-            }
-        };
-        $GLOBALS['TSFE'] = $tsfe;
-        CacheControl::disable(new ServerRequest('https://a.example/'), 'editor');
-        self::assertSame('editor', $tsfe->reason);
+        $tsfe = self::tsfe();
+        CacheControl::disable((new ServerRequest('https://a.example/'))->withAttribute('frontend.controller', $tsfe), 'editor');
+        self::assertSame(['editor'], $tsfe->reasons);
     }
 
-    public function testNothingToDoWithoutRequestAndTsfe(): void
+    public function testNothingToDoWithoutRequest(): void
     {
         CacheControl::disable(null, 'editor');
-        self::assertArrayNotHasKey('TSFE', $GLOBALS);
+        CacheControl::disable(new ServerRequest('https://a.example/'), 'editor');
+        self::assertTrue(true);
     }
 }

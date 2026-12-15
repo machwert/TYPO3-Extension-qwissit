@@ -101,8 +101,8 @@ final class Proxy
         $post = (array)($request->getParsedBody() ?? []);
         $local = $path === self::POST_PLAY ? preg_replace('/[^A-Za-z0-9._-]/', '', (string)($post['token'] ?? '')) : '';
         if (Engine::isLocal((string)$local)) {
-            [$status, $html] = Player::page($this->env, (string)$local, (string)($post['theme'] ?? 'light'), !empty($post['review']));
-            return $this->send($status, Player::headers(), $html, $path);
+            [$status, $html] = Player::page($this->env, (string)$local, (string)($post['theme'] ?? 'light'), !empty($post['review']), (string)($post['accent'] ?? ''));
+            return $this->send($status, Player::headers($this->env), $html, $path);
         }
         if (!$this->env->client->isConnected() && !in_array($path, self::POST_JSON, true)) {
             return self::plain(404, 'Not found');
@@ -146,6 +146,11 @@ final class Proxy
             if ($path === self::POST_PLAY) {
                 $fields['review'] = !empty($post['review']) ? '1' : '';
                 $fields['report'] = '1';
+                // the accent colour of the element (extension configuration or the site's CSS): a plain colour only
+                $accent = (string)($post['accent'] ?? '');
+                if (preg_match('/^#[0-9a-fA-F]{6}$/', $accent)) {
+                    $fields['accent'] = $accent;
+                }
             }
             $options['headers']['Content-Type'] = 'application/x-www-form-urlencoded';
             $options['body'] = http_build_query($fields, '', '&');

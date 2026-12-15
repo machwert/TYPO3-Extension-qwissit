@@ -67,6 +67,18 @@ final class ModuleController
             }
         }
         switch ($action) {
+            case 'sets':
+                return $this->page('sets', $this->ownSets()->page());
+            case 'import':
+                [$token, $error] = $this->ownSets()->upload();
+                return $error !== '' ? $this->back('sets', 'error', $error) : new RedirectResponse($this->url(['action' => 'sets', 'preview' => $token]) . '#qwissit-import');
+            case 'importsave':
+                [$ok, $message] = $this->ownSets()->save();
+                return $this->back('sets', $ok ? 'success' : 'error', $message);
+            case 'setexport':
+                return $this->ownSets()->download((string)($request->getQueryParams()['as'] ?? 'json'));
+            case 'template':
+                return $this->ownSets()->download('template');
             case 'checkout':
                 return $this->checkout($admin);
             case 'buy':
@@ -105,6 +117,11 @@ final class ModuleController
     {
         $this->window = true;
         return $this->handle($request->withQueryParams(['action' => 'checkout'] + $request->getQueryParams()));
+    }
+
+    private function ownSets(): OwnSets
+    {
+        return new OwnSets($this->request, fn(array $params): string => $this->url($params), fn(string $action, string $inner, string $class): string => $this->form($action, $inner, $class));
     }
 
     private function isAdmin(): bool
@@ -188,7 +205,7 @@ final class ModuleController
         $notice = $GLOBALS['BE_USER']->getSessionData('qwissit_notice');
         $GLOBALS['BE_USER']->setAndSaveSessionData('qwissit_notice', null);
         $html = '<div class="qw-be"><h1>' . $this->e(T::__('Qwissit')) . '</h1><nav class="qw-nav">';
-        $tabs = ['results' => T::__('Results')];
+        $tabs = ['results' => T::__('Results'), 'sets' => T::__('Own sets')];
         if ($this->isAdmin()) {
             $tabs['connection'] = T::__('Connection and licences');
             $tabs['person'] = T::__('Data of a person');
@@ -253,6 +270,11 @@ final class ModuleController
             $installation = Installation::forSite($site->getIdentifier(), SiteBase::of($site));
         } catch (\Throwable $e) {
             return '';
+        }
+        if (($settings['source'] ?? '') === 'local') {
+            $set = \Makewert\Qwissit\Local\Sets::catalogSet((int)$settings['set'], 0);
+            $course = $set && $settings['course'] ? Client::findCourse($set, (int)$settings['course']) : null;
+            return $course ? (string)$course['name'] : (string)($set['name'] ?? '');
         }
         $kept = $installation->cached('catalog_' . T::lang()) ?? $installation->cached('catalog_en');
         $set = is_array($kept['data'] ?? null) ? Client::findSet($kept['data'], (int)$settings['set']) : null;
@@ -454,6 +476,12 @@ final class ModuleController
                 . $this->button('display', T::__('No'), ['site' => $site->getIdentifier(), 'show_link' => '0', 'link_field' => '1', 'keep_background' => '1']) . '</div></div>';
         }
         if (!$installation->isConnected()) {
+            $keptUntil = $client->keptUntil();
+            if ($keptUntil !== '') {
+                // disconnected with keep: Qwissit still has the learning state, connecting again carries on
+                $html .= '<div class="alert alert-info">' . $this->e(T::f('Disconnected on %1$s. Qwissit keeps the learning progress of this site until %2$s. Connect again within that time and everyone carries on where they were.',
+                    $this->date((int)$installation->setting('disconnected_at', 0)), $this->date((int)strtotime($keptUntil)))) . '</div>';
+            }
             $html .= '<div class="qw-card"><h2>' . $this->e(T::__('Use sets of Qwissit')) . '</h2><p>'
                 . $this->e(T::f('Ready-made sets for certifications and exams come from Qwissit. Connecting registers the site %s with Qwissit (address of the site, TYPO3 and extension version) and gives it its own key. Until then this website sends nothing to Qwissit.', SiteBase::of($site))) . '</p>' . $data
                 . '<p>' . $this->e(T::__('Terms and privacy:')) . ' <a href="https://www.qwissit.com/en/lms-licence-terms" target="_blank" rel="noopener">' . $this->e(T::__('licence terms')) . '</a> · '
@@ -696,8 +724,9 @@ final class ModuleController
     }
 
     /**
-     * Disconnect, after a dialog: Qwissit deletes the data of all learners of this site; results saved here stay,
-     * running licences come back when the site connects again (transfer code).
+     * Disconnect, after a dialog with two ways: keep (main button) – Qwissit keeps rounds and progress of all learners
+     * of this site for 30 days, connecting again within that time carries on – or delete now (red). Results saved
+     * here stay, running licences come back when the site connects again (transfer code).
      */
     private function disconnect(): ResponseInterface
     {
@@ -707,7 +736,8 @@ final class ModuleController
         }
         $sid = ['site' => $site->getIdentifier()];
         $client = $this->client($site);
-        if (empty(((array)$this->request->getParsedBody())['confirm'])) {
+        $body = (array)$this->request->getParsedBody();
+        if (empty($body['confirm'])) {
             $running = 0;
             try {
                 foreach ($client->request('GET', '/lms/v1/licenses?lang=' . rawurlencode(T::lang()))['licenses'] ?? [] as $licence) {
@@ -716,18 +746,24 @@ final class ModuleController
             } catch (ApiError $e) {
                 // the dialog says it without a number
             }
-            $text = '<p>' . $this->e(T::__('Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.')) . '</p><p>'
+            $text = '<p>' . $this->e(T::__('Qwissit keeps the rounds and progress of all learners of this site for 30 days and deletes them then. If this site connects again within that time, everyone carries on where they were. Results saved on this website stay.')) . '</p><p>'
                 . $this->e($running > 0
                     ? T::n('%d licence of this site is running. It is kept: when this site connects again, it comes back.', '%d licences of this site are running. They are kept: when this site connects again, they come back.', $running)
-                    : T::__('Licences of this site are kept: when this site connects again, running ones come back.')) . '</p>';
+                    : T::__('Licences of this site are kept: when this site connects again, running ones come back.')) . '</p><p>'
+                . $this->e(T::__('“Disconnect and delete now” deletes rounds and progress at Qwissit at once. This cannot be undone.')) . '</p>';
             return $this->page('connection', $this->dialog(T::__('Disconnect from Qwissit?'), $text,
-                $this->button('disconnect', T::__('Disconnect and delete'), $sid + ['confirm' => 1], 'btn btn-danger'), $sid) . $this->connectionPage());
+                $this->button('disconnect', T::__('Disconnect (keep data for 30 days)'), $sid + ['confirm' => 1, 'keep' => 1], 'btn btn-primary')
+                . $this->button('disconnect', T::__('Disconnect and delete now'), $sid + ['confirm' => 1, 'keep' => 0], 'btn btn-danger'), $sid) . $this->connectionPage());
         }
         try {
-            $done = $client->disconnect();
+            $done = $client->disconnect(!empty($body['keep']));
         } catch (ApiError $e) {
-            $text = $e->codeName === 'site_blocked' ? self::blockedText() : T::f('Qwissit could not delete the data, so the site stays connected: %s', $e->getMessage());
+            $text = $e->codeName === 'site_blocked' ? self::blockedText() : T::f('Qwissit could not be reached, so the site stays connected: %s', $e->getMessage());
             return $this->back('connection', 'error', $text, $sid);
+        }
+        if ($done['delete_after'] !== '') {
+            // the date stands in the notice of the connection page right below
+            return $this->back('connection', 'success', T::__('The connection was removed. Results on this site stay.'), $sid);
         }
         return $this->back('connection', 'success', T::__('The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.')
             . ' ' . T::n('%d round was deleted.', '%d rounds were deleted.', $done['attempts']), $sid);
@@ -950,7 +986,14 @@ final class ModuleController
         if ($user === null) {
             return $this->back('person', 'error', T::__('No frontend user found.'));
         }
-        $json = (string)json_encode(['user' => (int)$user['uid'], 'username' => (string)$user['username'], 'results' => $this->personResults((int)$user['uid'])], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $own = [];
+        foreach (Installation::all() as $installation) {
+            $data = \Makewert\Qwissit\Local\Engine::learnerData($installation->uid(), (new Client($installation))->learnerUser((int)$user['uid']));
+            if ($data['rounds'] !== [] || $data['progress'] !== []) {
+                $own[$installation->siteIdentifier()] = $data;
+            }
+        }
+        $json = (string)json_encode(['user' => (int)$user['uid'], 'username' => (string)$user['username'], 'results' => $this->personResults((int)$user['uid']), 'own_sets' => (object)$own], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         $response = new Response('php://temp', 200, [
             'Content-Type' => 'application/json; charset=utf-8',
             'Content-Disposition' => 'attachment; filename="qwissit-user-' . (int)$user['uid'] . '.json"',

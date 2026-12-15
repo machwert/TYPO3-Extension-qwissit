@@ -36,8 +36,254 @@
 		form.remove();
 	}
 
+	/**
+	 * The accent colour of the element (extension configuration or the site's CSS, --qw-accent) for the player's
+	 * buttons; only a plain #rrggbb.
+	 *
+	 * @param {Object} fields Fields of the player's form.
+	 * @return {Object}
+	 */
+	function accented( fields ) {
+		var block = document.querySelector( '.qw-block' );
+		var accent = block ? getComputedStyle( block ).getPropertyValue( '--qw-accent' ).trim() : '';
+		if ( /^#[0-9a-f]{6}$/i.test( accent ) ) {
+			fields.accent = accent;
+		}
+		return fields;
+	}
+
+	/**
+	 * The close button (×) at the top right of a dialog of the page.
+	 *
+	 * @param {HTMLDialogElement} dialog
+	 * @param {string} label Text for screen readers ("Close").
+	 * @return {HTMLButtonElement}
+	 */
+	function dialogX( dialog, label ) {
+		var x = document.createElement( 'button' );
+		x.type = 'button';
+		x.className = 'qw-x qw-dlgx';
+		x.setAttribute( 'aria-label', label || 'Close' );
+		x.title = label || 'Close';
+		x.textContent = '\u00d7';
+		x.addEventListener( 'click', function () {
+			dialog.close();
+		} );
+		return x;
+	}
+
+	/**
+	 * A note of the player (e.g. "report sent") in a dialog of the page, centred; OK or Escape closes it.
+	 *
+	 * @param {Element} near Element inside the block (the dialog takes its colours).
+	 * @param {string} text Plain text.
+	 */
+	function notice( near, text, close ) {
+		var dialog = document.createElement( 'dialog' );
+		dialog.className = 'qw-notice';
+		var p = document.createElement( 'p' );
+		p.textContent = String( text ).slice( 0, 300 );
+		var ok = document.createElement( 'button' );
+		ok.type = 'button';
+		ok.className = 'qw-go';
+		ok.textContent = 'OK';
+		ok.addEventListener( 'click', function () {
+			dialog.close();
+		} );
+		dialog.addEventListener( 'close', function () {
+			dialog.remove();
+		} );
+		dialog.appendChild( dialogX( dialog, close ) );
+		dialog.appendChild( p );
+		dialog.appendChild( ok );
+		( near.closest( '.qw-block' ) || document.body ).appendChild( dialog );
+		if ( typeof dialog.showModal === 'function' ) {
+			dialog.showModal();
+		} else {
+			dialog.setAttribute( 'open', '' );
+		}
+		ok.focus();
+	}
+
+	/**
+	 * The player's form "Report a faulty question" in a dialog of the page: the player gives its texts, the dialog gives
+	 * back the reason and the text, the player sends the report and answers (qwissit:report-done).
+	 *
+	 * @param {Element} near Element inside the block (the dialog takes its colours).
+	 * @param {HTMLIFrameElement} frame The player.
+	 * @param {Object} texts Texts of the player.
+	 * @return {Function} for the answer of the player ({ok, text})
+	 */
+	function reportDialog( near, frame, texts, close ) {
+		var str = function ( value ) {
+			return String( value || '' ).slice( 0, 400 );
+		};
+		var make = function ( tag, cls, text ) {
+			var node = document.createElement( tag );
+			if ( cls ) {
+				node.className = cls;
+			}
+			if ( text ) {
+				node.textContent = str( text );
+			}
+			return node;
+		};
+		var dialog = make( 'dialog', 'qw-notice qw-reportdlg' );
+		dialog.setAttribute( 'aria-label', str( texts.label ) );
+		var x = dialogX( dialog, close );
+		dialog.appendChild( x );
+		dialog.appendChild( make( 'p', 'qw-reporth', texts.title ) );
+		var reason = 'answer';
+		var chips = make( 'div', 'qw-chips' );
+		var choices = [];
+		( Array.isArray( texts.reasons ) ? texts.reasons : [] ).slice( 0, 6 ).forEach( function ( r ) {
+			var b = make( 'button', 'qw-chip', r[ 1 ] );
+			b.type = 'button';
+			b.setAttribute( 'aria-pressed', String( r[ 0 ] === reason ) );
+			b.addEventListener( 'click', function () {
+				reason = String( r[ 0 ] );
+				choices.forEach( function ( o ) {
+					o.b.setAttribute( 'aria-pressed', String( o.k === reason ) );
+				} );
+			} );
+			choices.push( { k: String( r[ 0 ] ), b: b } );
+			chips.appendChild( b );
+		} );
+		dialog.appendChild( chips );
+		var area = make( 'textarea', 'qw-reporttext' );
+		area.maxLength = 1000;
+		area.rows = 3;
+		area.placeholder = str( texts.placeholder );
+		area.setAttribute( 'aria-label', str( texts.placeholder ) );
+		dialog.appendChild( area );
+		var note = make( 'p', 'qw-reportnote', texts.note );
+		dialog.appendChild( note );
+		var row = make( 'div', 'qw-reportrow' );
+		var send = make( 'button', 'qw-go', texts.send );
+		var cancel = make( 'button', 'qw-ghost', texts.cancel );
+		send.type = cancel.type = 'button';
+		row.appendChild( send );
+		row.appendChild( cancel );
+		dialog.appendChild( row );
+		cancel.addEventListener( 'click', function () {
+			dialog.close();
+		} );
+		dialog.addEventListener( 'close', function () {
+			dialog.remove();
+		} );
+		send.addEventListener( 'click', function () {
+			var message = area.value.trim();
+			if ( 'other' === reason && message.length < 3 ) {
+				note.textContent = str( texts.need );
+				area.focus();
+				return;
+			}
+			send.disabled = cancel.disabled = true;
+			frame.contentWindow.postMessage( { type: 'qwissit:report-send', reason: reason, message: message }, '*' );
+		} );
+		( near.closest( '.qw-block' ) || document.body ).appendChild( dialog );
+		if ( typeof dialog.showModal === 'function' ) {
+			dialog.showModal();
+		} else {
+			dialog.setAttribute( 'open', '' );
+		}
+		if ( choices.length ) {
+			choices[ 0 ].b.focus();
+		}
+		return function ( data ) {
+			if ( ! dialog.isConnected ) {
+				return;
+			}
+			if ( ! data.ok ) {
+				note.textContent = str( data.text );
+				send.disabled = cancel.disabled = false;
+				return;
+			}
+			// sent: the thanks in the same dialog, OK closes it
+			while ( dialog.firstChild ) {
+				dialog.removeChild( dialog.firstChild );
+			}
+			dialog.classList.remove( 'qw-reportdlg' );
+			dialog.appendChild( x );
+			dialog.appendChild( make( 'p', '', data.text ) );
+			var ok = make( 'button', 'qw-go', 'OK' );
+			ok.type = 'button';
+			ok.addEventListener( 'click', function () {
+				dialog.close();
+			} );
+			dialog.appendChild( ok );
+			ok.focus();
+		};
+	}
+
 	/** Frames and what to do with their messages. */
 	var frames = [];
+
+	/**
+	 * Sounds of the player before its first click of its own (Safari): the click on "Start round" happened on this
+	 * page, not in the player's frame, and Safari lets only this page play sounds then. This page unlocks an
+	 * AudioContext in that click; the player asks for its sounds (qwissit:sound) until a click in the player lets it
+	 * play them itself. Only the player's sound files of this site.
+	 */
+	var audio = { ctx: null, buffers: {} };
+
+	function audioUnlock() {
+		var AC = window.AudioContext || window.webkitAudioContext;
+		if ( ! AC ) {
+			return;
+		}
+		try {
+			audio.ctx = audio.ctx || new AC();
+			if ( audio.ctx.state !== 'running' && audio.ctx.resume ) {
+				audio.ctx.resume();
+			}
+		} catch ( e ) {
+			audio.ctx = null;
+		}
+	}
+
+	function audioReady() {
+		return !! audio.ctx && audio.ctx.state === 'running';
+	}
+
+	function audioPlay( data ) {
+		var ctx = audio.ctx;
+		var url;
+		if ( ! audioReady() || ! window.fetch || ! /^[a-z0-9]{1,20}$/.test( String( data.name ) ) ) {
+			return;
+		}
+		try {
+			url = new URL( String( data.root || '' ), window.location.href );
+		} catch ( e ) {
+			return;
+		}
+		if ( url.origin !== window.location.origin || ! /\/audio\/$/.test( url.pathname ) ) {
+			return;
+		}
+		url = url.origin + url.pathname + 'widget-' + data.name + '.mp3';
+		if ( ! audio.buffers[ url ] ) {
+			audio.buffers[ url ] = fetch( url )
+				.then( function ( response ) {
+					return response.ok ? response.arrayBuffer() : Promise.reject( new Error( 'audio' ) );
+				} )
+				.then( function ( bytes ) {
+					return new Promise( function ( resolve, reject ) {
+						ctx.decodeAudioData( bytes, resolve, reject );
+					} );
+				} );
+		}
+		audio.buffers[ url ].then( function ( buffer ) {
+			var source = ctx.createBufferSource();
+			var gain = ctx.createGain();
+			source.buffer = buffer;
+			gain.gain.value = data.volume > 0 && data.volume < 1 ? data.volume : 1;
+			source.connect( gain );
+			gain.connect( ctx.destination );
+			source.start( 0 );
+		}, function () {
+			delete audio.buffers[ url ];
+		} );
+	}
 
 	window.addEventListener( 'message', function ( event ) {
 		var data = event.data;
@@ -48,6 +294,11 @@
 			// A closed-off frame has no origin to check ("null"): the sender must be the window of this frame.
 			if ( ! entry.frame.isConnected || event.source !== entry.frame.contentWindow ) {
 				return;
+			}
+			// the player's first message comes right at its start, well before the load event of the frame
+			if ( entry.hello && ! entry.greeted ) {
+				entry.greeted = true;
+				entry.hello();
 			}
 			if ( data.type === 'qwissit:height' && isFinite( data.height ) ) {
 				entry.frame.style.height = Math.max( 320, Math.min( 50000, Math.ceil( data.height ) ) ) + 'px';
@@ -76,7 +327,9 @@
 		frames = frames.filter( function ( entry ) {
 			return entry.frame.isConnected;
 		} );
-		frames.push( { frame: frame, handlers: handlers || {} } );
+		var entry = { frame: frame, handlers: handlers || {} };
+		frames.push( entry );
+		return entry;
 	}
 
 	/**
@@ -127,6 +380,29 @@
 		 * @param {HTMLElement} slot
 		 * @param {Object} answer
 		 */
+		/**
+		 * An X above a frame of the player: closes it (after the round, also once the picture is finished).
+		 *
+		 * @param {HTMLElement} before the frame or the box it stands in
+		 * @param {Function} onClose
+		 */
+		function closer( before, onClose ) {
+			if ( before.previousElementSibling && before.previousElementSibling.classList.contains( 'qw-closebar' ) ) {
+				return;
+			}
+			var bar = document.createElement( 'div' );
+			bar.className = 'qw-closebar';
+			var button = document.createElement( 'button' );
+			button.type = 'button';
+			button.className = 'qw-x';
+			button.setAttribute( 'aria-label', config.close || 'Close' );
+			button.title = config.close || 'Close';
+			button.textContent = '\u00d7';
+			button.addEventListener( 'click', onClose );
+			bar.appendChild( button );
+			before.parentNode.insertBefore( bar, before );
+		}
+
 		function show( slot, answer ) {
 			// HTML of this site's own route, made from escaped values.
 			slot.innerHTML = answer.html || '';
@@ -140,7 +416,10 @@
 			}
 			slot.querySelectorAll( '[data-qw-start]' ).forEach( function ( button ) {
 				button.addEventListener( 'click', function () {
+					// inside this click: sounds for the start of the round (see audioUnlock)
+					audioUnlock();
 					button.disabled = true;
+					slot.setAttribute( 'data-qw-mode', button.getAttribute( 'data-qw-start' ) );
 					call( 'start', { mode: button.getAttribute( 'data-qw-start' ) } )
 						.then( function ( next ) {
 							show( slot, next );
@@ -158,31 +437,130 @@
 				var again = slot.querySelector( '[data-qw-review]' );
 				var box = slot.querySelector( '.qw-review' );
 				if ( again && box ) {
+					// the button opens the animation in a dialog (it plays at once); opened anew it starts over
+					// (the player gets its token once, so the frame stays loaded and is asked to play again)
+					var loaded = false;
+					again.setAttribute( 'aria-haspopup', 'dialog' );
 					again.addEventListener( 'click', function () {
-						again.disabled = true;
-						box.hidden = false;
+						if ( typeof box.showModal === 'function' ) {
+							box.showModal();
+						} else {
+							box.setAttribute( 'open', '' );
+						}
+						var x = box.querySelector( '.qw-x' );
+						if ( x ) {
+							x.focus();
+						}
+						if ( loaded ) {
+							frame.contentWindow.postMessage( { type: 'qwissit:replay' }, '*' );
+							return;
+						}
+						loaded = true;
 						listen( frame );
-						fill( frame, answer.play, { token: answer.token, theme: 'light', review: '1' } );
+						frame.addEventListener( 'load', function () {
+							if ( typeof answer.passed === 'boolean' ) {
+								frame.contentWindow.postMessage( { type: 'qwissit:passed', passed: answer.passed }, '*' );
+							}
+						} );
+						// closed (X or Escape): the finale and its sound stop at once
+						box.addEventListener( 'close', function () {
+							frame.contentWindow.postMessage( { type: 'qwissit:stop' }, '*' );
+							again.focus();
+						} );
+						closer( frame, function () {
+							if ( typeof box.close === 'function' ) {
+								box.close();
+							} else {
+								box.removeAttribute( 'open' );
+								frame.contentWindow.postMessage( { type: 'qwissit:stop' }, '*' );
+								again.focus();
+							}
+						} );
+						box.querySelector( '.qw-x' ).focus();
+						fill( frame, answer.play, accented( { token: answer.token, theme: 'light', review: '1', bg: 'transparent' } ) );
 					} );
 				}
 				return;
 			}
 			var submitted = false;
+			var reported = null;
+			var ready = false;
+			var finaleDone = false;
+			var timer = 0;
+			var gone = false;
+			var back = function () {
+				if ( gone || ! frame.isConnected ) {
+					return;
+				}
+				gone = true;
+				clearTimeout( timer );
+				var mode = slot.getAttribute( 'data-qw-mode' );
+				call( 'pane', mode ? { mode: mode } : {} )
+					.then( function ( next ) {
+						show( slot, next );
+					} )
+					.catch( function () {
+						gone = false;
+					} );
+			};
+			var later = function () {
+				clearTimeout( timer );
+				timer = setTimeout( back, 4000 );
+			};
+			// what this page does for the player: dialogs, and sounds while the player may not play them yet
+			var hello = function () {
+				frame.contentWindow.postMessage( { type: 'qwissit:host', dialogs: true, sound: audioReady() }, '*' );
+			};
+			frame.addEventListener( 'load', hello );
 			listen( frame, {
+				'qwissit:sound': audioPlay,
+				'qwissit:report': function ( data ) {
+					if ( data.texts && typeof data.texts === 'object' ) {
+						reported = reportDialog( slot, frame, data.texts, config.close );
+					}
+				},
+				'qwissit:report-done': function ( data ) {
+					if ( reported ) {
+						reported( data );
+					}
+				},
+				'qwissit:notice': function ( data ) {
+					if ( typeof data.text === 'string' && data.text ) {
+						notice( slot, data.text, config.close );
+					}
+				},
+				'qwissit:close': back,
+				'qwissit:finale': function () {
+					finaleDone = true;
+					if ( ready ) {
+						later();
+					}
+				},
+				'qwissit:replaying': function () {
+					finaleDone = false;
+					clearTimeout( timer );
+				},
 				'qwissit:result': function ( data ) {
 					if ( submitted || typeof data.result !== 'string' ) {
 						return;
 					}
 					submitted = true;
 					// preview: an editor played, nothing is saved on purpose (the player says so instead of an error)
-					var reply = function ( ok, preview ) {
-						frame.contentWindow.postMessage( { type: 'qwissit:saved', ok: ok, preview: !! preview }, '*' );
+					var reply = function ( ok, preview, passed ) {
+						frame.contentWindow.postMessage( { type: 'qwissit:saved', ok: ok, preview: !! preview, passed: typeof passed === 'boolean' ? passed : null, closable: true }, '*' );
+						// the round is over: the player shows an X beside its sound switch; it and the end of the
+						// finale lead back to the finished screen (picture and result side by side)
+						ready = true;
+						if ( finaleDone ) {
+							later();
+						}
 					};
 					call( 'result', { token: data.result } )
 						.then( function ( result ) {
-							reply( !! result.saved, result.preview );
+							reply( !! result.saved, result.preview, result.passed );
 							var line = slot.querySelector( '.qw-saved' );
-							if ( line && result.message ) {
+							// saved: the player says so itself; the line only for a problem (nothing moves when all is well)
+							if ( line && result.message && ! result.saved ) {
 								line.textContent = result.message;
 								line.hidden = false;
 							}
@@ -191,8 +569,8 @@
 							reply( false );
 						} );
 				},
-			} );
-			fill( frame, answer.play, { token: answer.token, theme: 'light' } );
+			} ).hello = hello;
+			fill( frame, answer.play, accented( { token: answer.token, theme: 'light' } ) );
 		}
 
 		/**
@@ -205,6 +583,9 @@
 			var slot = pane.querySelector( '.qw-slot' );
 			if ( ! slot ) {
 				return;
+			}
+			if ( mode ) {
+				slot.setAttribute( 'data-qw-mode', mode );
 			}
 			call( 'pane', mode ? { mode: mode } : {} )
 				.then( function ( answer ) {
@@ -316,6 +697,7 @@
 					var courses = answer.courses || {};
 					var passed = 0;
 					var count = 0;
+					var trial = false;
 					root.querySelectorAll( '[data-qw-course]' ).forEach( function ( row ) {
 						var id = row.getAttribute( 'data-qw-course' );
 						var best = courses[ id ] || {};
@@ -326,9 +708,15 @@
 							return;
 						}
 						count++;
-						var shown = levels.filter( function ( level ) {
-							return level !== 'extra' || best.extra !== undefined;
-						} ).slice( 0, best.extra !== undefined ? 4 : 3 );
+						// the row names its circles: the trial round, or the levels of the course; Extra once played
+						var own = ( row.getAttribute( 'data-qw-levels' ) || 'easy,medium,hard' ).split( ',' ).filter( Boolean );
+						trial = own[ 0 ] === 'trial';
+						var shown = trial ? own : levels.filter( function ( level ) {
+							return own.indexOf( level ) !== -1 || ( level === 'extra' && best.extra !== undefined );
+						} );
+						if ( ! shown.length ) {
+							shown = levels.slice( 0, 3 );
+						}
 						var sum = 0;
 						var done = 0;
 						dots.textContent = '';
@@ -350,7 +738,7 @@
 						passed += done === shown.length ? 1 : 0;
 					} );
 					var line = root.querySelector( '[data-qw-sum]' );
-					if ( line && labels.sum && Object.keys( courses ).length ) {
+					if ( line && labels.sum && ! trial && Object.keys( courses ).length ) {
 						line.textContent = labels.sum.replace( '%1$d', passed ).replace( '%2$d', count );
 					}
 				} )
@@ -390,6 +778,13 @@
 					}
 					// HTML of this site's own route, made from escaped values.
 					slot.innerHTML = answer.html || '';
+					// Learning page of an own set: its content elements came with the page (TYPO3 only).
+					slot.querySelectorAll( '[data-qw-learn-from]' ).forEach( function ( box ) {
+						var source = root.querySelector( 'template[data-qw-learn="' + box.getAttribute( 'data-qw-learn-from' ) + '"]' );
+						if ( source ) {
+							box.appendChild( source.content.cloneNode( true ) );
+						}
+					} );
 					var inner = slot.querySelector( '.qw-block[data-qwissit]' );
 					if ( inner ) {
 						Block( inner );

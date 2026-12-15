@@ -41,6 +41,9 @@ defined('TYPO3') or die();
         $GLOBALS['TCA']['tt_content']['columns']['pi_flexform']['config']['ds']['*,qwissit_quiz'] = $flex;
     }
 
+    // Content elements of the learning page of a course of an own set (inline in tx_qwissit_course.content).
+    $GLOBALS['TCA']['tt_content']['columns']['tx_qwissit_course'] = ['config' => ['type' => 'passthrough']];
+
     // Preview in the page module (the TCA key exists since TYPO3 10.3).
     $GLOBALS['TCA']['tt_content']['types']['qwissit_quiz']['previewRenderer'] = \Makewert\Qwissit\Backend\PreviewRenderer::class;
     $GLOBALS['TCA']['tt_content']['types']['qwissit_progress']['previewRenderer'] = \Makewert\Qwissit\Backend\PreviewRenderer::class;

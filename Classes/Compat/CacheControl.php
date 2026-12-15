@@ -8,7 +8,8 @@ use Psr\Http\Message\ServerRequestInterface;
 
 /**
  * Keep a page out of the page cache for this one call (an editor or administrator sees hints other visitors do
- * not): from v13 the cache instruction of the request, before that TypoScriptFrontendController::set_no_cache().
+ * not): from v13 the cache instruction of the request, before that set_no_cache() of the TypoScriptFrontendController
+ * in the request attribute frontend.controller (v11, v12).
  */
 final class CacheControl
 {
@@ -19,9 +20,10 @@ final class CacheControl
             $instruction->disableCache($reason);
             return;
         }
-        $tsfe = $GLOBALS['TSFE'] ?? null;
+        $tsfe = $request ? $request->getAttribute('frontend.controller') : null;
         if (is_object($tsfe) && method_exists($tsfe, 'set_no_cache')) {
-            $tsfe->set_no_cache($reason);
+            // internal: with FE disableNoCacheParameter (often set) an external request would be ignored
+            $tsfe->set_no_cache($reason, true);
         }
     }
 }

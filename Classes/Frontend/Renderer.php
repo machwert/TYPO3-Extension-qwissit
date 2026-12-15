@@ -6,12 +6,14 @@ namespace Makewert\Qwissit\Frontend;
 
 use Makewert\Qwissit\Compat\CacheControl;
 use Makewert\Qwissit\Content\Settings;
+use Makewert\Qwissit\Local\Learning;
 use Makewert\Qwissit\Results\Results;
 use Makewert\Qwissit\Service\Db;
 use Makewert\Qwissit\Service\Env;
 use Makewert\Qwissit\Service\T;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Page\AssetCollector;
+use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
@@ -29,13 +31,25 @@ final class Renderer
         $this->cObj = $cObj;
     }
 
+    /** Record of the content element. */
+    private function row(): array
+    {
+        if ($this->cObj === null) {
+            return [];
+        }
+        // ContentObjectRenderer::$data is current API; the scanner confuses it with a removed GifBuilder property.
+        // @extensionScannerIgnoreLine
+        $data = $this->cObj->data;
+        return (array)$data;
+    }
+
     /** Content element "Qwissit quiz" (cached with the page; personal parts come through the script). */
     #[\TYPO3\CMS\Core\Attribute\AsAllowedCallable]
     public function quiz(string $content, array $conf, ?ServerRequestInterface $request = null): string
     {
         $request = $request ?? ($GLOBALS['TYPO3_REQUEST'] ?? null);
         $env = $request instanceof ServerRequestInterface ? Env::fromRequest($request) : null;
-        $row = $this->cObj ? (array)$this->cObj->data : [];
+        $row = $this->row();
         $settings = $row ? Settings::fromRow($row) : null;
         if ($env === null || $settings === null) {
             return '';
@@ -44,10 +58,20 @@ final class Renderer
         if ($env->isEditor((int)$settings['page']) || $env->isAdmin()) {
             CacheControl::disable($request, 'Qwissit: page seen with a backend session');
         }
-        $html = Block::render($env, $settings);
-        if ($html !== '') {
-            $this->assets();
+        // Learning pages of own sets render their content elements with the TypoScript of this page.
+        Learning::$cObj = $this->cObj;
+        try {
+            $html = Block::render($env, $settings);
+        } finally {
+            Learning::$cObj = null;
         }
+        if ($html === '') {
+            // Nothing for this visitor, a hint for editors (set deleted, not connected, locked): such a page is not
+            // kept, or an editor would get the empty page of a guest from the cache.
+            CacheControl::disable($request, 'Qwissit: element without content for this visitor');
+            return '';
+        }
+        $this->assets();
         return $html;
     }
 
@@ -68,7 +92,7 @@ final class Renderer
             $text = $e(T::__('Log in to see your progress.'));
             if ($login > 0) {
                 try {
-                    $back = (string)$env->site->getRouter()->generateUri((int)($this->cObj->data['pid'] ?? 0), ['_language' => $env->language]);
+                    $back = (string)$env->site->getRouter()->generateUri((int)($this->row()['pid'] ?? 0), ['_language' => $env->language]);
                     $url = (string)$env->site->getRouter()->generateUri($login, ['_language' => $env->language, 'redirect_url' => $back]);
                     $text = '<a href="' . $e($url) . '">' . $text . '</a>';
                 } catch (\Throwable $ex) {
@@ -105,6 +129,11 @@ final class Renderer
             }
             $title = $course ? (string)$course['name'] : ($set ? (string)$set['name'] : T::__('Removed content'));
             $shown = array_values(array_intersect($modes, array_merge(array_keys(Block::levels($course)), $settings && $settings['exam'] ? ['exam'] : [], array_keys($item['best']))));
+            // a trial: its round first, the levels and the exam greyed out (they come with a licence)
+            $trial = Block::state($set, $course) === 'trial';
+            if ($trial) {
+                $shown = array_merge(['trial'], array_values(array_diff($shown, ['trial', 'extra'])));
+            }
             $link = '';
             if ($settings) {
                 try {
@@ -114,21 +143,68 @@ final class Renderer
                     $link = '';
                 }
             }
-            $html .= '<section class="qw-progress-item"><header><div><b>' . $e($title) . '</b><small>' . $e($set ? (string)$set['name'] : '') . '</small></div>' . $link . '</header><div class="qw-progress-levels">';
+            $pattern = $course ? Mosaic::pattern($set, (int)$course['id']) : Mosaic::ICON_EXAM;
+            $pass = (int)($settings['pass'] ?? 0);
+            $html .= '<section class="qw-progress-item"><header>' . Mosaic::icon(Mosaic::color($set), $pattern) . '<div><b>' . $e($title) . '</b><small>' . $e($set ? (string)$set['name'] : '') . '</small></div>' . $link . '</header><div class="qw-progress-levels">';
             foreach ($shown as $mode) {
                 $best = $item['best'][$mode] ?? null;
-                $html .= '<div>' . Mosaic::render(20, Mosaic::pattern($set, $course ? (int)$course['id'] : 0), Mosaic::color($set), $best === null ? null : ['known' => $best, 'total' => 100], false)
-                    . '<b>' . $e(Block::levelName($mode)) . '</b><span>' . $e($best === null ? T::__('not played yet') : T::f('best result %d %%', $best)) . '</span></div>';
+                $off = $trial && $mode !== 'trial' && $best === null;
+                $passed = !$off && $best !== null && $pass > 0 && $best >= $pass;
+                $status = $off ? T::__('With a licence') : ($best === null ? T::__('not played yet')
+                    : ($passed ? T::f('Passed · %d %%', $best) : ($pass > 0 ? T::f('%1$d %% · passed from %2$d %%', $best, $pass) : T::f('best result %d %%', $best))));
+                $html .= '<div' . ($off ? ' class="qw-off" aria-disabled="true"' : '') . '>'
+                    . Mosaic::progress_icon(Mosaic::color($set), $mode === 'exam' ? Mosaic::ICON_EXAM : $pattern, $off ? null : $best, $off)
+                    . '<b>' . $e(Block::levelName($mode)) . '</b><span' . ($passed ? ' class="qw-ok"' : '') . '>' . $e(str_replace(' %', "\u{00A0}%", $status)) . '</span></div>';
             }
             $html .= '</div></section>';
         }
         return $html . '</div></div>';
     }
 
+    /**
+     * The two colours of the extension configuration (accent: start buttons, active tab, passed circle; main: full
+     * screen button, chosen level, circles), with a readable text colour on each. Empty while both are the default.
+     */
+    public static function colorCss(): string
+    {
+        try {
+            $conf = (array)GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('qwissit');
+        } catch (\Throwable $e) {
+            return '';
+        }
+        $vars = '';
+        foreach (['accentColor' => ['--qw-accent', '#e8b04b'], 'mainColor' => ['--qw-mosaic', '#2a3352']] as $key => [$var, $default]) {
+            $value = strtolower(trim((string)($conf[$key] ?? '')));
+            if (!preg_match('/^#[0-9a-f]{6}$/', $value) || $value === $default) {
+                continue;
+            }
+            $on = self::luminance($value) > 0.45 ? '#1a1f36' : '#fff';
+            $vars .= $var . ':' . $value . ';' . ($var === '--qw-accent' ? '--qw-on-accent' : '--qw-on-mosaic') . ':' . $on . ';'
+                . ($var === '--qw-mosaic' ? '--qw-tile:' . $value . ';' : '');
+        }
+        return $vars === '' ? '' : ':where(.qw-block:not(.qw-embedded)){' . $vars . '}';
+    }
+
+    private static function luminance(string $hex): float
+    {
+        $l = 0.0;
+        foreach ([0.2126, 0.7152, 0.0722] as $i => $w) {
+            $c = hexdec(substr($hex, 1 + 2 * $i, 2)) / 255;
+            $l += $w * ($c <= 0.03928 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4);
+        }
+        return $l;
+    }
+
     private function assets(bool $script = true): void
     {
         $assets = GeneralUtility::makeInstance(AssetCollector::class);
+        // AssetCollector::addStyleSheet() is current API; the scanner confuses it with the old DocumentTemplate.
+        // @extensionScannerIgnoreLine
         $assets->addStyleSheet('qwissit', 'EXT:qwissit/Resources/Public/Css/qwissit.css');
+        $colors = self::colorCss();
+        if ($colors !== '') {
+            $assets->addInlineStyleSheet('qwissit-colors', $colors);
+        }
         if ($script) {
             $assets->addJavaScript('qwissit', 'EXT:qwissit/Resources/Public/JavaScript/qwissit.js', ['defer' => 'defer']);
         }
