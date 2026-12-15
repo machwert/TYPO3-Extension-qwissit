@@ -87,6 +87,12 @@
 			<trans-unit id="flex.pass" resname="flex.pass">
 				<source>Passed from percent (0 = no pass mark)</source>
 			</trans-unit>
+			<trans-unit id="conf.accentColor" resname="conf.accentColor">
+				<source>Accent colour: buttons "Start round" and "New round", active tab, circle of a passed course</source>
+			</trans-unit>
+			<trans-unit id="conf.mainColor" resname="conf.mainColor">
+				<source>Main colour: button "Full screen", chosen level, circles of the courses</source>
+			</trans-unit>
 			<trans-unit id="flex.sheet.access" resname="flex.sheet.access">
 				<source>Who plays</source>
 			</trans-unit>
@@ -95,6 +101,102 @@
 			</trans-unit>
 			<trans-unit id="flex.loginPage" resname="flex.loginPage">
 				<source>Login page for guests (else the page of the module setting)</source>
+			</trans-unit>
+			<trans-unit id="set" resname="set">
+				<source>Qwissit: own set</source>
+			</trans-unit>
+			<trans-unit id="course" resname="course">
+				<source>Qwissit: course</source>
+			</trans-unit>
+			<trans-unit id="question" resname="question">
+				<source>Qwissit: question</source>
+			</trans-unit>
+			<trans-unit id="answer" resname="answer">
+				<source>Qwissit: answer</source>
+			</trans-unit>
+			<trans-unit id="set.title" resname="set.title">
+				<source>Name of the set</source>
+			</trans-unit>
+			<trans-unit id="set.slug" resname="set.slug">
+				<source>Short name</source>
+			</trans-unit>
+			<trans-unit id="set.slug.description" resname="set.slug.description">
+				<source>Letters, digits and dashes, e.g. house-rules. Names the files of the export.</source>
+			</trans-unit>
+			<trans-unit id="set.color" resname="set.color">
+				<source>Colour</source>
+			</trans-unit>
+			<trans-unit id="set.learning_page" resname="set.learning_page">
+				<source>Learning page</source>
+			</trans-unit>
+			<trans-unit id="set.learning_page.description" resname="set.learning_page.description">
+				<source>Off: no content element of this set shows the tab "Learning page".</source>
+			</trans-unit>
+			<trans-unit id="set.courses" resname="set.courses">
+				<source>Courses</source>
+			</trans-unit>
+			<trans-unit id="course.new" resname="course.new">
+				<source>New course</source>
+			</trans-unit>
+			<trans-unit id="course.title" resname="course.title">
+				<source>Name of the course</source>
+			</trans-unit>
+			<trans-unit id="course.questions" resname="course.questions">
+				<source>Questions</source>
+			</trans-unit>
+			<trans-unit id="course.content" resname="course.content">
+				<source>Learning page</source>
+			</trans-unit>
+			<trans-unit id="course.content.description" resname="course.content.description">
+				<source>Any content elements (text, images, tables …), shown in the tab "Learning page" like the other content of the site. Without them the course has no learning page.</source>
+			</trans-unit>
+			<trans-unit id="course.content.new" resname="course.content.new">
+				<source>New content element</source>
+			</trans-unit>
+			<trans-unit id="question.new" resname="question.new">
+				<source>New question</source>
+			</trans-unit>
+			<trans-unit id="question.level" resname="question.level">
+				<source>Level</source>
+			</trans-unit>
+			<trans-unit id="level.easy" resname="level.easy">
+				<source>Easy</source>
+			</trans-unit>
+			<trans-unit id="level.medium" resname="level.medium">
+				<source>Medium</source>
+			</trans-unit>
+			<trans-unit id="level.hard" resname="level.hard">
+				<source>Hard</source>
+			</trans-unit>
+			<trans-unit id="question.question" resname="question.question">
+				<source>Question</source>
+			</trans-unit>
+			<trans-unit id="question.answers" resname="question.answers">
+				<source>Answers</source>
+			</trans-unit>
+			<trans-unit id="question.answers.description" resname="question.answers.description">
+				<source>2 to 6 answers, at least one of them right. With several right ones the player asks for all of them.</source>
+			</trans-unit>
+			<trans-unit id="question.explanation" resname="question.explanation">
+				<source>Explanation</source>
+			</trans-unit>
+			<trans-unit id="question.image" resname="question.image">
+				<source>Picture</source>
+			</trans-unit>
+			<trans-unit id="question.image_alt" resname="question.image_alt">
+				<source>Alternative text of the picture</source>
+			</trans-unit>
+			<trans-unit id="question.incomplete" resname="question.incomplete">
+				<source>Incomplete (not in rounds)</source>
+			</trans-unit>
+			<trans-unit id="answer.new" resname="answer.new">
+				<source>New answer</source>
+			</trans-unit>
+			<trans-unit id="answer.text" resname="answer.text">
+				<source>Answer</source>
+			</trans-unit>
+			<trans-unit id="answer.correct" resname="answer.correct">
+				<source>Right answer</source>
 			</trans-unit>
 		</body>
 	</file>

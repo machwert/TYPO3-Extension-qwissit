@@ -18,6 +18,9 @@
 			<trans-unit id="Own sets of this site" resname="Own sets of this site">
 				<source>Own sets of this site</source>
 			</trans-unit>
+			<trans-unit id="hidden" resname="hidden">
+				<source>hidden</source>
+			</trans-unit>
 			<trans-unit id="Not connected to Qwissit: connect the site in the module Qwissit." resname="Not connected to Qwissit: connect the site in the module Qwissit.">
 				<source>Not connected to Qwissit: connect the site in the module Qwissit.</source>
 			</trans-unit>
@@ -47,6 +50,9 @@
 			</trans-unit>
 			<trans-unit id="Results" resname="Results">
 				<source>Results</source>
+			</trans-unit>
+			<trans-unit id="Own sets" resname="Own sets">
+				<source>Own sets</source>
 			</trans-unit>
 			<trans-unit id="Connection and licences" resname="Connection and licences">
 				<source>Connection and licences</source>
@@ -119,6 +125,9 @@
 			</trans-unit>
 			<trans-unit id="No" resname="No">
 				<source>No</source>
+			</trans-unit>
+			<trans-unit id="Disconnected on %1$s. Qwissit keeps the learning progress of this site until %2$s. Connect again within that time and everyone carries on where they were." resname="Disconnected on %1$s. Qwissit keeps the learning progress of this site until %2$s. Connect again within that time and everyone carries on where they were.">
+				<source>Disconnected on %1$s. Qwissit keeps the learning progress of this site until %2$s. Connect again within that time and everyone carries on where they were.</source>
 			</trans-unit>
 			<trans-unit id="Use sets of Qwissit" resname="Use sets of Qwissit">
 				<source>Use sets of Qwissit</source>
@@ -297,20 +306,29 @@
 			<trans-unit id="This site is connected with Qwissit." resname="This site is connected with Qwissit.">
 				<source>This site is connected with Qwissit.</source>
 			</trans-unit>
-			<trans-unit id="Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay." resname="Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.">
-				<source>Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.</source>
+			<trans-unit id="Qwissit keeps the rounds and progress of all learners of this site for 30 days and deletes them then. If this site connects again within that time, everyone carries on where they were. Results saved on this website stay." resname="Qwissit keeps the rounds and progress of all learners of this site for 30 days and deletes them then. If this site connects again within that time, everyone carries on where they were. Results saved on this website stay.">
+				<source>Qwissit keeps the rounds and progress of all learners of this site for 30 days and deletes them then. If this site connects again within that time, everyone carries on where they were. Results saved on this website stay.</source>
 			</trans-unit>
 			<trans-unit id="Licences of this site are kept: when this site connects again, running ones come back." resname="Licences of this site are kept: when this site connects again, running ones come back.">
 				<source>Licences of this site are kept: when this site connects again, running ones come back.</source>
 			</trans-unit>
+			<trans-unit id="“Disconnect and delete now” deletes rounds and progress at Qwissit at once. This cannot be undone." resname="“Disconnect and delete now” deletes rounds and progress at Qwissit at once. This cannot be undone.">
+				<source>“Disconnect and delete now” deletes rounds and progress at Qwissit at once. This cannot be undone.</source>
+			</trans-unit>
 			<trans-unit id="Disconnect from Qwissit?" resname="Disconnect from Qwissit?">
 				<source>Disconnect from Qwissit?</source>
 			</trans-unit>
-			<trans-unit id="Disconnect and delete" resname="Disconnect and delete">
-				<source>Disconnect and delete</source>
+			<trans-unit id="Disconnect (keep data for 30 days)" resname="Disconnect (keep data for 30 days)">
+				<source>Disconnect (keep data for 30 days)</source>
 			</trans-unit>
-			<trans-unit id="Qwissit could not delete the data, so the site stays connected: %s" resname="Qwissit could not delete the data, so the site stays connected: %s">
-				<source>Qwissit could not delete the data, so the site stays connected: %s</source>
+			<trans-unit id="Disconnect and delete now" resname="Disconnect and delete now">
+				<source>Disconnect and delete now</source>
+			</trans-unit>
+			<trans-unit id="Qwissit could not be reached, so the site stays connected: %s" resname="Qwissit could not be reached, so the site stays connected: %s">
+				<source>Qwissit could not be reached, so the site stays connected: %s</source>
+			</trans-unit>
+			<trans-unit id="The connection was removed. Results on this site stay." resname="The connection was removed. Results on this site stay.">
+				<source>The connection was removed. Results on this site stay.</source>
 			</trans-unit>
 			<trans-unit id="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay." resname="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.">
 				<source>The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.</source>
@@ -384,6 +402,117 @@
 			<trans-unit id="The data at Qwissit were deleted as well." resname="The data at Qwissit were deleted as well.">
 				<source>The data at Qwissit were deleted as well.</source>
 			</trans-unit>
+			<trans-unit id="Own sets are records in a folder of the page tree: set, courses, questions with 2 to 6 answers. They run on this website without Qwissit, without a licence and without limits. Translate them like other records into the languages of the site." resname="Own sets are records in a folder of the page tree: set, courses, questions with 2 to 6 answers. They run on this website without Qwissit, without a licence and without limits. Translate them like other records into the languages of the site.">
+				<source>Own sets are records in a folder of the page tree: set, courses, questions with 2 to 6 answers. They run on this website without Qwissit, without a licence and without limits. Translate them like other records into the languages of the site.</source>
+			</trans-unit>
+			<trans-unit id="New set in the folder" resname="New set in the folder">
+				<source>New set in the folder</source>
+			</trans-unit>
+			<trans-unit id="To create a set, first create a folder in the page tree (page type &quot;Folder&quot;) on which you may edit content." resname="To create a set, first create a folder in the page tree (page type &quot;Folder&quot;) on which you may edit content.">
+				<source>To create a set, first create a folder in the page tree (page type "Folder") on which you may edit content.</source>
+			</trans-unit>
+			<trans-unit id="There are no own sets yet, or none in a folder you can reach." resname="There are no own sets yet, or none in a folder you can reach.">
+				<source>There are no own sets yet, or none in a folder you can reach.</source>
+			</trans-unit>
+			<trans-unit id="Folder" resname="Folder">
+				<source>Folder</source>
+			</trans-unit>
+			<trans-unit id="Courses" resname="Courses">
+				<source>Courses</source>
+			</trans-unit>
+			<trans-unit id="Questions" resname="Questions">
+				<source>Questions</source>
+			</trans-unit>
+			<trans-unit id="Translations" resname="Translations">
+				<source>Translations</source>
+			</trans-unit>
+			<trans-unit id="Export" resname="Export">
+				<source>Export</source>
+			</trans-unit>
+			<trans-unit id="translated" resname="translated">
+				<source>translated</source>
+			</trans-unit>
+			<trans-unit id="partly" resname="partly">
+				<source>partly</source>
+			</trans-unit>
+			<trans-unit id="missing" resname="missing">
+				<source>missing</source>
+			</trans-unit>
+			<trans-unit id="Import questions" resname="Import questions">
+				<source>Import questions</source>
+			</trans-unit>
+			<trans-unit id="File" resname="File">
+				<source>File</source>
+			</trans-unit>
+			<trans-unit id="Show preview" resname="Show preview">
+				<source>Show preview</source>
+			</trans-unit>
+			<trans-unit id="Download the template (CSV)" resname="Download the template (CSV)">
+				<source>Download the template (CSV)</source>
+			</trans-unit>
+			<trans-unit id="CSV from a spreadsheet or JSON of an export, at most 2 MB and 5,000 questions." resname="CSV from a spreadsheet or JSON of an export, at most 2 MB and 5,000 questions.">
+				<source>CSV from a spreadsheet or JSON of an export, at most 2 MB and 5,000 questions.</source>
+			</trans-unit>
+			<trans-unit id="Columns of the CSV: %s. The column correct names the right answers by their number, e.g. 2 or 1,3." resname="Columns of the CSV: %s. The column correct names the right answers by their number, e.g. 2 or 1,3.">
+				<source>Columns of the CSV: %s. The column correct names the right answers by their number, e.g. 2 or 1,3.</source>
+			</trans-unit>
+			<trans-unit id="semicolon" resname="semicolon">
+				<source>semicolon</source>
+			</trans-unit>
+			<trans-unit id="comma" resname="comma">
+				<source>comma</source>
+			</trans-unit>
+			<trans-unit id="tab" resname="tab">
+				<source>tab</source>
+			</trans-unit>
+			<trans-unit id="separated by %s" resname="separated by %s">
+				<source>separated by %s</source>
+			</trans-unit>
+			<trans-unit id="Read:" resname="Read:">
+				<source>Read:</source>
+			</trans-unit>
+			<trans-unit id="Course" resname="Course">
+				<source>Course</source>
+			</trans-unit>
+			<trans-unit id="Together" resname="Together">
+				<source>Together</source>
+			</trans-unit>
+			<trans-unit id="Translations in the file: %s. They go into the languages of the site with the same code." resname="Translations in the file: %s. They go into the languages of the site with the same code.">
+				<source>Translations in the file: %s. They go into the languages of the site with the same code.</source>
+			</trans-unit>
+			<trans-unit id="Choose another file" resname="Choose another file">
+				<source>Choose another file</source>
+			</trans-unit>
+			<trans-unit id="Create a new set" resname="Create a new set">
+				<source>Create a new set</source>
+			</trans-unit>
+			<trans-unit id="Name of the new set" resname="Name of the new set">
+				<source>Name of the new set</source>
+			</trans-unit>
+			<trans-unit id="Add to a set" resname="Add to a set">
+				<source>Add to a set</source>
+			</trans-unit>
+			<trans-unit id="(courses with the same name get the questions, others are created)" resname="(courses with the same name get the questions, others are created)">
+				<source>(courses with the same name get the questions, others are created)</source>
+			</trans-unit>
+			<trans-unit id="Replace a set" resname="Replace a set">
+				<source>Replace a set</source>
+			</trans-unit>
+			<trans-unit id="(all its questions so far are deleted; courses with the same name keep their content elements)" resname="(all its questions so far are deleted; courses with the same name keep their content elements)">
+				<source>(all its questions so far are deleted; courses with the same name keep their content elements)</source>
+			</trans-unit>
+			<trans-unit id="The file is larger than 2 MB." resname="The file is larger than 2 MB.">
+				<source>The file is larger than 2 MB.</source>
+			</trans-unit>
+			<trans-unit id="Please choose a file." resname="Please choose a file.">
+				<source>Please choose a file.</source>
+			</trans-unit>
+			<trans-unit id="The preview has expired. Please choose the file again." resname="The preview has expired. Please choose the file again.">
+				<source>The preview has expired. Please choose the file again.</source>
+			</trans-unit>
+			<trans-unit id="Set not found." resname="Set not found.">
+				<source>Set not found.</source>
+			</trans-unit>
 			<trans-unit id="Shows the logged-in visitor their own Qwissit results." resname="Shows the logged-in visitor their own Qwissit results.">
 				<source>Shows the logged-in visitor their own Qwissit results.</source>
 			</trans-unit>
@@ -441,6 +570,9 @@
 			<trans-unit id="Qwissit: this content element has nothing to show (no tab chosen)." resname="Qwissit: this content element has nothing to show (no tab chosen).">
 				<source>Qwissit: this content element has nothing to show (no tab chosen).</source>
 			</trans-unit>
+			<trans-unit id="Close" resname="Close">
+				<source>Close</source>
+			</trans-unit>
 			<trans-unit id="Learning page" resname="Learning page">
 				<source>Learning page</source>
 			</trans-unit>
@@ -471,8 +603,8 @@
 			<trans-unit id="Choose a course: learning page, practice in levels and exam." resname="Choose a course: learning page, practice in levels and exam.">
 				<source>Choose a course: learning page, practice in levels and exam.</source>
 			</trans-unit>
-			<trans-unit id="%1$d questions from all %2$d courses" resname="%1$d questions from all %2$d courses">
-				<source>%1$d questions from all %2$d courses</source>
+			<trans-unit id="Passed from %d %%." resname="Passed from %d %%.">
+				<source>Passed from %d %%.</source>
 			</trans-unit>
 			<trans-unit id="← All courses" resname="← All courses">
 				<source>← All courses</source>
@@ -485,9 +617,6 @@
 			</trans-unit>
 			<trans-unit id="Exit full screen" resname="Exit full screen">
 				<source>Exit full screen</source>
-			</trans-unit>
-			<trans-unit id="Exam · %d questions" resname="Exam · %d questions">
-				<source>Exam · %d questions</source>
 			</trans-unit>
 			<trans-unit id="%d minutes" resname="%d minutes">
 				<source>%d minutes</source>
@@ -507,32 +636,26 @@
 			<trans-unit id="Start round" resname="Start round">
 				<source>Start round</source>
 			</trans-unit>
-			<trans-unit id="%1$s · %2$d questions" resname="%1$s · %2$d questions">
-				<source>%1$s · %2$d questions</source>
-			</trans-unit>
 			<trans-unit id="So far %1$d of %2$d questions of this level right · best result %3$d %%" resname="So far %1$d of %2$d questions of this level right · best result %3$d %%">
 				<source>So far %1$d of %2$d questions of this level right · best result %3$d %%</source>
 			</trans-unit>
 			<trans-unit id="So far %1$d of %2$d questions of this level right" resname="So far %1$d of %2$d questions of this level right">
 				<source>So far %1$d of %2$d questions of this level right</source>
 			</trans-unit>
-			<trans-unit id="%1$d questions in this level, %2$d per round. Unseen ones come first." resname="%1$d questions in this level, %2$d per round. Unseen ones come first.">
-				<source>%1$d questions in this level, %2$d per round. Unseen ones come first.</source>
-			</trans-unit>
 			<trans-unit id="New round" resname="New round">
 				<source>New round</source>
-			</trans-unit>
-			<trans-unit id="Passed from %d %%." resname="Passed from %d %%.">
-				<source>Passed from %d %%.</source>
 			</trans-unit>
 			<trans-unit id="%1$s done · %2$d %%" resname="%1$s done · %2$d %%">
 				<source>%1$s done · %2$d %%</source>
 			</trans-unit>
-			<trans-unit id="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds." resname="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.">
-				<source>%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.</source>
+			<trans-unit id="Passed" resname="Passed">
+				<source>Passed</source>
 			</trans-unit>
-			<trans-unit id="Passed (from %d %%)" resname="Passed (from %d %%)">
-				<source>Passed (from %d %%)</source>
+			<trans-unit id="Not passed" resname="Not passed">
+				<source>Not passed</source>
+			</trans-unit>
+			<trans-unit id="You need at least %d %%. Play a new round." resname="You need at least %d %%. Play a new round.">
+				<source>You need at least %d %%. Play a new round.</source>
 			</trans-unit>
 			<trans-unit id="See the animation again" resname="See the animation again">
 				<source>See the animation again</source>
@@ -564,9 +687,6 @@
 			<trans-unit id="One tile for each question of the round" resname="One tile for each question of the round">
 				<source>One tile for each question of the round</source>
 			</trans-unit>
-			<trans-unit id="You know all %d questions of this level" resname="You know all %d questions of this level">
-				<source>You know all %d questions of this level</source>
-			</trans-unit>
 			<trans-unit id="You know %1$d of %2$d questions of this level" resname="You know %1$d of %2$d questions of this level">
 				<source>You know %1$d of %2$d questions of this level</source>
 			</trans-unit>
@@ -581,6 +701,15 @@
 			</trans-unit>
 			<trans-unit id="To the page" resname="To the page">
 				<source>To the page</source>
+			</trans-unit>
+			<trans-unit id="With a licence" resname="With a licence">
+				<source>With a licence</source>
+			</trans-unit>
+			<trans-unit id="Passed · %d %%" resname="Passed · %d %%">
+				<source>Passed · %d %%</source>
+			</trans-unit>
+			<trans-unit id="%1$d %% · passed from %2$d %%" resname="%1$d %% · passed from %2$d %%">
+				<source>%1$d %% · passed from %2$d %%</source>
 			</trans-unit>
 			<trans-unit id="Qwissit cannot be reached at the moment. Please try again later." resname="Qwissit cannot be reached at the moment. Please try again later.">
 				<source>Qwissit cannot be reached at the moment. Please try again later.</source>
@@ -606,23 +735,128 @@
 			<trans-unit id="The result could not be read." resname="The result could not be read.">
 				<source>The result could not be read.</source>
 			</trans-unit>
-			<trans-unit id="This result is saved already." resname="This result is saved already.">
-				<source>This result is saved already.</source>
-			</trans-unit>
-			<trans-unit id="The result could not be confirmed. It is saved within the hour." resname="The result could not be confirmed. It is saved within the hour.">
-				<source>The result could not be confirmed. It is saved within the hour.</source>
-			</trans-unit>
 			<trans-unit id="This round belongs to someone else." resname="This round belongs to someone else.">
 				<source>This round belongs to someone else.</source>
 			</trans-unit>
 			<trans-unit id="Preview: the result is not saved." resname="Preview: the result is not saved.">
 				<source>Preview: the result is not saved.</source>
 			</trans-unit>
-			<trans-unit id="Trial round saved: %d %%" resname="Trial round saved: %d %%">
-				<source>Trial round saved: %d %%</source>
-			</trans-unit>
 			<trans-unit id="Result saved: %d %%" resname="Result saved: %d %%">
 				<source>Result saved: %d %%</source>
+			</trans-unit>
+			<trans-unit id="Choose a level: easy, medium or hard." resname="Choose a level: easy, medium or hard.">
+				<source>Choose a level: easy, medium or hard.</source>
+			</trans-unit>
+			<trans-unit id="The file is empty." resname="The file is empty.">
+				<source>The file is empty.</source>
+			</trans-unit>
+			<trans-unit id="The first row must name the columns. Missing: %s. The template shows how." resname="The first row must name the columns. Missing: %s. The template shows how.">
+				<source>The first row must name the columns. Missing: %s. The template shows how.</source>
+			</trans-unit>
+			<trans-unit id="Row %d" resname="Row %d">
+				<source>Row %d</source>
+			</trans-unit>
+			<trans-unit id="The column course is empty." resname="The column course is empty.">
+				<source>The column course is empty.</source>
+			</trans-unit>
+			<trans-unit id="Unknown level “%s” (easy, medium or hard)." resname="Unknown level “%s” (easy, medium or hard).">
+				<source>Unknown level “%s” (easy, medium or hard).</source>
+			</trans-unit>
+			<trans-unit id="The right answer %s is empty or not there." resname="The right answer %s is empty or not there.">
+				<source>The right answer %s is empty or not there.</source>
+			</trans-unit>
+			<trans-unit id="No answer is marked as right (column correct)." resname="No answer is marked as right (column correct).">
+				<source>No answer is marked as right (column correct).</source>
+			</trans-unit>
+			<trans-unit id="Picture by address: please choose it in the file list after the import." resname="Picture by address: please choose it in the file list after the import.">
+				<source>Picture by address: please choose it in the file list after the import.</source>
+			</trans-unit>
+			<trans-unit id="More than 5,000 questions: please split the file." resname="More than 5,000 questions: please split the file.">
+				<source>More than 5,000 questions: please split the file.</source>
+			</trans-unit>
+			<trans-unit id="This JSON file is not an export of own sets (format qwissit-local-set)." resname="This JSON file is not an export of own sets (format qwissit-local-set).">
+				<source>This JSON file is not an export of own sets (format qwissit-local-set).</source>
+			</trans-unit>
+			<trans-unit id="Course %1$d, question %2$d" resname="Course %1$d, question %2$d">
+				<source>Course %1$d, question %2$d</source>
+			</trans-unit>
+			<trans-unit id="The course has no name." resname="The course has no name.">
+				<source>The course has no name.</source>
+			</trans-unit>
+			<trans-unit id="You may not create records in this folder." resname="You may not create records in this folder.">
+				<source>You may not create records in this folder.</source>
+			</trans-unit>
+			<trans-unit id="Imported set" resname="Imported set">
+				<source>Imported set</source>
+			</trans-unit>
+			<trans-unit id="The translation “%s” was left out: it is the main language of this site." resname="The translation “%s” was left out: it is the main language of this site.">
+				<source>The translation “%s” was left out: it is the main language of this site.</source>
+			</trans-unit>
+			<trans-unit id="The translation “%s” was left out: this site has no such language." resname="The translation “%s” was left out: this site has no such language.">
+				<source>The translation “%s” was left out: this site has no such language.</source>
+			</trans-unit>
+			<trans-unit id="Fire safety" resname="Fire safety">
+				<source>Fire safety</source>
+			</trans-unit>
+			<trans-unit id="Which number do you call when there is a fire?" resname="Which number do you call when there is a fire?">
+				<source>Which number do you call when there is a fire?</source>
+			</trans-unit>
+			<trans-unit id="The 112 reaches the fire brigade and the ambulance, also without an area code." resname="The 112 reaches the fire brigade and the ambulance, also without an area code.">
+				<source>The 112 reaches the fire brigade and the ambulance, also without an area code.</source>
+			</trans-unit>
+			<trans-unit id="Which fires do you put out with a CO2 extinguisher?" resname="Which fires do you put out with a CO2 extinguisher?">
+				<source>Which fires do you put out with a CO2 extinguisher?</source>
+			</trans-unit>
+			<trans-unit id="Burning electrical devices" resname="Burning electrical devices">
+				<source>Burning electrical devices</source>
+			</trans-unit>
+			<trans-unit id="Burning fat in a pan" resname="Burning fat in a pan">
+				<source>Burning fat in a pan</source>
+			</trans-unit>
+			<trans-unit id="Burning liquids such as petrol" resname="Burning liquids such as petrol">
+				<source>Burning liquids such as petrol</source>
+			</trans-unit>
+			<trans-unit id="Embers in paper and wood" resname="Embers in paper and wood">
+				<source>Embers in paper and wood</source>
+			</trans-unit>
+			<trans-unit id="CO2 suits electrical devices and liquids. On embers it does not cool enough, on fat it can cause an explosion." resname="CO2 suits electrical devices and liquids. On embers it does not cool enough, on fat it can cause an explosion.">
+				<source>CO2 suits electrical devices and liquids. On embers it does not cool enough, on fat it can cause an explosion.</source>
+			</trans-unit>
+			<trans-unit id="The start has expired. Please reload the page." resname="The start has expired. Please reload the page.">
+				<source>The start has expired. Please reload the page.</source>
+			</trans-unit>
+			<trans-unit id="This round was already opened or is not valid. Please reload the page." resname="This round was already opened or is not valid. Please reload the page.">
+				<source>This round was already opened or is not valid. Please reload the page.</source>
+			</trans-unit>
+			<trans-unit id="The question has no text." resname="The question has no text.">
+				<source>The question has no text.</source>
+			</trans-unit>
+			<trans-unit id="At least 2 answers are needed." resname="At least 2 answers are needed.">
+				<source>At least 2 answers are needed.</source>
+			</trans-unit>
+			<trans-unit id="At most 6 answers are possible." resname="At most 6 answers are possible.">
+				<source>At most 6 answers are possible.</source>
+			</trans-unit>
+			<trans-unit id="Mark at least one answer as right." resname="Mark at least one answer as right.">
+				<source>Mark at least one answer as right.</source>
+			</trans-unit>
+			<trans-unit id="Question “%s” is incomplete" resname="Question “%s” is incomplete">
+				<source>Question “%s” is incomplete</source>
+			</trans-unit>
+			<trans-unit id="A question is incomplete" resname="A question is incomplete">
+				<source>A question is incomplete</source>
+			</trans-unit>
+			<trans-unit id="It does not appear in rounds or on the learning page until then." resname="It does not appear in rounds or on the learning page until then.">
+				<source>It does not appear in rounds or on the learning page until then.</source>
+			</trans-unit>
+			<trans-unit id="This result is saved already." resname="This result is saved already.">
+				<source>This result is saved already.</source>
+			</trans-unit>
+			<trans-unit id="The result could not be confirmed. It is saved within the hour." resname="The result could not be confirmed. It is saved within the hour.">
+				<source>The result could not be confirmed. It is saved within the hour.</source>
+			</trans-unit>
+			<trans-unit id="Trial round saved: %d %%" resname="Trial round saved: %d %%">
+				<source>Trial round saved: %d %%</source>
 			</trans-unit>
 			<trans-unit id="%d question" resname="%d question">
 				<source>%d question</source>
@@ -660,11 +894,86 @@
 			<trans-unit id="%d results" resname="%d results">
 				<source>%d results</source>
 			</trans-unit>
+			<trans-unit id="%d incomplete" resname="%d incomplete">
+				<source>%d incomplete</source>
+			</trans-unit>
+			<trans-unit id="%d row" resname="%d row">
+				<source>%d row</source>
+			</trans-unit>
+			<trans-unit id="%d rows" resname="%d rows">
+				<source>%d rows</source>
+			</trans-unit>
+			<trans-unit id="%d question is taken over" resname="%d question is taken over">
+				<source>%d question is taken over</source>
+			</trans-unit>
+			<trans-unit id="%d questions are taken over" resname="%d questions are taken over">
+				<source>%d questions are taken over</source>
+			</trans-unit>
+			<trans-unit id="%d row with an error" resname="%d row with an error">
+				<source>%d row with an error</source>
+			</trans-unit>
+			<trans-unit id="%d rows with an error" resname="%d rows with an error">
+				<source>%d rows with an error</source>
+			</trans-unit>
+			<trans-unit id="%d row is not taken over:" resname="%d row is not taken over:">
+				<source>%d row is not taken over:</source>
+			</trans-unit>
+			<trans-unit id="%d rows are not taken over:" resname="%d rows are not taken over:">
+				<source>%d rows are not taken over:</source>
+			</trans-unit>
+			<trans-unit id="Save %d question" resname="Save %d question">
+				<source>Save %d question</source>
+			</trans-unit>
+			<trans-unit id="Save %d questions" resname="Save %d questions">
+				<source>Save %d questions</source>
+			</trans-unit>
+			<trans-unit id="%d question saved." resname="%d question saved.">
+				<source>%d question saved.</source>
+			</trans-unit>
+			<trans-unit id="%d questions saved." resname="%d questions saved.">
+				<source>%d questions saved.</source>
+			</trans-unit>
+			<trans-unit id="%1$d question from all %2$d courses" resname="%1$d question from all %2$d courses">
+				<source>%1$d question from all %2$d courses</source>
+			</trans-unit>
+			<trans-unit id="%1$d questions from all %2$d courses" resname="%1$d questions from all %2$d courses">
+				<source>%1$d questions from all %2$d courses</source>
+			</trans-unit>
 			<trans-unit id="%d course" resname="%d course">
 				<source>%d course</source>
 			</trans-unit>
 			<trans-unit id="%d courses" resname="%d courses">
 				<source>%d courses</source>
+			</trans-unit>
+			<trans-unit id="Exam · %d question" resname="Exam · %d question">
+				<source>Exam · %d question</source>
+			</trans-unit>
+			<trans-unit id="Exam · %d questions" resname="Exam · %d questions">
+				<source>Exam · %d questions</source>
+			</trans-unit>
+			<trans-unit id="%1$s · %2$d question" resname="%1$s · %2$d question">
+				<source>%1$s · %2$d question</source>
+			</trans-unit>
+			<trans-unit id="%1$s · %2$d questions" resname="%1$s · %2$d questions">
+				<source>%1$s · %2$d questions</source>
+			</trans-unit>
+			<trans-unit id="%1$d question in this level, %2$d per round. Unseen ones come first." resname="%1$d question in this level, %2$d per round. Unseen ones come first.">
+				<source>%1$d question in this level, %2$d per round. Unseen ones come first.</source>
+			</trans-unit>
+			<trans-unit id="%1$d questions in this level, %2$d per round. Unseen ones come first." resname="%1$d questions in this level, %2$d per round. Unseen ones come first.">
+				<source>%1$d questions in this level, %2$d per round. Unseen ones come first.</source>
+			</trans-unit>
+			<trans-unit id="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d round." resname="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d round.">
+				<source>%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d round.</source>
+			</trans-unit>
+			<trans-unit id="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds." resname="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.">
+				<source>%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.</source>
+			</trans-unit>
+			<trans-unit id="You know the %d question of this level" resname="You know the %d question of this level">
+				<source>You know the %d question of this level</source>
+			</trans-unit>
+			<trans-unit id="You know all %d questions of this level" resname="You know all %d questions of this level">
+				<source>You know all %d questions of this level</source>
 			</trans-unit>
 		</body>
 	</file>

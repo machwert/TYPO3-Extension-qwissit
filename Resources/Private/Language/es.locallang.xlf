@@ -23,6 +23,10 @@
 				<source>Own sets of this site</source>
 				<target state="translated">Conjuntos propios de este sitio</target>
 			</trans-unit>
+			<trans-unit id="hidden" resname="hidden">
+				<source>hidden</source>
+				<target state="translated">oculto</target>
+			</trans-unit>
 			<trans-unit id="Not connected to Qwissit: connect the site in the module Qwissit." resname="Not connected to Qwissit: connect the site in the module Qwissit.">
 				<source>Not connected to Qwissit: connect the site in the module Qwissit.</source>
 				<target state="translated">No conectado con Qwissit: conecta el sitio en el módulo Qwissit.</target>
@@ -62,6 +66,10 @@
 			<trans-unit id="Results" resname="Results">
 				<source>Results</source>
 				<target state="translated">Resultados</target>
+			</trans-unit>
+			<trans-unit id="Own sets" resname="Own sets">
+				<source>Own sets</source>
+				<target state="translated">Conjuntos propios</target>
 			</trans-unit>
 			<trans-unit id="Connection and licences" resname="Connection and licences">
 				<source>Connection and licences</source>
@@ -158,6 +166,10 @@
 			<trans-unit id="No" resname="No">
 				<source>No</source>
 				<target state="translated">No</target>
+			</trans-unit>
+			<trans-unit id="Disconnected on %1$s. Qwissit keeps the learning progress of this site until %2$s. Connect again within that time and everyone carries on where they were." resname="Disconnected on %1$s. Qwissit keeps the learning progress of this site until %2$s. Connect again within that time and everyone carries on where they were.">
+				<source>Disconnected on %1$s. Qwissit keeps the learning progress of this site until %2$s. Connect again within that time and everyone carries on where they were.</source>
+				<target state="translated">Desconectado el %1$s. Qwissit conserva el progreso de aprendizaje de este sitio hasta el %2$s. Si vuelves a conectarlo en ese plazo, todos siguen donde lo dejaron.</target>
 			</trans-unit>
 			<trans-unit id="Use sets of Qwissit" resname="Use sets of Qwissit">
 				<source>Use sets of Qwissit</source>
@@ -395,25 +407,37 @@
 				<source>This site is connected with Qwissit.</source>
 				<target state="translated">Este sitio está conectado con Qwissit.</target>
 			</trans-unit>
-			<trans-unit id="Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay." resname="Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.">
-				<source>Qwissit deletes the data of all learners of this site: their rounds and progress. This cannot be undone. Results saved on this website stay.</source>
-				<target state="translated">Qwissit elimina los datos de todas las personas que aprenden en este sitio: sus rondas y su progreso. No se puede deshacer. Los resultados guardados en este sitio web se quedan.</target>
+			<trans-unit id="Qwissit keeps the rounds and progress of all learners of this site for 30 days and deletes them then. If this site connects again within that time, everyone carries on where they were. Results saved on this website stay." resname="Qwissit keeps the rounds and progress of all learners of this site for 30 days and deletes them then. If this site connects again within that time, everyone carries on where they were. Results saved on this website stay.">
+				<source>Qwissit keeps the rounds and progress of all learners of this site for 30 days and deletes them then. If this site connects again within that time, everyone carries on where they were. Results saved on this website stay.</source>
+				<target state="translated">Qwissit conserva las rondas y el progreso de todas las personas que aprenden en este sitio durante 30 días y después los elimina. Si vuelves a conectar el sitio en ese plazo, todos siguen donde lo dejaron. Los resultados guardados en este sitio web se quedan.</target>
 			</trans-unit>
 			<trans-unit id="Licences of this site are kept: when this site connects again, running ones come back." resname="Licences of this site are kept: when this site connects again, running ones come back.">
 				<source>Licences of this site are kept: when this site connects again, running ones come back.</source>
 				<target state="translated">Las licencias de este sitio se conservan: cuando el sitio se vuelva a conectar, las vigentes vuelven.</target>
 			</trans-unit>
+			<trans-unit id="“Disconnect and delete now” deletes rounds and progress at Qwissit at once. This cannot be undone." resname="“Disconnect and delete now” deletes rounds and progress at Qwissit at once. This cannot be undone.">
+				<source>“Disconnect and delete now” deletes rounds and progress at Qwissit at once. This cannot be undone.</source>
+				<target state="translated">«Desconectar y eliminar ahora» elimina de inmediato las rondas y el progreso en Qwissit. No se puede deshacer.</target>
+			</trans-unit>
 			<trans-unit id="Disconnect from Qwissit?" resname="Disconnect from Qwissit?">
 				<source>Disconnect from Qwissit?</source>
 				<target state="translated">¿Desconectar de Qwissit?</target>
 			</trans-unit>
-			<trans-unit id="Disconnect and delete" resname="Disconnect and delete">
-				<source>Disconnect and delete</source>
-				<target state="translated">Desconectar y eliminar</target>
+			<trans-unit id="Disconnect (keep data for 30 days)" resname="Disconnect (keep data for 30 days)">
+				<source>Disconnect (keep data for 30 days)</source>
+				<target state="translated">Desconectar (conservar los datos 30 días)</target>
 			</trans-unit>
-			<trans-unit id="Qwissit could not delete the data, so the site stays connected: %s" resname="Qwissit could not delete the data, so the site stays connected: %s">
-				<source>Qwissit could not delete the data, so the site stays connected: %s</source>
-				<target state="translated">Qwissit no pudo eliminar los datos, así que el sitio sigue conectado: %s</target>
+			<trans-unit id="Disconnect and delete now" resname="Disconnect and delete now">
+				<source>Disconnect and delete now</source>
+				<target state="translated">Desconectar y eliminar ahora</target>
+			</trans-unit>
+			<trans-unit id="Qwissit could not be reached, so the site stays connected: %s" resname="Qwissit could not be reached, so the site stays connected: %s">
+				<source>Qwissit could not be reached, so the site stays connected: %s</source>
+				<target state="translated">No se pudo contactar con Qwissit, así que el sitio sigue conectado: %s</target>
+			</trans-unit>
+			<trans-unit id="The connection was removed. Results on this site stay." resname="The connection was removed. Results on this site stay.">
+				<source>The connection was removed. Results on this site stay.</source>
+				<target state="translated">Se ha eliminado la conexión. Los resultados de este sitio se quedan.</target>
 			</trans-unit>
 			<trans-unit id="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay." resname="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.">
 				<source>The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.</source>
@@ -511,6 +535,154 @@
 				<source>The data at Qwissit were deleted as well.</source>
 				<target state="translated">Los datos en Qwissit también se eliminaron.</target>
 			</trans-unit>
+			<trans-unit id="Own sets are records in a folder of the page tree: set, courses, questions with 2 to 6 answers. They run on this website without Qwissit, without a licence and without limits. Translate them like other records into the languages of the site." resname="Own sets are records in a folder of the page tree: set, courses, questions with 2 to 6 answers. They run on this website without Qwissit, without a licence and without limits. Translate them like other records into the languages of the site.">
+				<source>Own sets are records in a folder of the page tree: set, courses, questions with 2 to 6 answers. They run on this website without Qwissit, without a licence and without limits. Translate them like other records into the languages of the site.</source>
+				<target state="translated">Los conjuntos propios son registros en una carpeta del árbol de páginas: conjunto, cursos, preguntas con 2 a 6 respuestas. Funcionan en este sitio sin Qwissit, sin licencia y sin límites. Se traducen como otros registros a los idiomas del sitio.</target>
+			</trans-unit>
+			<trans-unit id="New set in the folder" resname="New set in the folder">
+				<source>New set in the folder</source>
+				<target state="translated">Nuevo conjunto en la carpeta</target>
+			</trans-unit>
+			<trans-unit id="To create a set, first create a folder in the page tree (page type &quot;Folder&quot;) on which you may edit content." resname="To create a set, first create a folder in the page tree (page type &quot;Folder&quot;) on which you may edit content.">
+				<source>To create a set, first create a folder in the page tree (page type "Folder") on which you may edit content.</source>
+				<target state="translated">Para crear un conjunto, cree primero una carpeta en el árbol de páginas (tipo de página «Carpeta») en la que pueda editar contenido.</target>
+			</trans-unit>
+			<trans-unit id="There are no own sets yet, or none in a folder you can reach." resname="There are no own sets yet, or none in a folder you can reach.">
+				<source>There are no own sets yet, or none in a folder you can reach.</source>
+				<target state="translated">Todavía no hay conjuntos propios o ninguno en una carpeta a la que tenga acceso.</target>
+			</trans-unit>
+			<trans-unit id="Folder" resname="Folder">
+				<source>Folder</source>
+				<target state="translated">Carpeta</target>
+			</trans-unit>
+			<trans-unit id="Courses" resname="Courses">
+				<source>Courses</source>
+				<target state="translated">Cursos</target>
+			</trans-unit>
+			<trans-unit id="Questions" resname="Questions">
+				<source>Questions</source>
+				<target state="translated">Preguntas</target>
+			</trans-unit>
+			<trans-unit id="Translations" resname="Translations">
+				<source>Translations</source>
+				<target state="translated">Traducciones</target>
+			</trans-unit>
+			<trans-unit id="Export" resname="Export">
+				<source>Export</source>
+				<target state="translated">Exportar</target>
+			</trans-unit>
+			<trans-unit id="translated" resname="translated">
+				<source>translated</source>
+				<target state="translated">traducido</target>
+			</trans-unit>
+			<trans-unit id="partly" resname="partly">
+				<source>partly</source>
+				<target state="translated">en parte</target>
+			</trans-unit>
+			<trans-unit id="missing" resname="missing">
+				<source>missing</source>
+				<target state="translated">falta</target>
+			</trans-unit>
+			<trans-unit id="Import questions" resname="Import questions">
+				<source>Import questions</source>
+				<target state="translated">Importar preguntas</target>
+			</trans-unit>
+			<trans-unit id="File" resname="File">
+				<source>File</source>
+				<target state="translated">Archivo</target>
+			</trans-unit>
+			<trans-unit id="Show preview" resname="Show preview">
+				<source>Show preview</source>
+				<target state="translated">Mostrar vista previa</target>
+			</trans-unit>
+			<trans-unit id="Download the template (CSV)" resname="Download the template (CSV)">
+				<source>Download the template (CSV)</source>
+				<target state="translated">Descargar la plantilla (CSV)</target>
+			</trans-unit>
+			<trans-unit id="CSV from a spreadsheet or JSON of an export, at most 2 MB and 5,000 questions." resname="CSV from a spreadsheet or JSON of an export, at most 2 MB and 5,000 questions.">
+				<source>CSV from a spreadsheet or JSON of an export, at most 2 MB and 5,000 questions.</source>
+				<target state="translated">CSV de una hoja de cálculo o JSON de una exportación, como máximo 2 MB y 5.000 preguntas.</target>
+			</trans-unit>
+			<trans-unit id="Columns of the CSV: %s. The column correct names the right answers by their number, e.g. 2 or 1,3." resname="Columns of the CSV: %s. The column correct names the right answers by their number, e.g. 2 or 1,3.">
+				<source>Columns of the CSV: %s. The column correct names the right answers by their number, e.g. 2 or 1,3.</source>
+				<target state="translated">Columnas del CSV: %s. La columna correct indica las respuestas correctas por su número, p. ej. 2 o 1,3.</target>
+			</trans-unit>
+			<trans-unit id="semicolon" resname="semicolon">
+				<source>semicolon</source>
+				<target state="translated">punto y coma</target>
+			</trans-unit>
+			<trans-unit id="comma" resname="comma">
+				<source>comma</source>
+				<target state="translated">coma</target>
+			</trans-unit>
+			<trans-unit id="tab" resname="tab">
+				<source>tab</source>
+				<target state="translated">tabulador</target>
+			</trans-unit>
+			<trans-unit id="separated by %s" resname="separated by %s">
+				<source>separated by %s</source>
+				<target state="translated">separado por %s</target>
+			</trans-unit>
+			<trans-unit id="Read:" resname="Read:">
+				<source>Read:</source>
+				<target state="translated">Leído:</target>
+			</trans-unit>
+			<trans-unit id="Course" resname="Course">
+				<source>Course</source>
+				<target state="translated">Curso</target>
+			</trans-unit>
+			<trans-unit id="Together" resname="Together">
+				<source>Together</source>
+				<target state="translated">En total</target>
+			</trans-unit>
+			<trans-unit id="Translations in the file: %s. They go into the languages of the site with the same code." resname="Translations in the file: %s. They go into the languages of the site with the same code.">
+				<source>Translations in the file: %s. They go into the languages of the site with the same code.</source>
+				<target state="translated">Traducciones en el archivo: %s. Van a los idiomas del sitio con el mismo código.</target>
+			</trans-unit>
+			<trans-unit id="Choose another file" resname="Choose another file">
+				<source>Choose another file</source>
+				<target state="translated">Elegir otro archivo</target>
+			</trans-unit>
+			<trans-unit id="Create a new set" resname="Create a new set">
+				<source>Create a new set</source>
+				<target state="translated">Crear un conjunto nuevo</target>
+			</trans-unit>
+			<trans-unit id="Name of the new set" resname="Name of the new set">
+				<source>Name of the new set</source>
+				<target state="translated">Nombre del nuevo conjunto</target>
+			</trans-unit>
+			<trans-unit id="Add to a set" resname="Add to a set">
+				<source>Add to a set</source>
+				<target state="translated">Añadir a un conjunto</target>
+			</trans-unit>
+			<trans-unit id="(courses with the same name get the questions, others are created)" resname="(courses with the same name get the questions, others are created)">
+				<source>(courses with the same name get the questions, others are created)</source>
+				<target state="translated">(los cursos con el mismo nombre reciben las preguntas; los demás se crean)</target>
+			</trans-unit>
+			<trans-unit id="Replace a set" resname="Replace a set">
+				<source>Replace a set</source>
+				<target state="translated">Reemplazar un conjunto</target>
+			</trans-unit>
+			<trans-unit id="(all its questions so far are deleted; courses with the same name keep their content elements)" resname="(all its questions so far are deleted; courses with the same name keep their content elements)">
+				<source>(all its questions so far are deleted; courses with the same name keep their content elements)</source>
+				<target state="translated">(se eliminan todas sus preguntas anteriores; los cursos con el mismo nombre conservan sus elementos de contenido)</target>
+			</trans-unit>
+			<trans-unit id="The file is larger than 2 MB." resname="The file is larger than 2 MB.">
+				<source>The file is larger than 2 MB.</source>
+				<target state="translated">El archivo pesa más de 2 MB.</target>
+			</trans-unit>
+			<trans-unit id="Please choose a file." resname="Please choose a file.">
+				<source>Please choose a file.</source>
+				<target state="translated">Elige un archivo.</target>
+			</trans-unit>
+			<trans-unit id="The preview has expired. Please choose the file again." resname="The preview has expired. Please choose the file again.">
+				<source>The preview has expired. Please choose the file again.</source>
+				<target state="translated">La vista previa ha caducado. Vuelve a elegir el archivo.</target>
+			</trans-unit>
+			<trans-unit id="Set not found." resname="Set not found.">
+				<source>Set not found.</source>
+				<target state="translated">Conjunto no encontrado.</target>
+			</trans-unit>
 			<trans-unit id="Shows the logged-in visitor their own Qwissit results." resname="Shows the logged-in visitor their own Qwissit results.">
 				<source>Shows the logged-in visitor their own Qwissit results.</source>
 				<target state="translated">Muestra al visitante registrado sus propios resultados de Qwissit.</target>
@@ -587,6 +759,10 @@
 				<source>Qwissit: this content element has nothing to show (no tab chosen).</source>
 				<target state="translated">Qwissit: este elemento de contenido no tiene nada que mostrar (ninguna pestaña elegida).</target>
 			</trans-unit>
+			<trans-unit id="Close" resname="Close">
+				<source>Close</source>
+				<target state="translated">Cerrar</target>
+			</trans-unit>
 			<trans-unit id="Learning page" resname="Learning page">
 				<source>Learning page</source>
 				<target state="translated">Página de aprendizaje</target>
@@ -627,9 +803,9 @@
 				<source>Choose a course: learning page, practice in levels and exam.</source>
 				<target state="translated">Elige un curso: página de aprendizaje, práctica por niveles y examen.</target>
 			</trans-unit>
-			<trans-unit id="%1$d questions from all %2$d courses" resname="%1$d questions from all %2$d courses">
-				<source>%1$d questions from all %2$d courses</source>
-				<target state="translated">%1$d preguntas de los %2$d cursos</target>
+			<trans-unit id="Passed from %d %%." resname="Passed from %d %%.">
+				<source>Passed from %d %%.</source>
+				<target state="translated">Aprobado desde %d %%.</target>
 			</trans-unit>
 			<trans-unit id="← All courses" resname="← All courses">
 				<source>← All courses</source>
@@ -646,10 +822,6 @@
 			<trans-unit id="Exit full screen" resname="Exit full screen">
 				<source>Exit full screen</source>
 				<target state="translated">Salir de pantalla completa</target>
-			</trans-unit>
-			<trans-unit id="Exam · %d questions" resname="Exam · %d questions">
-				<source>Exam · %d questions</source>
-				<target state="translated">Examen · %d preguntas</target>
 			</trans-unit>
 			<trans-unit id="%d minutes" resname="%d minutes">
 				<source>%d minutes</source>
@@ -675,10 +847,6 @@
 				<source>Start round</source>
 				<target state="translated">Empezar ronda</target>
 			</trans-unit>
-			<trans-unit id="%1$s · %2$d questions" resname="%1$s · %2$d questions">
-				<source>%1$s · %2$d questions</source>
-				<target state="translated">%1$s · %2$d preguntas</target>
-			</trans-unit>
 			<trans-unit id="So far %1$d of %2$d questions of this level right · best result %3$d %%" resname="So far %1$d of %2$d questions of this level right · best result %3$d %%">
 				<source>So far %1$d of %2$d questions of this level right · best result %3$d %%</source>
 				<target state="translated">Hasta ahora %1$d de %2$d preguntas de este nivel correctas · mejor resultado %3$d %%</target>
@@ -687,29 +855,25 @@
 				<source>So far %1$d of %2$d questions of this level right</source>
 				<target state="translated">Hasta ahora %1$d de %2$d preguntas de este nivel correctas</target>
 			</trans-unit>
-			<trans-unit id="%1$d questions in this level, %2$d per round. Unseen ones come first." resname="%1$d questions in this level, %2$d per round. Unseen ones come first.">
-				<source>%1$d questions in this level, %2$d per round. Unseen ones come first.</source>
-				<target state="translated">%1$d preguntas en este nivel, %2$d por ronda. Las no vistas van primero.</target>
-			</trans-unit>
 			<trans-unit id="New round" resname="New round">
 				<source>New round</source>
 				<target state="translated">Nueva ronda</target>
 			</trans-unit>
-			<trans-unit id="Passed from %d %%." resname="Passed from %d %%.">
-				<source>Passed from %d %%.</source>
-				<target state="translated">Aprobado desde %d %%.</target>
-			</trans-unit>
 			<trans-unit id="%1$s done · %2$d %%" resname="%1$s done · %2$d %%">
 				<source>%1$s done · %2$d %%</source>
-				<target state="translated">%1$s completado · %2$d %%</target>
+				<target state="translated">%1$s terminado · %2$d %%</target>
 			</trans-unit>
-			<trans-unit id="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds." resname="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.">
-				<source>%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.</source>
-				<target state="translated">%1$d de %2$d correctas al primer intento. Mejor resultado hasta ahora: %3$d %% · %4$d rondas.</target>
+			<trans-unit id="Passed" resname="Passed">
+				<source>Passed</source>
+				<target state="translated">Aprobado</target>
 			</trans-unit>
-			<trans-unit id="Passed (from %d %%)" resname="Passed (from %d %%)">
-				<source>Passed (from %d %%)</source>
-				<target state="translated">Aprobado (desde %d %%)</target>
+			<trans-unit id="Not passed" resname="Not passed">
+				<source>Not passed</source>
+				<target state="translated">No aprobado</target>
+			</trans-unit>
+			<trans-unit id="You need at least %d %%. Play a new round." resname="You need at least %d %%. Play a new round.">
+				<source>You need at least %d %%. Play a new round.</source>
+				<target state="translated">Necesitas al menos %d %%. Juega una nueva ronda.</target>
 			</trans-unit>
 			<trans-unit id="See the animation again" resname="See the animation again">
 				<source>See the animation again</source>
@@ -751,10 +915,6 @@
 				<source>One tile for each question of the round</source>
 				<target state="translated">Una casilla por cada pregunta de la ronda</target>
 			</trans-unit>
-			<trans-unit id="You know all %d questions of this level" resname="You know all %d questions of this level">
-				<source>You know all %d questions of this level</source>
-				<target state="translated">Sabes las %d preguntas de este nivel</target>
-			</trans-unit>
 			<trans-unit id="You know %1$d of %2$d questions of this level" resname="You know %1$d of %2$d questions of this level">
 				<source>You know %1$d of %2$d questions of this level</source>
 				<target state="translated">Sabes %1$d de %2$d preguntas de este nivel</target>
@@ -774,6 +934,18 @@
 			<trans-unit id="To the page" resname="To the page">
 				<source>To the page</source>
 				<target state="translated">Ir a la página</target>
+			</trans-unit>
+			<trans-unit id="With a licence" resname="With a licence">
+				<source>With a licence</source>
+				<target state="translated">Con licencia</target>
+			</trans-unit>
+			<trans-unit id="Passed · %d %%" resname="Passed · %d %%">
+				<source>Passed · %d %%</source>
+				<target state="translated">Aprobado · %d %%</target>
+			</trans-unit>
+			<trans-unit id="%1$d %% · passed from %2$d %%" resname="%1$d %% · passed from %2$d %%">
+				<source>%1$d %% · passed from %2$d %%</source>
+				<target state="translated">%1$d %% · aprobado desde %2$d %%</target>
 			</trans-unit>
 			<trans-unit id="Qwissit cannot be reached at the moment. Please try again later." resname="Qwissit cannot be reached at the moment. Please try again later.">
 				<source>Qwissit cannot be reached at the moment. Please try again later.</source>
@@ -807,14 +979,6 @@
 				<source>The result could not be read.</source>
 				<target state="translated">No se pudo leer el resultado.</target>
 			</trans-unit>
-			<trans-unit id="This result is saved already." resname="This result is saved already.">
-				<source>This result is saved already.</source>
-				<target state="translated">Este resultado ya está guardado.</target>
-			</trans-unit>
-			<trans-unit id="The result could not be confirmed. It is saved within the hour." resname="The result could not be confirmed. It is saved within the hour.">
-				<source>The result could not be confirmed. It is saved within the hour.</source>
-				<target state="translated">No se pudo confirmar el resultado. Se guardará en el plazo de una hora.</target>
-			</trans-unit>
 			<trans-unit id="This round belongs to someone else." resname="This round belongs to someone else.">
 				<source>This round belongs to someone else.</source>
 				<target state="translated">Esta ronda pertenece a otra persona.</target>
@@ -823,13 +987,161 @@
 				<source>Preview: the result is not saved.</source>
 				<target state="translated">Vista previa: el resultado no se guarda.</target>
 			</trans-unit>
-			<trans-unit id="Trial round saved: %d %%" resname="Trial round saved: %d %%">
-				<source>Trial round saved: %d %%</source>
-				<target state="translated">Ronda de prueba guardada: %d %%</target>
-			</trans-unit>
 			<trans-unit id="Result saved: %d %%" resname="Result saved: %d %%">
 				<source>Result saved: %d %%</source>
 				<target state="translated">Resultado guardado: %d %%</target>
+			</trans-unit>
+			<trans-unit id="Choose a level: easy, medium or hard." resname="Choose a level: easy, medium or hard.">
+				<source>Choose a level: easy, medium or hard.</source>
+				<target state="translated">Elige un nivel: Fácil, Medio o Difícil.</target>
+			</trans-unit>
+			<trans-unit id="The file is empty." resname="The file is empty.">
+				<source>The file is empty.</source>
+				<target state="translated">El archivo está vacío.</target>
+			</trans-unit>
+			<trans-unit id="The first row must name the columns. Missing: %s. The template shows how." resname="The first row must name the columns. Missing: %s. The template shows how.">
+				<source>The first row must name the columns. Missing: %s. The template shows how.</source>
+				<target state="translated">La primera fila debe nombrar las columnas. Falta: %s. La plantilla muestra cómo.</target>
+			</trans-unit>
+			<trans-unit id="Row %d" resname="Row %d">
+				<source>Row %d</source>
+				<target state="translated">Fila %d</target>
+			</trans-unit>
+			<trans-unit id="The column course is empty." resname="The column course is empty.">
+				<source>The column course is empty.</source>
+				<target state="translated">La columna course está vacía.</target>
+			</trans-unit>
+			<trans-unit id="Unknown level “%s” (easy, medium or hard)." resname="Unknown level “%s” (easy, medium or hard).">
+				<source>Unknown level “%s” (easy, medium or hard).</source>
+				<target state="translated">Nivel desconocido «%s» (easy, medium o hard).</target>
+			</trans-unit>
+			<trans-unit id="The right answer %s is empty or not there." resname="The right answer %s is empty or not there.">
+				<source>The right answer %s is empty or not there.</source>
+				<target state="translated">La respuesta correcta %s está vacía o no existe.</target>
+			</trans-unit>
+			<trans-unit id="No answer is marked as right (column correct)." resname="No answer is marked as right (column correct).">
+				<source>No answer is marked as right (column correct).</source>
+				<target state="translated">Ninguna respuesta está marcada como correcta (columna correct).</target>
+			</trans-unit>
+			<trans-unit id="Picture by address: please choose it in the file list after the import." resname="Picture by address: please choose it in the file list after the import.">
+				<source>Picture by address: please choose it in the file list after the import.</source>
+				<target state="translated">Imagen por dirección: elíjala en la lista de archivos después de la importación.</target>
+			</trans-unit>
+			<trans-unit id="More than 5,000 questions: please split the file." resname="More than 5,000 questions: please split the file.">
+				<source>More than 5,000 questions: please split the file.</source>
+				<target state="translated">Más de 5.000 preguntas: divide el archivo.</target>
+			</trans-unit>
+			<trans-unit id="This JSON file is not an export of own sets (format qwissit-local-set)." resname="This JSON file is not an export of own sets (format qwissit-local-set).">
+				<source>This JSON file is not an export of own sets (format qwissit-local-set).</source>
+				<target state="translated">Este archivo JSON no es una exportación de conjuntos propios (formato qwissit-local-set).</target>
+			</trans-unit>
+			<trans-unit id="Course %1$d, question %2$d" resname="Course %1$d, question %2$d">
+				<source>Course %1$d, question %2$d</source>
+				<target state="translated">Curso %1$d, pregunta %2$d</target>
+			</trans-unit>
+			<trans-unit id="The course has no name." resname="The course has no name.">
+				<source>The course has no name.</source>
+				<target state="translated">El curso no tiene nombre.</target>
+			</trans-unit>
+			<trans-unit id="You may not create records in this folder." resname="You may not create records in this folder.">
+				<source>You may not create records in this folder.</source>
+				<target state="translated">No puede crear registros en esta carpeta.</target>
+			</trans-unit>
+			<trans-unit id="Imported set" resname="Imported set">
+				<source>Imported set</source>
+				<target state="translated">Conjunto importado</target>
+			</trans-unit>
+			<trans-unit id="The translation “%s” was left out: it is the main language of this site." resname="The translation “%s” was left out: it is the main language of this site.">
+				<source>The translation “%s” was left out: it is the main language of this site.</source>
+				<target state="translated">Se ha omitido la traducción «%s»: es el idioma principal de este sitio.</target>
+			</trans-unit>
+			<trans-unit id="The translation “%s” was left out: this site has no such language." resname="The translation “%s” was left out: this site has no such language.">
+				<source>The translation “%s” was left out: this site has no such language.</source>
+				<target state="translated">Se ha omitido la traducción «%s»: este sitio no tiene ese idioma.</target>
+			</trans-unit>
+			<trans-unit id="Fire safety" resname="Fire safety">
+				<source>Fire safety</source>
+				<target state="translated">Protección contra incendios</target>
+			</trans-unit>
+			<trans-unit id="Which number do you call when there is a fire?" resname="Which number do you call when there is a fire?">
+				<source>Which number do you call when there is a fire?</source>
+				<target state="translated">¿A qué número llamas si hay un incendio?</target>
+			</trans-unit>
+			<trans-unit id="The 112 reaches the fire brigade and the ambulance, also without an area code." resname="The 112 reaches the fire brigade and the ambulance, also without an area code.">
+				<source>The 112 reaches the fire brigade and the ambulance, also without an area code.</source>
+				<target state="translated">El 112 llega a los bomberos y a la ambulancia, también sin prefijo.</target>
+			</trans-unit>
+			<trans-unit id="Which fires do you put out with a CO2 extinguisher?" resname="Which fires do you put out with a CO2 extinguisher?">
+				<source>Which fires do you put out with a CO2 extinguisher?</source>
+				<target state="translated">¿Qué incendios apagas con un extintor de CO2?</target>
+			</trans-unit>
+			<trans-unit id="Burning electrical devices" resname="Burning electrical devices">
+				<source>Burning electrical devices</source>
+				<target state="translated">Aparatos eléctricos en llamas</target>
+			</trans-unit>
+			<trans-unit id="Burning fat in a pan" resname="Burning fat in a pan">
+				<source>Burning fat in a pan</source>
+				<target state="translated">Aceite ardiendo en una sartén</target>
+			</trans-unit>
+			<trans-unit id="Burning liquids such as petrol" resname="Burning liquids such as petrol">
+				<source>Burning liquids such as petrol</source>
+				<target state="translated">Líquidos en llamas como la gasolina</target>
+			</trans-unit>
+			<trans-unit id="Embers in paper and wood" resname="Embers in paper and wood">
+				<source>Embers in paper and wood</source>
+				<target state="translated">Brasas en papel y madera</target>
+			</trans-unit>
+			<trans-unit id="CO2 suits electrical devices and liquids. On embers it does not cool enough, on fat it can cause an explosion." resname="CO2 suits electrical devices and liquids. On embers it does not cool enough, on fat it can cause an explosion.">
+				<source>CO2 suits electrical devices and liquids. On embers it does not cool enough, on fat it can cause an explosion.</source>
+				<target state="translated">El CO2 sirve para aparatos eléctricos y líquidos. En las brasas no enfría lo suficiente y con el aceite puede provocar una explosión.</target>
+			</trans-unit>
+			<trans-unit id="The start has expired. Please reload the page." resname="The start has expired. Please reload the page.">
+				<source>The start has expired. Please reload the page.</source>
+				<target state="translated">El inicio ha caducado. Vuelve a cargar la página.</target>
+			</trans-unit>
+			<trans-unit id="This round was already opened or is not valid. Please reload the page." resname="This round was already opened or is not valid. Please reload the page.">
+				<source>This round was already opened or is not valid. Please reload the page.</source>
+				<target state="translated">Esta ronda ya se abrió o no es válida. Vuelve a cargar la página.</target>
+			</trans-unit>
+			<trans-unit id="The question has no text." resname="The question has no text.">
+				<source>The question has no text.</source>
+				<target state="translated">La pregunta no tiene texto.</target>
+			</trans-unit>
+			<trans-unit id="At least 2 answers are needed." resname="At least 2 answers are needed.">
+				<source>At least 2 answers are needed.</source>
+				<target state="translated">Se necesitan al menos 2 respuestas.</target>
+			</trans-unit>
+			<trans-unit id="At most 6 answers are possible." resname="At most 6 answers are possible.">
+				<source>At most 6 answers are possible.</source>
+				<target state="translated">Se permiten como máximo 6 respuestas.</target>
+			</trans-unit>
+			<trans-unit id="Mark at least one answer as right." resname="Mark at least one answer as right.">
+				<source>Mark at least one answer as right.</source>
+				<target state="translated">Marca al menos una respuesta como correcta.</target>
+			</trans-unit>
+			<trans-unit id="Question “%s” is incomplete" resname="Question “%s” is incomplete">
+				<source>Question “%s” is incomplete</source>
+				<target state="translated">La pregunta «%s» está incompleta</target>
+			</trans-unit>
+			<trans-unit id="A question is incomplete" resname="A question is incomplete">
+				<source>A question is incomplete</source>
+				<target state="translated">Una pregunta está incompleta</target>
+			</trans-unit>
+			<trans-unit id="It does not appear in rounds or on the learning page until then." resname="It does not appear in rounds or on the learning page until then.">
+				<source>It does not appear in rounds or on the learning page until then.</source>
+				<target state="translated">Hasta entonces no aparece en rondas ni en la página de aprendizaje.</target>
+			</trans-unit>
+			<trans-unit id="This result is saved already." resname="This result is saved already.">
+				<source>This result is saved already.</source>
+				<target state="translated">Este resultado ya está guardado.</target>
+			</trans-unit>
+			<trans-unit id="The result could not be confirmed. It is saved within the hour." resname="The result could not be confirmed. It is saved within the hour.">
+				<source>The result could not be confirmed. It is saved within the hour.</source>
+				<target state="translated">No se pudo confirmar el resultado. Se guardará en el plazo de una hora.</target>
+			</trans-unit>
+			<trans-unit id="Trial round saved: %d %%" resname="Trial round saved: %d %%">
+				<source>Trial round saved: %d %%</source>
+				<target state="translated">Ronda de prueba guardada: %d %%</target>
 			</trans-unit>
 			<trans-unit id="%d question" resname="%d question">
 				<source>%d question</source>
@@ -879,6 +1191,66 @@
 				<source>%d results</source>
 				<target state="translated">%d resultados</target>
 			</trans-unit>
+			<trans-unit id="%d incomplete" resname="%d incomplete">
+				<source>%d incomplete</source>
+				<target state="translated">%d incompletas</target>
+			</trans-unit>
+			<trans-unit id="%d row" resname="%d row">
+				<source>%d row</source>
+				<target state="translated">%d fila</target>
+			</trans-unit>
+			<trans-unit id="%d rows" resname="%d rows">
+				<source>%d rows</source>
+				<target state="translated">%d filas</target>
+			</trans-unit>
+			<trans-unit id="%d question is taken over" resname="%d question is taken over">
+				<source>%d question is taken over</source>
+				<target state="translated">Se importa %d pregunta</target>
+			</trans-unit>
+			<trans-unit id="%d questions are taken over" resname="%d questions are taken over">
+				<source>%d questions are taken over</source>
+				<target state="translated">Se importan %d preguntas</target>
+			</trans-unit>
+			<trans-unit id="%d row with an error" resname="%d row with an error">
+				<source>%d row with an error</source>
+				<target state="translated">%d fila con error</target>
+			</trans-unit>
+			<trans-unit id="%d rows with an error" resname="%d rows with an error">
+				<source>%d rows with an error</source>
+				<target state="translated">%d filas con error</target>
+			</trans-unit>
+			<trans-unit id="%d row is not taken over:" resname="%d row is not taken over:">
+				<source>%d row is not taken over:</source>
+				<target state="translated">%d fila no se incorpora:</target>
+			</trans-unit>
+			<trans-unit id="%d rows are not taken over:" resname="%d rows are not taken over:">
+				<source>%d rows are not taken over:</source>
+				<target state="translated">%d filas no se incorporan:</target>
+			</trans-unit>
+			<trans-unit id="Save %d question" resname="Save %d question">
+				<source>Save %d question</source>
+				<target state="translated">Guardar %d pregunta</target>
+			</trans-unit>
+			<trans-unit id="Save %d questions" resname="Save %d questions">
+				<source>Save %d questions</source>
+				<target state="translated">Guardar %d preguntas</target>
+			</trans-unit>
+			<trans-unit id="%d question saved." resname="%d question saved.">
+				<source>%d question saved.</source>
+				<target state="translated">%d pregunta guardada.</target>
+			</trans-unit>
+			<trans-unit id="%d questions saved." resname="%d questions saved.">
+				<source>%d questions saved.</source>
+				<target state="translated">%d preguntas guardadas.</target>
+			</trans-unit>
+			<trans-unit id="%1$d question from all %2$d courses" resname="%1$d question from all %2$d courses">
+				<source>%1$d question from all %2$d courses</source>
+				<target state="translated">%1$d pregunta de los %2$d cursos</target>
+			</trans-unit>
+			<trans-unit id="%1$d questions from all %2$d courses" resname="%1$d questions from all %2$d courses">
+				<source>%1$d questions from all %2$d courses</source>
+				<target state="translated">%1$d preguntas de los %2$d cursos</target>
+			</trans-unit>
 			<trans-unit id="%d course" resname="%d course">
 				<source>%d course</source>
 				<target state="translated">%d curso</target>
@@ -886,6 +1258,46 @@
 			<trans-unit id="%d courses" resname="%d courses">
 				<source>%d courses</source>
 				<target state="translated">%d cursos</target>
+			</trans-unit>
+			<trans-unit id="Exam · %d question" resname="Exam · %d question">
+				<source>Exam · %d question</source>
+				<target state="translated">Examen · %d pregunta</target>
+			</trans-unit>
+			<trans-unit id="Exam · %d questions" resname="Exam · %d questions">
+				<source>Exam · %d questions</source>
+				<target state="translated">Examen · %d preguntas</target>
+			</trans-unit>
+			<trans-unit id="%1$s · %2$d question" resname="%1$s · %2$d question">
+				<source>%1$s · %2$d question</source>
+				<target state="translated">%1$s · %2$d pregunta</target>
+			</trans-unit>
+			<trans-unit id="%1$s · %2$d questions" resname="%1$s · %2$d questions">
+				<source>%1$s · %2$d questions</source>
+				<target state="translated">%1$s · %2$d preguntas</target>
+			</trans-unit>
+			<trans-unit id="%1$d question in this level, %2$d per round. Unseen ones come first." resname="%1$d question in this level, %2$d per round. Unseen ones come first.">
+				<source>%1$d question in this level, %2$d per round. Unseen ones come first.</source>
+				<target state="translated">%1$d pregunta en este nivel, %2$d por ronda. Las no vistas van primero.</target>
+			</trans-unit>
+			<trans-unit id="%1$d questions in this level, %2$d per round. Unseen ones come first." resname="%1$d questions in this level, %2$d per round. Unseen ones come first.">
+				<source>%1$d questions in this level, %2$d per round. Unseen ones come first.</source>
+				<target state="translated">%1$d preguntas en este nivel, %2$d por ronda. Las no vistas van primero.</target>
+			</trans-unit>
+			<trans-unit id="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d round." resname="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d round.">
+				<source>%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d round.</source>
+				<target state="translated">%1$d de %2$d correctas al primer intento. Mejor resultado hasta ahora: %3$d %% · %4$d ronda.</target>
+			</trans-unit>
+			<trans-unit id="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds." resname="%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.">
+				<source>%1$d of %2$d right at the first try. Best result so far: %3$d %% · %4$d rounds.</source>
+				<target state="translated">%1$d de %2$d correctas al primer intento. Mejor resultado hasta ahora: %3$d %% · %4$d rondas.</target>
+			</trans-unit>
+			<trans-unit id="You know the %d question of this level" resname="You know the %d question of this level">
+				<source>You know the %d question of this level</source>
+				<target state="translated">Sabes la %d pregunta de este nivel</target>
+			</trans-unit>
+			<trans-unit id="You know all %d questions of this level" resname="You know all %d questions of this level">
+				<source>You know all %d questions of this level</source>
+				<target state="translated">Sabes las %d preguntas de este nivel</target>
 			</trans-unit>
 		</body>
 	</file>

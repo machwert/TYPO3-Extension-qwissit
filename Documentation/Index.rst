@@ -1,0 +1,106 @@
+..  _start:
+
+============================
+Qwissit – learning quizzes
+============================
+
+:Extension key:
+    qwissit
+
+:Package name:
+    makewert/qwissit
+
+:Version:
+    |release|
+
+:Language:
+    en
+
+:Author:
+    Volker Golbig, makewert
+
+:License:
+    This document is published under the
+    `Creative Commons BY 4.0 <https://creativecommons.org/licenses/by/4.0/>`__
+    license.
+
+:Rendered:
+    |today|
+
+----
+
+Learning quizzes as content elements: whole question sets of Qwissit
+(learning page, practice in levels, exam) or your own sets, which you
+create as records in TYPO3. Results are stored on your website, for
+frontend users and – if you allow it – for guests.
+
+----
+
+..  card-grid::
+    :columns: 1
+    :columns-md: 2
+    :gap: 4
+    :class: pb-4
+    :card-height: 100
+
+    ..  card:: :ref:`Introduction <introduction>`
+
+        What the extension does, the two kinds of sets and what is sent
+        to Qwissit.
+
+    ..  card:: :ref:`Installation <installation>`
+
+        Install with Composer or the Extension Manager, plan the hourly
+        command, check web server and caches.
+
+    ..  card:: :ref:`Configuration <configuration>`
+
+        Connect a site with Qwissit, get licences, set colours and the
+        display of the content elements.
+
+    ..  card:: :ref:`For editors <editor>`
+
+        Add the content elements "Qwissit quiz" and "Qwissit: my
+        progress" to a page and see the results.
+
+    ..  card:: :ref:`Own sets <own-sets>`
+
+        Create sets with courses, questions and answers in TYPO3,
+        translate them, import and export them.
+
+    ..  card:: :ref:`For developers <developer>`
+
+        React to saved results with a PSR-14 event, tables, routes and
+        the console command.
+
+    ..  card:: :ref:`Privacy <privacy>`
+
+        The data that leave your website, deleting the data of a person
+        and a text for your privacy policy.
+
+    ..  card:: :ref:`Known problems <known-problems>`
+
+        What to check when a round does not start or a result is
+        missing.
+
+..  toctree::
+    :maxdepth: 2
+    :titlesonly:
+    :hidden:
+
+    Introduction/Index
+    Installation/Index
+    Configuration/Index
+    Editor/Index
+    OwnSets/Index
+    Developer/Index
+    Privacy/Index
+    KnownProblems/Index
+    Changelog/Index
+
+..  Meta Menu
+
+..  toctree::
+    :hidden:
+
+    Sitemap

@@ -1,0 +1,157 @@
+..  _configuration:
+
+=============
+Configuration
+=============
+
+Everything is set in the backend module :guilabel:`Content > Qwissit`
+(in TYPO3 11 to 13 the module group is called :guilabel:`Web`). It has
+four areas:
+
+*   :guilabel:`Results` and :guilabel:`Own sets` – for editors, limited
+    to the pages and folders they may access,
+*   :guilabel:`Connection and licences` (with the display settings) and
+    :guilabel:`Data of a person` – for administrators only.
+
+Every site of the TYPO3 instance (module :guilabel:`Site Management`) is
+connected and configured on its own. With several sites, choose the
+site at the top of the module.
+
+..  _connect:
+
+Connect a site with Qwissit
+===========================
+
+Needed for Qwissit sets only.
+
+#.  Open :guilabel:`Content > Qwissit > Connection and licences`.
+#.  Read the licence terms and the privacy policy (linked in the module).
+#.  Click :guilabel:`Connect with Qwissit`.
+
+..  figure:: /Images/BackendModuleConnection.png
+    :alt: Backend module Qwissit, area Connection and licences: connected site, list of licences, field for a licence key
+    :class: with-shadow
+
+    The area :guilabel:`Connection and licences` of a connected site: a set with a running trial and a field for a licence key.
+
+The site gets a key of its own; all later calls of your server to
+Qwissit are signed with it. :guilabel:`Check connection` tests the
+signature and whether the proxy delivers player, fonts and pictures.
+
+The site address comes from the site configuration. If the base of the
+site is only a path (for example `/`), the extension adds the host of
+the current request.
+
+..  _licences:
+
+Licences
+========
+
+Free sets need no licence. Paid sets run as a trial (a few questions)
+until the site has a licence for them. A licence is for everyone on this
+website, with no limit on the number of people. It runs for a fixed
+term and ends by itself.
+
+Get a licence
+    :guilabel:`Get a licence` opens the purchase page of Qwissit in the
+    same window. After paying you come back to the module; the licence
+    shows up within a minute.
+
+Licence key
+    A key (for example from an invoice or a partner) is entered under
+    :guilabel:`Licence key` and redeemed with :guilabel:`Redeem`. If the
+    set has a running licence already, the module asks whether the key
+    should extend it.
+
+Renew
+    From 30 days before the end (7 days for a licence of one month) a
+    licence can be renewed in the list.
+
+Pages with Qwissit content elements are removed from the page cache when
+the licence state changes, so that visitors see the full set at once.
+
+..  _disconnect:
+
+Disconnect
+==========
+
+:guilabel:`Disconnect` removes the connection. A dialog offers two ways
+(:guilabel:`Cancel` has the focus):
+
+:guilabel:`Disconnect (keep data for 30 days)`
+    Qwissit keeps the rounds and progress of all learners of this site
+    for 30 days and deletes them then. If the site connects again within
+    that time, everyone carries on where they were. The connection page
+    shows until when the data is kept.
+
+:guilabel:`Disconnect and delete now`
+    Qwissit deletes rounds and progress at once. This cannot be undone.
+
+Either way, results saved on your website stay, and running licences are
+kept: when the site connects again, they come back. Persons deleted
+while the site is disconnected are sent to Qwissit right after it
+connects again.
+
+If Qwissit has blocked a site, the module says so and shows a contact
+address. Rounds of Qwissit sets do not start then; own sets keep
+working.
+
+..  _display:
+
+Display
+=======
+
+In :guilabel:`Content > Qwissit > Connection and licences`, per site:
+
+Background
+    White, transparent (the background of the page shows through) or a
+    colour of your own. Boxes with questions and answers stay lightly
+    tinted and the text stays dark: choose a light colour.
+
+Link to Qwissit.com
+    A small link "Qwissit.com" at the bottom right below the content
+    elements with Qwissit sets. Visitors see where the questions come
+    from; the link opens www.qwissit.com in a new tab.
+
+Login page for guests
+    Uid of the page with your login form. Visitors who are not logged in
+    get a link to it. A content element can name a login page of its
+    own.
+
+..  _extension-configuration:
+
+Extension configuration
+=======================
+
+:guilabel:`Admin Tools > Settings > Extension Configuration > qwissit`
+(for the whole instance):
+
+..  confval:: accentColor
+    :name: ext-accentColor
+    :type: color
+    :default: #e8b04b
+
+    Buttons "Start round" and "New round", the active tab, the circle of
+    a passed course.
+
+..  confval:: mainColor
+    :name: ext-mainColor
+    :type: color
+    :default: #2a3352
+
+    Button "Full screen", the chosen level, the circles of the courses.
+
+The text colour on these colours (dark or white) is chosen by the
+extension. With the default values no extra CSS is written into the
+page.
+
+..  _suggest-set:
+
+Your set is not there?
+======================
+
+In :guilabel:`Connection and licences` administrators can suggest a set
+to Qwissit – for an exam, a subject or a curriculum. New sets are usually
+ready within three working days and then appear in the choice of the
+content element. The text, the language and, only if given, an e-mail
+address are sent to Qwissit.

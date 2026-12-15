@@ -105,7 +105,6 @@ final class Endpoints
         if (!$settings || ($settings['source'] !== 'local' && !$this->env->client->isConnected())) {
             throw new EndpointError(404, 'Not found.');
         }
-        $this->useLocale($settings);
         [$set, $course] = Block::lookup($this->env, $settings);
         // A course of a set element must belong to the set.
         if (isset($settings['parent']) && $settings['course'] && !$course) {
@@ -127,21 +126,12 @@ final class Endpoints
         ];
     }
 
-    /** An element of an own set answers in the language its page names (only a language of the site). */
-    private function useLocale(array $settings): void
-    {
-        if ($settings['source'] === 'local' && isset($this->body['locale']) && is_string($this->body['locale'])) {
-            \Makewert\Qwissit\Local\Languages::useLocale($this->env, $this->body['locale']);
-        }
-    }
-
     private function setBlock(): array
     {
         $element = $this->element();
         if ($element['scope'] !== 'set' || (string)$this->body['uid'] !== $element['uid'] || ($element['source'] !== 'local' && !$this->env->client->isConnected())) {
             throw new EndpointError(404, 'Not found.');
         }
-        $this->useLocale($element);
         [$set] = Block::lookup($this->env, $element);
         if (!$set || (empty($set['usable']) && empty($set['trial']))) {
             throw new EndpointError(404, 'Not available.');
@@ -254,12 +244,12 @@ final class Endpoints
             'with_finished' => $withFinished,
             'activity' => $block['activity'],
             'learner' => $learner,
-            'lang' => $this->env->lang,
+            'lang' => $this->env->langCode,
             'target' => Settings::target($block['settings'], $mode),
             'preview' => $block['preview'],
             'resume_only' => $resumeOnly,
             // Own sets: the language of the page (stays on this site).
-            'locale' => $block['settings']['source'] === 'local' ? (string)$this->env->language->getLanguageId() : '',
+            'locale' => $block['settings']['source'] === 'local' ? (string)$this->env->languageId : '',
             // Where the player loads its files from: part of the signed call, the browser cannot choose it.
             'base' => $this->env->proxyBase(),
         ];
@@ -302,7 +292,7 @@ final class Endpoints
 
     private function refused(\Throwable $e): string
     {
-        $code = $e instanceof ApiError ? $e->codeName : 'local';
+        $code = $e instanceof ApiError || $e instanceof LocalError ? $e->codeName : 'local';
         if ($code === 'unreachable') {
             $text = T::__('Qwissit cannot be reached at the moment. Please try again later.');
         } elseif ($code === 'site_blocked') {
@@ -369,9 +359,10 @@ final class Endpoints
             if ($last) {
                 return [
                     'html' => Block::finishedScreen($block['settings'], $block['set'], $block['course'], $mode, $last, $standing, $progress)
-                        . '<div class="qw-review" hidden>' . $frame . '</div>',
+                        . '<dialog class="qw-review">' . $frame . '</dialog>',
                     'token' => $token,
                     'review' => true,
+                    'passed' => self::passes($block['settings'], (int)$last['grade']),
                 ];
             }
         }
@@ -417,7 +408,7 @@ final class Endpoints
         try {
             $launch = $this->env->client->request('POST', '/lms/v1/learning/launch', [
                 'course' => $block['settings']['course'],
-                'lang' => $this->env->lang,
+                'lang' => $this->env->langCode,
                 'base' => $this->env->proxyBase(),
             ], true, Client::ROUND_TIMEOUT);
         } catch (ApiError $e) {
@@ -435,9 +426,17 @@ final class Endpoints
         if ($who === null || $token === '' || strlen($token) > 4000) {
             return ['saved' => false, 'message' => T::__('The result could not be saved.')];
         }
-        if (Engine::isLocal($token)) {
-            return Engine::confirm($this->env, $block['activity'], $who[0], $token);
-        }
-        return Results::confirm($this->env->client, $block['settings'], $block['activity'], $who[0], $who[1], $token);
+        $out = Engine::isLocal($token)
+            ? Engine::confirm($this->env, $block['activity'], $who[0], $token)
+            : Results::confirm($this->env->client, $block['settings'], $block['activity'], $who[0], $who[1], $token);
+        // the player presses a stamp "Passed" or "Not passed" onto the finished picture (none without a pass mark)
+        $out['passed'] = (!empty($out['saved']) || !empty($out['preview'])) ? self::passes($block['settings'], (int)($out['grade'] ?? 0)) : null;
+        return $out;
+    }
+
+    /** Whether a grade reaches the pass mark of the element; null without a pass mark (0). */
+    private static function passes(array $settings, int $grade): ?bool
+    {
+        return (int)$settings['pass'] > 0 ? $grade >= (int)$settings['pass'] : null;
     }
 }

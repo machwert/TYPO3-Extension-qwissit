@@ -1,17 +1,30 @@
+/*
+ * Colours come from the variables of the TYPO3 backend where the version has them (light and dark scheme of
+ * TYPO3 14), with the light values as fallback for older versions. light-dark() follows the color-scheme the
+ * backend sets; a browser without it keeps the first (light) declaration.
+ */
 .qw-be { max-width: 1100px; }
-.qw-be .qw-card { border: 1px solid #d7d7d7; border-radius: 6px; padding: 16px 20px; margin: 0 0 18px; background: #fff; }
-.qw-be .qw-card h2 { margin-top: 0; font-size: 1.2em; }
+.qw-be .qw-card {
+    border: 1px solid var(--typo3-component-border-color, #d7d7d7);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 0 0 18px;
+    background: var(--typo3-component-bg, #fff);
+    color: var(--typo3-component-color, inherit);
+}
+.qw-be .qw-card h2 { margin-top: 0; font-size: 1.2em; color: inherit; }
 .qw-be .qw-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
-.qw-be .qw-nav a { padding: 6px 12px; border: 1px solid #c3c3c3; border-radius: 4px; text-decoration: none; }
+.qw-be .qw-nav a { padding: 6px 12px; border: 1px solid var(--typo3-component-border-color, #c3c3c3); border-radius: 4px; text-decoration: none; }
 .qw-be .qw-nav a[aria-current="page"] { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+.qw-be .qw-nav a[aria-current="page"] { background: light-dark(#1a1a1a, #f2f2f2); color: light-dark(#fff, #1a1a1a); border-color: light-dark(#1a1a1a, #f2f2f2); }
 .qw-be .qw-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
 .qw-be form.qw-inline { display: inline; }
-.qw-be .qw-ok { color: #1e7e34; font-weight: 600; }
-.qw-be .qw-warn { color: #8a6300; font-weight: 600; }
-.qw-be .qw-err { color: #b42318; font-weight: 600; }
+.qw-be .qw-ok { color: #1e7e34; color: light-dark(#1e7e34, #6fd08a); font-weight: 600; }
+.qw-be .qw-warn { color: #8a6300; color: light-dark(#8a6300, #f0c24b); font-weight: 600; }
+.qw-be .qw-err { color: #b42318; color: light-dark(#b42318, #ff8a80); font-weight: 600; }
 .qw-be .qw-pct { display: inline-block; min-width: 44px; text-align: center; padding: 1px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; background: #fcf0d0; color: #6b4e00; }
 .qw-be .qw-pct.qw-passed { background: #e3f4e1; color: #1e5e1c; }
-.qw-be .qw-muted { color: #666; }
+.qw-be .qw-muted { color: #666; color: var(--typo3-text-color-variant, #666); }
 .qw-be table.table td, .qw-be table.table th { vertical-align: middle; }
 .qw-be dialog.qw-dialog { border: 0; padding: 0; margin: 0 0 18px; max-width: 560px; width: calc(100% - 40px); background: transparent; }
 .qw-be dialog.qw-dialog:modal { margin: auto; }

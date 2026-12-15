@@ -26,7 +26,9 @@ final class Env
     public ServerRequestInterface $request;
     public Site $site;
     public SiteLanguage $language;
-    public string $lang;
+    /** Language code for Qwissit (de, en, …). */
+    public string $langCode;
+    public int $languageId;
     public Client $client;
 
     private function __construct(ServerRequestInterface $request, Site $site, SiteLanguage $language)
@@ -34,9 +36,12 @@ final class Env
         $this->request = $request;
         $this->site = $site;
         $this->language = $language;
-        $this->lang = T::normalize(self::languageCode($language));
+        $this->langCode = T::normalize(self::languageCode($language));
+        // SiteLanguage::getLanguageId() is current API; the scanner confuses it with an old event method.
+        // @extensionScannerIgnoreLine
+        $this->languageId = $language->getLanguageId();
         $this->client = new Client(Installation::forSite($site->getIdentifier(), SiteBase::of($site, $request)));
-        T::setLang($this->lang);
+        T::setLang($this->langCode);
     }
 
     /** Env of a request that belongs to a site, else null. */
@@ -62,16 +67,16 @@ final class Env
         return self::$current;
     }
 
-    /** ISO code of a site language: getLocale() from TYPO3 12 on, the two-letter code in 11. */
+    /** ISO code of a site language: getLocale() from TYPO3 12 on, the two-letter code of the configuration in 11. */
     public static function languageCode(SiteLanguage $language): string
     {
         if (method_exists($language, 'getLocale') && is_object($language->getLocale()) && method_exists($language->getLocale(), 'getLanguageCode')) {
             return (string)$language->getLocale()->getLanguageCode();
         }
-        if (method_exists($language, 'getTwoLetterIsoCode')) {
-            return (string)$language->getTwoLetterIsoCode();
-        }
-        return substr((string)$language->getLocale(), 0, 2);
+        // v11: getLocale() is a string; the two-letter code comes from the configuration of the language.
+        $config = $language->toArray();
+        $code = (string)($config['twoLetterIsoCode'] ?? $config['iso-639-1'] ?? '');
+        return $code !== '' ? $code : substr((string)$language->getLocale(), 0, 2);
     }
 
     /** Path of the site language with slash at the end, e.g. /schule/en/. */

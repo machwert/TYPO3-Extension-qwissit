@@ -111,7 +111,7 @@ final class SelftestCompatCommand extends Command
         $out = [];
         foreach ($sites as $site) {
             $base = SiteBase::ofDefaultLanguage($site);
-            // Without a request a base without host stays relative on the command line of v14 (no getIndpEnv).
+            // Without a request a base without host stays relative on the command line (no server name).
             $out[] = $site->getIdentifier() . '=' . ($base === '' || $base[0] === '/' ? '(no host in CLI) ' . $base : $base);
         }
         return $out === [] ? 'no site' : implode(', ', $out);
@@ -136,15 +136,9 @@ final class SelftestCompatCommand extends Command
                 $this->reason = $reason;
             }
         };
-        $before = $GLOBALS['TSFE'] ?? null;
-        $GLOBALS['TSFE'] = $fake;
-        try {
-            CacheControl::disable(new ServerRequest('https://a.example/'), 'qwissit selftest');
-        } finally {
-            $GLOBALS['TSFE'] = $before;
-        }
+        CacheControl::disable((new ServerRequest('https://a.example/'))->withAttribute('frontend.controller', $fake), 'qwissit selftest');
         self::expect($fake->reason === 'qwissit selftest', 'set_no_cache() not called');
-        return 'TSFE::set_no_cache()';
+        return 'frontend.controller set_no_cache()';
     }
 
     private function formToken(): string

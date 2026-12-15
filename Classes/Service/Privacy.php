@@ -13,7 +13,9 @@ use Makewert\Qwissit\Results\Results;
 /**
  * Deleting a person: when a frontend user is deleted (DataHandler hook) or an administrator deletes the data of a
  * user in the backend module, the results on this site and the data at Qwissit are removed. If Qwissit cannot be
- * reached, the pseudonym waits in a queue of the installation and is sent again with the hourly catch-up.
+ * reached, the pseudonym waits in a queue of the installation and is sent again with the hourly catch-up. While
+ * the site is disconnected and Qwissit keeps its data (30 days), the pseudonym waits too and goes out right after the
+ * next connect (Client::register).
  */
 final class Privacy
 {
@@ -31,7 +33,9 @@ final class Privacy
             $learner = $client->learnerUser($userId);
             $removed = Results::deleteLearner($installation->uid(), $learner) > 0 || $removed;
             $removed = Engine::forgetLearner($installation->uid(), $learner) > 0 || $removed;
-            if ($installation->isConnected() && !self::deleteRemote($client, $learner)) {
+            // disconnected, but Qwissit still keeps the data (30 days): it goes out after the next connect
+            $waits = $installation->isConnected() ? !self::deleteRemote($client, $learner) : $client->keptUntil() !== '';
+            if ($waits) {
                 $queue = (array)$installation->setting('delete_queue', []);
                 $queue[$learner] = time();
                 $installation->setSettings(['delete_queue' => $queue]);

@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace Makewert\Qwissit\Content;
 
+use Makewert\Qwissit\Compat\FlexForm;
 use Makewert\Qwissit\Service\Db;
-use TYPO3\CMS\Core\Service\FlexFormService;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Settings of a content element "Qwissit quiz", read from its FlexForm. A call of the element's script never
@@ -103,7 +102,7 @@ final class Settings
                 $row = $default + $row;
             }
         }
-        $flex = GeneralUtility::makeInstance(FlexFormService::class)->convertFlexFormContentToArray((string)($row['pi_flexform'] ?? ''));
+        $flex = FlexForm::toArray((string)($row['pi_flexform'] ?? ''));
         return self::fromFlex(is_array($flex) ? $flex : [], $uid, (int)$row['pid']);
     }
 

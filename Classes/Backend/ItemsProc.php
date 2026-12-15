@@ -30,7 +30,7 @@ final class ItemsProc
         if ($own) {
             $items[] = $this->item(T::__('Own sets of this site'), '--div--');
             foreach ($own as $set) {
-                $items[] = $this->item((string)$set['name'], 'l:' . (int)$set['id']);
+                $items[] = $this->item((string)$set['name'] . ($set['hidden'] ? ' – ' . T::__('hidden') : ''), 'l:' . (int)$set['id']);
             }
         }
         if ($client === null || !$client->isConnected()) {

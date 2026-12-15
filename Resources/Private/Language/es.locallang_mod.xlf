@@ -8,24 +8,24 @@
 				<target state="translated">Qwissit</target>
 			</trans-unit>
 			<trans-unit id="mlang_labels_tablabel" resname="mlang_labels_tablabel">
-				<source>Results, connection and licences</source>
-				<target state="translated">Resultados, conexión y licencias</target>
+				<source>Results, own sets, connection and licences</source>
+				<target state="translated">Resultados, conjuntos propios, conexión y licencias</target>
 			</trans-unit>
 			<trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
-				<source>Results of the Qwissit content elements, connection of the sites to Qwissit, licences and data of a person.</source>
-				<target state="translated">Resultados de los elementos de Qwissit, conexión de los sitios con Qwissit, licencias y datos de una persona.</target>
+				<source>Results of the Qwissit content elements, own sets with import and export, connection of the sites to Qwissit, licences and data of a person.</source>
+				<target state="translated">Resultados de los elementos de Qwissit, conjuntos propios con importación y exportación, conexión de los sitios con Qwissit, licencias y datos de una persona.</target>
 			</trans-unit>
 			<trans-unit id="title" resname="title">
 				<source>Qwissit</source>
 				<target state="translated">Qwissit</target>
 			</trans-unit>
 			<trans-unit id="short_description" resname="short_description">
-				<source>Results, connection and licences</source>
-				<target state="translated">Resultados, conexión y licencias</target>
+				<source>Results, own sets, connection and licences</source>
+				<target state="translated">Resultados, conjuntos propios, conexión y licencias</target>
 			</trans-unit>
 			<trans-unit id="description" resname="description">
-				<source>Results of the Qwissit content elements, connection of the sites to Qwissit, licences and data of a person.</source>
-				<target state="translated">Resultados de los elementos de Qwissit, conexión de los sitios con Qwissit, licencias y datos de una persona.</target>
+				<source>Results of the Qwissit content elements, own sets with import and export, connection of the sites to Qwissit, licences and data of a person.</source>
+				<target state="translated">Resultados de los elementos de Qwissit, conjuntos propios con importación y exportación, conexión de los sitios con Qwissit, licencias y datos de una persona.</target>
 			</trans-unit>
 		</body>
 	</file>

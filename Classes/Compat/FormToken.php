@@ -16,6 +16,8 @@ final class FormToken
     {
         // In v11 the factory is static with a private constructor: no instance there.
         if (!method_exists(FormProtectionFactory::class, 'createFromRequest')) {
+            // v11 only (guarded above).
+            // @extensionScannerIgnoreLine
             return FormProtectionFactory::get();
         }
         return GeneralUtility::makeInstance(FormProtectionFactory::class)->createFromRequest($request);

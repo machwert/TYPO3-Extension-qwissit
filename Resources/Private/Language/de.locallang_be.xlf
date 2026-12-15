@@ -115,6 +115,14 @@
 				<source>Passed from percent (0 = no pass mark)</source>
 				<target state="translated">Bestanden ab Prozent (0 = ohne Grenze)</target>
 			</trans-unit>
+			<trans-unit id="conf.accentColor" resname="conf.accentColor">
+				<source>Accent colour: buttons "Start round" and "New round", active tab, circle of a passed course</source>
+				<target state="translated">Akzentfarbe: Knöpfe „Runde starten“ und „Neue Runde“, aktiver Reiter, Kreis eines bestandenen Kurses</target>
+			</trans-unit>
+			<trans-unit id="conf.mainColor" resname="conf.mainColor">
+				<source>Main colour: button "Full screen", chosen level, circles of the courses</source>
+				<target state="translated">Hauptfarbe: Knopf „Vollbild“, gewählte Stufe, Kreise der Kurse</target>
+			</trans-unit>
 			<trans-unit id="flex.sheet.access" resname="flex.sheet.access">
 				<source>Who plays</source>
 				<target state="translated">Wer spielt</target>
@@ -126,6 +134,134 @@
 			<trans-unit id="flex.loginPage" resname="flex.loginPage">
 				<source>Login page for guests (else the page of the module setting)</source>
 				<target state="translated">Anmeldeseite für Gäste (sonst die aus der Moduleinstellung)</target>
+			</trans-unit>
+			<trans-unit id="set" resname="set">
+				<source>Qwissit: own set</source>
+				<target state="translated">Qwissit: eigenes Set</target>
+			</trans-unit>
+			<trans-unit id="course" resname="course">
+				<source>Qwissit: course</source>
+				<target state="translated">Qwissit: Kurs</target>
+			</trans-unit>
+			<trans-unit id="question" resname="question">
+				<source>Qwissit: question</source>
+				<target state="translated">Qwissit: Frage</target>
+			</trans-unit>
+			<trans-unit id="answer" resname="answer">
+				<source>Qwissit: answer</source>
+				<target state="translated">Qwissit: Antwort</target>
+			</trans-unit>
+			<trans-unit id="set.title" resname="set.title">
+				<source>Name of the set</source>
+				<target state="translated">Name des Sets</target>
+			</trans-unit>
+			<trans-unit id="set.slug" resname="set.slug">
+				<source>Short name</source>
+				<target state="translated">Kurzname</target>
+			</trans-unit>
+			<trans-unit id="set.slug.description" resname="set.slug.description">
+				<source>Letters, digits and dashes, e.g. house-rules. Names the files of the export.</source>
+				<target state="translated">Buchstaben, Ziffern und Bindestriche, z. B. hausordnung. Benennt die Dateien des Exports.</target>
+			</trans-unit>
+			<trans-unit id="set.color" resname="set.color">
+				<source>Colour</source>
+				<target state="translated">Farbe</target>
+			</trans-unit>
+			<trans-unit id="set.learning_page" resname="set.learning_page">
+				<source>Learning page</source>
+				<target state="translated">Lernseite</target>
+			</trans-unit>
+			<trans-unit id="set.learning_page.description" resname="set.learning_page.description">
+				<source>Off: no content element of this set shows the tab "Learning page".</source>
+				<target state="translated">Aus: Kein Inhaltselement dieses Sets zeigt den Reiter „Lernseite“.</target>
+			</trans-unit>
+			<trans-unit id="set.courses" resname="set.courses">
+				<source>Courses</source>
+				<target state="translated">Kurse</target>
+			</trans-unit>
+			<trans-unit id="course.new" resname="course.new">
+				<source>New course</source>
+				<target state="translated">Neuer Kurs</target>
+			</trans-unit>
+			<trans-unit id="course.title" resname="course.title">
+				<source>Name of the course</source>
+				<target state="translated">Name des Kurses</target>
+			</trans-unit>
+			<trans-unit id="course.questions" resname="course.questions">
+				<source>Questions</source>
+				<target state="translated">Fragen</target>
+			</trans-unit>
+			<trans-unit id="course.content" resname="course.content">
+				<source>Learning page</source>
+				<target state="translated">Lernseite</target>
+			</trans-unit>
+			<trans-unit id="course.content.description" resname="course.content.description">
+				<source>Any content elements (text, images, tables …), shown in the tab "Learning page" like the other content of the site. Without them the course has no learning page.</source>
+				<target state="translated">Beliebige Inhaltselemente (Text, Bilder, Tabellen …), gezeigt im Reiter „Lernseite“ wie die übrigen Inhalte der Website. Ohne sie hat der Kurs keine Lernseite.</target>
+			</trans-unit>
+			<trans-unit id="course.content.new" resname="course.content.new">
+				<source>New content element</source>
+				<target state="translated">Neues Inhaltselement</target>
+			</trans-unit>
+			<trans-unit id="question.new" resname="question.new">
+				<source>New question</source>
+				<target state="translated">Neue Frage</target>
+			</trans-unit>
+			<trans-unit id="question.level" resname="question.level">
+				<source>Level</source>
+				<target state="translated">Stufe</target>
+			</trans-unit>
+			<trans-unit id="level.easy" resname="level.easy">
+				<source>Easy</source>
+				<target state="translated">Einfach</target>
+			</trans-unit>
+			<trans-unit id="level.medium" resname="level.medium">
+				<source>Medium</source>
+				<target state="translated">Mittel</target>
+			</trans-unit>
+			<trans-unit id="level.hard" resname="level.hard">
+				<source>Hard</source>
+				<target state="translated">Schwer</target>
+			</trans-unit>
+			<trans-unit id="question.question" resname="question.question">
+				<source>Question</source>
+				<target state="translated">Frage</target>
+			</trans-unit>
+			<trans-unit id="question.answers" resname="question.answers">
+				<source>Answers</source>
+				<target state="translated">Antworten</target>
+			</trans-unit>
+			<trans-unit id="question.answers.description" resname="question.answers.description">
+				<source>2 to 6 answers, at least one of them right. With several right ones the player asks for all of them.</source>
+				<target state="translated">2 bis 6 Antworten, mindestens eine davon richtig. Bei mehreren richtigen verlangt der Spieler alle.</target>
+			</trans-unit>
+			<trans-unit id="question.explanation" resname="question.explanation">
+				<source>Explanation</source>
+				<target state="translated">Erläuterung</target>
+			</trans-unit>
+			<trans-unit id="question.image" resname="question.image">
+				<source>Picture</source>
+				<target state="translated">Bild</target>
+			</trans-unit>
+			<trans-unit id="question.image_alt" resname="question.image_alt">
+				<source>Alternative text of the picture</source>
+				<target state="translated">Alternativtext des Bildes</target>
+			</trans-unit>
+			<trans-unit id="question.incomplete" resname="question.incomplete">
+				<source>Incomplete (not in rounds)</source>
+				<target state="translated">Unvollständig (nicht in Runden)</target>
+			</trans-unit>
+			<trans-unit id="answer.new" resname="answer.new">
+				<source>New answer</source>
+				<target state="translated">Neue Antwort</target>
+			</trans-unit>
+			<trans-unit id="answer.text" resname="answer.text">
+				<source>Answer</source>
+				<target state="translated">Antwort</target>
+			</trans-unit>
+			<trans-unit id="answer.correct" resname="answer.correct">
+				<source>Right answer</source>
+				<target state="translated">Richtige Antwort</target>
 			</trans-unit>
 		</body>
 	</file>

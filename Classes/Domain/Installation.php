@@ -40,6 +40,13 @@ final class Installation
         return new self($row);
     }
 
+    /** The installation with this uid, or null. */
+    public static function byUid(int $uid): ?self
+    {
+        $row = Db::row(self::TABLE, 'SELECT * FROM ' . self::TABLE . ' WHERE uid = ?', [$uid]);
+        return $row === null ? null : new self($row);
+    }
+
     /** All installations with a row (connected or not). @return list<self> */
     public static function all(): array
     {
