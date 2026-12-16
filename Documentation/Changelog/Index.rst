@@ -7,6 +7,23 @@ Changelog
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3
 11.5 (2.1.0 = 1.1.0).
 
+2.2.0 / 1.2.0
+=============
+
+Released on 16 December 2026.
+
+*   Security: the proxy passes only the known fields of a round's call
+    on, each sanitized; anything else is dropped.
+*   Colours: main colour empty by default (the accent colour 50 %
+    darker), new setting :confval:`tileColor <ext-tileColor>`
+    (empty = the colour of each set); chosen level in the tile colour
+    of the set, light full-screen button.
+*   On a phone the element reaches from edge to edge; mosaic preview
+    320 px.
+*   Player: current tile in the accent colour, side by side from
+    680 px.
+*   Module: the tab "Connection and licences" is now "Settings".
+
 2.1.0 / 1.1.0
 =============
 

@@ -162,20 +162,35 @@ final class Renderer
     }
 
     /**
-     * The two colours of the extension configuration (accent: start buttons, active tab, passed circle; main: full
-     * screen button, chosen level, circles), with a readable text colour on each. Empty while both are the default.
+     * A colour the site chose in the extension configuration (accentColor, mainColor, tileColor), '' = none: empty,
+     * not #rrggbb, or the old default of the key (earlier versions kept it, it counts as not chosen).
+     */
+    public static function chosenColor(string $key): string
+    {
+        static $conf = null;
+        if ($conf === null) {
+            try {
+                $conf = (array)GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('qwissit');
+            } catch (\Throwable $e) {
+                $conf = [];
+            }
+        }
+        $value = strtolower(trim((string)($conf[$key] ?? '')));
+        $old = ['accentColor' => '#e8b04b', 'mainColor' => '#2a3352'][$key] ?? '';
+        return preg_match('/^#[0-9a-f]{6}$/', $value) && $value !== $old ? $value : '';
+    }
+
+    /**
+     * The two colours of the extension configuration (accent: start buttons, active tab, passed circle; main: the
+     * circles of the courses), with a readable text colour on each. Empty while none is chosen (the main colour is
+     * then a darker tone of the accent colour, qwissit.css). The chosen level takes the tile colour (Block).
      */
     public static function colorCss(): string
     {
-        try {
-            $conf = (array)GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('qwissit');
-        } catch (\Throwable $e) {
-            return '';
-        }
         $vars = '';
-        foreach (['accentColor' => ['--qw-accent', '#e8b04b'], 'mainColor' => ['--qw-mosaic', '#2a3352']] as $key => [$var, $default]) {
-            $value = strtolower(trim((string)($conf[$key] ?? '')));
-            if (!preg_match('/^#[0-9a-f]{6}$/', $value) || $value === $default) {
+        foreach (['accentColor' => '--qw-accent', 'mainColor' => '--qw-mosaic'] as $key => $var) {
+            $value = self::chosenColor($key);
+            if ($value === '') {
                 continue;
             }
             $on = self::luminance($value) > 0.45 ? '#1a1f36' : '#fff';
@@ -185,7 +200,7 @@ final class Renderer
         return $vars === '' ? '' : ':where(.qw-block:not(.qw-embedded)){' . $vars . '}';
     }
 
-    private static function luminance(string $hex): float
+    public static function luminance(string $hex): float
     {
         $l = 0.0;
         foreach ([0.2126, 0.7152, 0.0722] as $i => $w) {

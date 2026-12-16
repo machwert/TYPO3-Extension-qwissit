@@ -207,7 +207,7 @@ final class ModuleController
         $html = '<div class="qw-be"><h1>' . $this->e(T::__('Qwissit')) . '</h1><nav class="qw-nav">';
         $tabs = ['results' => T::__('Results'), 'sets' => T::__('Own sets')];
         if ($this->isAdmin()) {
-            $tabs['connection'] = T::__('Connection and licences');
+            $tabs['connection'] = T::__('Settings');
             $tabs['person'] = T::__('Data of a person');
         }
         foreach ($tabs as $action => $label) {
@@ -440,7 +440,7 @@ final class ModuleController
         return $response;
     }
 
-    // ----- Connection and licences -------------------------------------------------------------------------------
+    // ----- Settings (connection and licences) ---------------------------------------------------------------------
 
     private function connectionPage(): string
     {
@@ -891,7 +891,8 @@ final class ModuleController
                 'set' => $set,
                 'kind' => $kind,
                 // Back into the backend with the module in its frame (the purchase page is in the whole window).
-                'return_url' => $this->windowUrl(['action' => 'connection', 'site' => $site->getIdentifier(), 'bought' => $set], true),
+                // without token: the backend may have a new session when the buyer comes back from PayPal
+                'return_url' => Links::fromFrontend(['action' => 'connection', 'site' => $site->getIdentifier(), 'bought' => $set], true),
                 'lang' => T::lang(),
             ]);
         } catch (ApiError $e) {

@@ -120,8 +120,12 @@
 				<target state="translated">Couleur d’accent : boutons « Commencer la manche » et « Nouvelle manche », onglet actif, cercle d’un cours réussi</target>
 			</trans-unit>
 			<trans-unit id="conf.mainColor" resname="conf.mainColor">
-				<source>Main colour: button "Full screen", chosen level, circles of the courses</source>
-				<target state="translated">Couleur principale : bouton « Plein écran », niveau choisi, cercles des cours</target>
+				<source>Main colour: circles of the courses (empty = the accent colour, darker)</source>
+				<target state="translated">Couleur principale : cercles des cours (vide = la couleur d’accent, plus foncée)</target>
+			</trans-unit>
+			<trans-unit id="conf.tileColor" resname="conf.tileColor">
+				<source>Tile colour of my own instead of the colour of each set (empty = colour of each set)</source>
+				<target state="translated">Couleur de tuiles propre au lieu de la couleur de chaque série (vide = couleur de chaque série)</target>
 			</trans-unit>
 			<trans-unit id="flex.sheet.access" resname="flex.sheet.access">
 				<source>Who plays</source>

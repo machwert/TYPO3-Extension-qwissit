@@ -6,6 +6,7 @@ namespace Makewert\Qwissit\Http;
 
 use Makewert\Qwissit\Api\Client;
 use Makewert\Qwissit\Frontend\Block;
+use Makewert\Qwissit\Frontend\Renderer;
 use Makewert\Qwissit\Local\Engine;
 use Makewert\Qwissit\Local\Player;
 use Makewert\Qwissit\Service\Env;
@@ -143,6 +144,10 @@ final class Proxy
                 // The path of this proxy is part of the signed start; a "base" of the form is never passed on.
                 'base' => $this->env->proxyBase(),
             ];
+            if ($path === self::POST_LEARNING) {
+                // the read-aloud button of the learning page in the accent colour of the configuration
+                $fields['accent'] = Renderer::chosenColor('accentColor') ?: '#e8b04b';
+            }
             if ($path === self::POST_PLAY) {
                 $fields['review'] = !empty($post['review']) ? '1' : '';
                 $fields['report'] = '1';
@@ -151,16 +156,25 @@ final class Proxy
                 if (preg_match('/^#[0-9a-fA-F]{6}$/', $accent)) {
                     $fields['accent'] = $accent;
                 }
+                // the board of the round in the tile colour of the site (configuration; none = the colour of the set)
+                if (Renderer::chosenColor('tileColor') !== '') {
+                    $fields['color'] = Renderer::chosenColor('tileColor');
+                }
             }
             $options['headers']['Content-Type'] = 'application/x-www-form-urlencoded';
             $options['body'] = http_build_query($fields, '', '&');
         } else {
             $data = (string)$request->getBody();
-            if (strlen($data) > self::MAX_BODY || !is_array(json_decode($data, true))) {
+            $json = strlen($data) <= self::MAX_BODY ? json_decode($data, true) : null;
+            if (!is_array($json)) {
                 return self::plain(400, 'Bad request');
             }
-            $call = json_decode($data, true);
-            if (Engine::isLocal((string)($call['session'] ?? ''))) {
+            // Only the known fields of the call, each sanitized: nothing else is passed on.
+            $call = self::cleanCall($path, $json);
+            if ($call['session'] === '') {
+                return self::plain(400, 'Bad request');
+            }
+            if (Engine::isLocal($call['session'])) {
                 return self::cors(Player::call($this->env, $path, $call));
             }
             if (!$this->env->client->isConnected()) {
@@ -168,7 +182,7 @@ final class Proxy
             }
             $options['headers']['Content-Type'] = 'application/json';
             $options['headers']['Accept'] = 'application/json';
-            $options['body'] = $data;
+            $options['body'] = (string)json_encode($call, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         }
         try {
             $response = GeneralUtility::makeInstance(RequestFactory::class)->request($url, $method, $options);
@@ -187,6 +201,59 @@ final class Proxy
             $cache->set($key, ['version' => $version, 'headers' => $passed, 'body' => base64_encode($body)], [], $version !== '' ? 30 * 86400 : self::FONT_TTL);
         }
         return $this->send($status, $passed, $body, $path);
+    }
+
+    /**
+     * The JSON call of a round, reduced to the fields of its path and sanitized field by field (same rules as the
+     * WordPress plugin). Always with "session": a signed token or ''.
+     */
+    public static function cleanCall(string $path, array $call): array
+    {
+        $session = is_string($call['session'] ?? null) ? $call['session'] : '';
+        $clean = [
+            'session' => strlen($session) <= 4000 && preg_match('/^[A-Za-z0-9._-]+$/', $session) ? $session : '',
+        ];
+        switch ($path) {
+            case '/lms/v1/question':
+                if (!empty($call['mosaic'])) {
+                    $clean['mosaic'] = 1;
+                }
+                break;
+            case '/lms/v1/answer':
+                $clean['question'] = self::positive($call['question'] ?? 0);
+                $answers = is_array($call['answers'] ?? null) ? array_slice(array_values($call['answers']), 0, 20) : [];
+                $clean['answers'] = [];
+                foreach ($answers as $answer) {
+                    // Numbers of answers only: positive integers.
+                    if (self::positive($answer) > 0) {
+                        $clean['answers'][] = self::positive($answer);
+                    }
+                }
+                break;
+            case '/lms/v1/pause':
+                $clean['paused'] = !empty($call['paused']);
+                break;
+            case '/lms/v1/report':
+                $reason = is_string($call['reason'] ?? null) ? $call['reason'] : '';
+                $message = is_string($call['message'] ?? null) ? $call['message'] : '';
+                // Plain text: no tags, no control characters except line breaks, at most 1000 characters.
+                $message = (string)preg_replace('/[^\P{C}\n]+/u', '', strip_tags(str_replace("\r\n", "\n", $message)));
+                $clean['question'] = self::positive($call['question'] ?? 0);
+                $clean['reason'] = in_array($reason, ['answer', 'unclear', 'typo', 'other'], true) ? $reason : '';
+                $clean['message'] = mb_substr(trim($message), 0, 1000);
+                break;
+        }
+        return $clean;
+    }
+
+    /** A positive integer from JSON (number or digits), else 0. */
+    private static function positive($value): int
+    {
+        if (is_int($value) || (is_string($value) && ctype_digit($value))) {
+            $value = (int)$value;
+            return $value > 0 && $value <= 4294967295 ? $value : 0;
+        }
+        return 0;
     }
 
     public static function keeps(string $path, string $version): bool

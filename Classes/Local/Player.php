@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Makewert\Qwissit\Local;
 
 use Makewert\Qwissit\Frontend\Block;
+use Makewert\Qwissit\Frontend\Mosaic;
 use Makewert\Qwissit\Http\Proxy;
 use Makewert\Qwissit\Service\Env;
 use Makewert\Qwissit\Service\T;
@@ -148,6 +149,8 @@ final class Player
             'data-origin' => self::origin($env),
             // The element shows the name of the course right above: no badge with it.
             'data-badge' => '0',
+            // The board in the colour of the set (or the tile colour of the site), as the mosaics of the element.
+            'data-color' => Mosaic::color($play['set'] ?: null),
             'data-api' => $base . 'lms/v1/',
             'data-title' => $title,
         ];

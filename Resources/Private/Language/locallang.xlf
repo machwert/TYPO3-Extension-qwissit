@@ -54,8 +54,8 @@
 			<trans-unit id="Own sets" resname="Own sets">
 				<source>Own sets</source>
 			</trans-unit>
-			<trans-unit id="Connection and licences" resname="Connection and licences">
-				<source>Connection and licences</source>
+			<trans-unit id="Settings" resname="Settings">
+				<source>Settings</source>
 			</trans-unit>
 			<trans-unit id="Data of a person" resname="Data of a person">
 				<source>Data of a person</source>
@@ -561,8 +561,8 @@
 			<trans-unit id="Qwissit: set not found. It was deleted or is not in a folder you can reach." resname="Qwissit: set not found. It was deleted or is not in a folder you can reach.">
 				<source>Qwissit: set not found. It was deleted or is not in a folder you can reach.</source>
 			</trans-unit>
-			<trans-unit id="Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences)." resname="Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences).">
-				<source>Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences).</source>
+			<trans-unit id="Qwissit: this site is not connected yet (backend module Qwissit › Settings)." resname="Qwissit: this site is not connected yet (backend module Qwissit › Settings).">
+				<source>Qwissit: this site is not connected yet (backend module Qwissit › Settings).</source>
 			</trans-unit>
 			<trans-unit id="Qwissit: this set or course is not available." resname="Qwissit: this set or course is not available.">
 				<source>Qwissit: this set or course is not available.</source>
