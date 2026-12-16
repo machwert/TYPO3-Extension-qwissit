@@ -120,8 +120,8 @@
 				<target state="translated">Color de acento: botones «Empezar ronda» y «Nueva ronda», pestaña activa, círculo de un curso aprobado</target>
 			</trans-unit>
 			<trans-unit id="conf.mainColor" resname="conf.mainColor">
-				<source>Main colour: circles of the courses (empty = the accent colour, darker)</source>
-				<target state="translated">Color principal: círculos de los cursos (vacío = el color de acento, más oscuro)</target>
+				<source>Main colour: circles of the courses (empty = the colour of the set)</source>
+				<target state="translated">Color principal: círculos de los cursos (vacío = el color del conjunto)</target>
 			</trans-unit>
 			<trans-unit id="conf.tileColor" resname="conf.tileColor">
 				<source>Tile colour of my own instead of the colour of each set (empty = colour of each set)</source>

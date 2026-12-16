@@ -120,8 +120,8 @@
 				<target state="translated">Couleur d’accent : boutons « Commencer la manche » et « Nouvelle manche », onglet actif, cercle d’un cours réussi</target>
 			</trans-unit>
 			<trans-unit id="conf.mainColor" resname="conf.mainColor">
-				<source>Main colour: circles of the courses (empty = the accent colour, darker)</source>
-				<target state="translated">Couleur principale : cercles des cours (vide = la couleur d’accent, plus foncée)</target>
+				<source>Main colour: circles of the courses (empty = the colour of the set)</source>
+				<target state="translated">Couleur principale : cercles des cours (vide = la couleur de la série)</target>
 			</trans-unit>
 			<trans-unit id="conf.tileColor" resname="conf.tileColor">
 				<source>Tile colour of my own instead of the colour of each set (empty = colour of each set)</source>

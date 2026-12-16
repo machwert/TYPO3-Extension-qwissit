@@ -183,7 +183,7 @@ final class Renderer
     /**
      * The two colours of the extension configuration (accent: start buttons, active tab, passed circle; main: the
      * circles of the courses), with a readable text colour on each. Empty while none is chosen (the main colour is
-     * then a darker tone of the accent colour, qwissit.css). The chosen level takes the tile colour (Block).
+     * then the colour of the set, --qw-set on the element, qwissit.css). The chosen level takes the tile colour (Block).
      */
     public static function colorCss(): string
     {
