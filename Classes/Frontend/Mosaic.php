@@ -59,12 +59,24 @@ final class Mosaic
     }
 
     /**
-     * Colour of a set, checked.
+     * Colour of the tiles of a set: the tile colour of the extension configuration if the site chose one, else the
+     * set's.
      *
      * @param array|null $set Set.
      * @return string #RRGGBB
      */
     public static function color( $set ) {
+        $tiles = Renderer::chosenColor( 'tileColor' );
+        return '' !== $tiles ? $tiles : self::set_color( $set );
+    }
+
+    /**
+     * Colour of a set, checked.
+     *
+     * @param array|null $set Set.
+     * @return string #RRGGBB
+     */
+    public static function set_color( $set ) {
         $color = (string) ( $set['color'] ?? '' );
         return preg_match( '/^#[0-9A-Fa-f]{6}$/', $color ) ? $color : self::DEFAULT_COLOR;
     }

@@ -146,7 +146,7 @@ final class Block
             return self::renderSet($env, $settings);
         }
         if ($settings['source'] !== 'local' && !$env->client->isConnected()) {
-            return $hint(T::__('Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences).'));
+            return $hint(T::__('Qwissit: this site is not connected yet (backend module Qwissit › Settings).'));
         }
         if (!$settings['set']) {
             return $hint(T::__('Qwissit: choose a set in the content element.'));
@@ -191,7 +191,10 @@ final class Block
                 }
             } else {
                 if ($tab === 'practise' && $state === 'full') {
-                    $html .= '<div class="qw-levels" role="group" aria-label="' . self::e(T::__('Levels')) . '">';
+                    // The chosen level in the colour of the set's tiles, as the mosaic beside it.
+                    $tone = Mosaic::color($set);
+                    $html .= '<div class="qw-levels" role="group" aria-label="' . self::e(T::__('Levels')) . '" style="'
+                        . self::e('--qw-level:' . $tone . ';--qw-on-level:' . (Renderer::luminance(strtolower($tone)) > 0.45 ? '#1a1f36' : '#fff')) . '">';
                     foreach (array_keys(self::levels($course)) as $j => $level) {
                         $html .= '<button type="button" data-qw-level="' . self::e($level) . '" aria-pressed="' . ($j === 0 ? 'true' : 'false') . '">' . self::e(self::levelName($level)) . '</button>';
                     }
@@ -232,13 +235,14 @@ final class Block
         return preg_match('/^#[0-9a-f]{6}$/', $color) ? $color : '';
     }
 
+    /**
+     * Attributes of the root of an element for its background.
+     */
     private static function backgroundAttrs(Env $env): string
     {
         $bg = self::background($env);
-        if ($bg === 'transparent') {
-            return ' data-qw-bg="transparent"';
-        }
-        return $bg === '' ? '' : ' style="' . self::e('--qw-bg:' . $bg) . '"';
+        $style = $bg !== '' && $bg !== 'transparent' ? '--qw-bg:' . $bg . ';' : '';
+        return ($bg === 'transparent' ? ' data-qw-bg="transparent"' : '') . ($style !== '' ? ' style="' . self::e($style) . '"' : '');
     }
 
     /** The small link to qwissit.com below an element: only if an administrator switched it on. */
@@ -260,7 +264,7 @@ final class Block
         $editor = self::editor($env, $settings);
         $hint = static fn(string $text): string => $editor ? '<div class="qw-block qw-hint"><p>' . self::e($text) . '</p></div>' : '';
         if ($settings['source'] !== 'local' && !$env->client->isConnected()) {
-            return $hint(T::__('Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences).'));
+            return $hint(T::__('Qwissit: this site is not connected yet (backend module Qwissit › Settings).'));
         }
         if (!$settings['set']) {
             return $hint(T::__('Qwissit: choose a set in the content element.'));
@@ -478,9 +482,9 @@ final class Block
         $text = $state === 'trial'
             ? T::f('%s runs as a trial – one round of 12 free questions per course and the beginning of the learning page. A licence adds the levels Easy, Medium and Hard, the whole learning page and the exam.', $set['name'])
             : T::f('%s needs a licence. Visitors do not see this content element until then.', $set['name']);
-        $module = Links::module(['action' => 'connection', 'site' => $env->site->getIdentifier()]);
+        $module = Links::fromFrontend(['action' => 'connection', 'site' => $env->site->getIdentifier()]);
         return '<div class="qw-note qw-note-admin"><b>' . self::e(T::__('Only visible to administrators:')) . '</b> ' . self::e($text . $from)
-            . '<div class="qw-row"><a class="qw-go" href="' . self::e(Links::module(['action' => 'buy', 'site' => $env->site->getIdentifier(), 'set' => (int)$set['id']])) . '" target="_blank" rel="noopener">' . self::e(T::__('Get a licence')) . '</a>'
+            . '<div class="qw-row"><a class="qw-go" href="' . self::e(Links::fromFrontend(['action' => 'buy', 'site' => $env->site->getIdentifier(), 'set' => (int)$set['id']])) . '" target="_blank" rel="noopener">' . self::e(T::__('Get a licence')) . '</a>'
             . '<a class="qw-ghost" href="' . self::e($module . '#qwissit-key') . '" target="_blank" rel="noopener">' . self::e(T::__('Enter a licence key')) . '</a></div></div>';
     }
 }

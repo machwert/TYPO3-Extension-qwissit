@@ -2,6 +2,23 @@
 
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3 11.5 (2.1.0 = 1.1.0).
 
+## 2.2.0 / 1.2.0 – 16 December 2026
+
+Same look on TYPO3, WordPress and Moodle, and the corrections of the WordPress plugin review.
+
+- Security: the proxy passes only the known fields of a round's call on (session, question, answers, pause,
+  report), each sanitized; anything else in the request is dropped. Also for rounds of own sets.
+- Colours: main colour empty by default (= the accent colour 50 % darker; the old default #2a3352 counts as empty),
+  new setting "tileColor" (empty = the colour of each set). The chosen level shows the tile colour of the set, the
+  full-screen button is light with a grey border, calm hover for levels and "Watch the animation again"; the × and
+  the language chips keep their colours on sites whose theme colours every button.
+- On a phone the element reaches from edge to edge; mosaic preview 320 px, aligned at the top; the same space
+  between levels and preview or running mosaic.
+- Player: the current tile in the accent colour, side by side from 680 px of its own width, less space at the top.
+  The embedded learning page lines up with the tabs.
+- Module: the tab "Connection and licences" is now "Settings". Links from the frontend and the way back from PayPal
+  open the module without a route token (no more login page without target).
+
 ## 2.1.0 / 1.1.0 – 15 December 2026
 
 Own sets: quizzes that run on this website without Qwissit.

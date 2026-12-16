@@ -31,7 +31,7 @@ the cookie `qwissit_guest` with a random value (one year, `HttpOnly`,
 `SameSite=Lax`) so that their progress stays.
 
 Terms and privacy policy of Qwissit are linked in the module
-:guilabel:`Content > Qwissit > Connection and licences`.
+:guilabel:`Content > Qwissit > Settings`.
 
 ..  _privacy-person:
 

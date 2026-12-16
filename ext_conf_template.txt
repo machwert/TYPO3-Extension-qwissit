@@ -2,4 +2,7 @@
 accentColor = #e8b04b
 
 # cat=colours/20; type=color; label=LLL:EXT:qwissit/Resources/Private/Language/locallang_be.xlf:conf.mainColor
-mainColor = #2a3352
+mainColor =
+
+# cat=colours/30; type=color; label=LLL:EXT:qwissit/Resources/Private/Language/locallang_be.xlf:conf.tileColor
+tileColor =

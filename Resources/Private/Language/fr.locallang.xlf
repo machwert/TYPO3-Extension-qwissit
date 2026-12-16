@@ -71,9 +71,9 @@
 				<source>Own sets</source>
 				<target state="translated">Séries personnelles</target>
 			</trans-unit>
-			<trans-unit id="Connection and licences" resname="Connection and licences">
-				<source>Connection and licences</source>
-				<target state="translated">Connexion et licences</target>
+			<trans-unit id="Settings" resname="Settings">
+				<source>Settings</source>
+				<target state="translated">Réglages</target>
 			</trans-unit>
 			<trans-unit id="Data of a person" resname="Data of a person">
 				<source>Data of a person</source>
@@ -747,9 +747,9 @@
 				<source>Qwissit: set not found. It was deleted or is not in a folder you can reach.</source>
 				<target state="translated">Qwissit : série introuvable. Elle a été supprimée ou se trouve dans un dossier auquel tu n’as pas accès.</target>
 			</trans-unit>
-			<trans-unit id="Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences)." resname="Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences).">
-				<source>Qwissit: this site is not connected yet (backend module Qwissit › Connection and licences).</source>
-				<target state="translated">Qwissit : ce site n’est pas encore connecté (module backend Qwissit › Connexion et licences).</target>
+			<trans-unit id="Qwissit: this site is not connected yet (backend module Qwissit › Settings)." resname="Qwissit: this site is not connected yet (backend module Qwissit › Settings).">
+				<source>Qwissit: this site is not connected yet (backend module Qwissit › Settings).</source>
+				<target state="translated">Qwissit : ce site n’est pas encore connecté (module backend Qwissit › Réglages).</target>
 			</trans-unit>
 			<trans-unit id="Qwissit: this set or course is not available." resname="Qwissit: this set or course is not available.">
 				<source>Qwissit: this set or course is not available.</source>

@@ -10,7 +10,7 @@ four areas:
 
 *   :guilabel:`Results` and :guilabel:`Own sets` – for editors, limited
     to the pages and folders they may access,
-*   :guilabel:`Connection and licences` (with the display settings) and
+*   :guilabel:`Settings` (connection, licences and display) and
     :guilabel:`Data of a person` – for administrators only.
 
 Every site of the TYPO3 instance (module :guilabel:`Site Management`) is
@@ -24,15 +24,15 @@ Connect a site with Qwissit
 
 Needed for Qwissit sets only.
 
-#.  Open :guilabel:`Content > Qwissit > Connection and licences`.
+#.  Open :guilabel:`Content > Qwissit > Settings`.
 #.  Read the licence terms and the privacy policy (linked in the module).
 #.  Click :guilabel:`Connect with Qwissit`.
 
 ..  figure:: /Images/BackendModuleConnection.png
-    :alt: Backend module Qwissit, area Connection and licences: connected site, list of licences, field for a licence key
+    :alt: Backend module Qwissit, area Settings: connected site, list of licences, field for a licence key
     :class: with-shadow
 
-    The area :guilabel:`Connection and licences` of a connected site: a set with a running trial and a field for a licence key.
+    The area :guilabel:`Settings` of a connected site: a set with a running trial and a field for a licence key.
 
 The site gets a key of its own; all later calls of your server to
 Qwissit are signed with it. :guilabel:`Check connection` tests the
@@ -101,7 +101,7 @@ working.
 Display
 =======
 
-In :guilabel:`Content > Qwissit > Connection and licences`, per site:
+In :guilabel:`Content > Qwissit > Settings`, per site:
 
 Background
     White, transparent (the background of the page shows through) or a
@@ -137,9 +137,18 @@ Extension configuration
 ..  confval:: mainColor
     :name: ext-mainColor
     :type: color
-    :default: #2a3352
+    :default: (empty)
 
-    Button "Full screen", the chosen level, the circles of the courses.
+    The circles of the courses. Empty: the accent colour, 50 % darker
+    (the old default #2a3352 counts as empty).
+
+..  confval:: tileColor
+    :name: ext-tileColor
+    :type: color
+    :default: (empty)
+
+    The tiles of the mosaics and the board of the player. Empty: the
+    colour of each set. The chosen level is shown in this colour.
 
 The text colour on these colours (dark or white) is chosen by the
 extension. With the default values no extra CSS is written into the
@@ -150,7 +159,7 @@ page.
 Your set is not there?
 ======================
 
-In :guilabel:`Connection and licences` administrators can suggest a set
+In :guilabel:`Settings` administrators can suggest a set
 to Qwissit – for an exam, a subject or a curriculum. New sets are usually
 ready within three working days and then appear in the choice of the
 content element. The text, the language and, only if given, an e-mail

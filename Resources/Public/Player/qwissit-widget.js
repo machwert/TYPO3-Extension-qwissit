@@ -320,7 +320,7 @@
     '.mosaic{flex:0 0 auto;width:112px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:5px;background:var(--qw-mosaic);border-radius:9px;transition:width .5s ease}',
     '.tile{aspect-ratio:4/3;border-radius:3px;background:var(--qw-tile);position:relative}',
     '.tile::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--qw-accent);opacity:.75}',
-    '.tile.is-current{box-shadow:0 0 0 2px var(--qw-text)}',
+    '.tile.is-current{box-shadow:0 0 0 2px var(--qw-accent)}',
     '.tile.is-correct{background:var(--qw-ok)}',
     '.tile.is-wrong{background:var(--qw-bad)}',
     '.tile.is-correct::after,.tile.is-wrong::after{display:none}',
@@ -388,6 +388,8 @@
     '.qw.is-lms{max-width:760px}',
     '.qw.is-lms.is-exam{max-width:none}',
     '.qw.is-lms.is-flat{border:0;border-radius:0}',
+    // WordPress and TYPO3 (no badge) pad their element themselves: no padding at the sides, the text lines up with it
+    '.qw.is-lms.is-flat.no-badge{padding-left:0;padding-right:0;padding-top:6px}',
     '.qw.is-lms.is-review{padding-left:0;padding-right:0;margin-left:0}',
     '.qw.is-review .bd{margin-left:0}',
     // shown again in the platform's dialog: only the picture and its finale (the dialog plays it, closes it)
@@ -410,10 +412,10 @@
     '.qw.is-lms .q{font-size:22px;line-height:1.3;margin-bottom:8px}',
     '@media (max-width:420px){.qw.is-lms .q{font-size:20px}}',
     '.qw.is-lms .qimg{max-width:min(400px,100%)}',
-    '.qw.is-lms .mosaic{width:136px;gap:2px;padding:4px}',
+    '.qw.is-lms .mosaic{width:136px;gap:2px;padding:4px;background:var(--qw-mini,var(--qw-mosaic))}',
     '.qw.is-lms .tile::after{width:3px;height:3px;margin:-1.5px 0 0 -1.5px}',
-    '.tile.is-known{background:color-mix(in srgb,var(--qw-ok) 38%,var(--qw-tile))}',
-    '.tile.is-answered{background:color-mix(in srgb,var(--qw-accent) 70%,var(--qw-tile))}',
+    '.tile.is-known{background:var(--qw-done,color-mix(in srgb,var(--qw-ok) 38%,var(--qw-tile)))}',
+    '.tile.is-answered{background:var(--qw-done,color-mix(in srgb,var(--qw-accent) 70%,var(--qw-tile)))}',
     '.tile.is-known::after,.tile.is-answered::after{display:none}',
     '.timer{margin:0 0 8px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--qw-text)}',
     '.qimg{display:block;max-width:100%;height:auto;margin:8px 0;border-radius:10px;background:#fff}',
@@ -527,7 +529,7 @@
     '.bd .cover{position:absolute;left:0;top:0;display:block}',
     '.bd .ab{position:absolute;will-change:transform,opacity}',
     '.bd .ab .face{display:block}',
-    '.bd .tface{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;box-shadow:0 0 0 2.5px #E8B04B,0 5px 10px rgba(0,0,0,.45)}',
+    '.bd .tface{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;box-shadow:0 0 0 2.5px var(--qw-accent,#E8B04B),0 5px 10px rgba(0,0,0,.45)}',
     '.bd .mini{box-sizing:border-box;display:flex;flex-direction:column;gap:6%;padding:9%;background:#FFF8EC;color:#22305A;text-align:left}',
     '.bd .mini b{font-weight:700;line-height:1}',
     '.bd .mini span{flex:none;font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}',
@@ -602,6 +604,17 @@
 
   function color(value, fallback) {
     return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value || '') ? value : fallback;
+  }
+
+  /** A #RRGGBB colour lightened towards white by the share t (0..1) */
+  function tint(hex, t) {
+    var n = parseInt(hex.slice(1), 16), out = '#';
+    [16, 8, 0].forEach(function (s) {
+      var v = (n >> s) & 255;
+      v = Math.round(v + (255 - v) * t);
+      out += (v < 16 ? '0' : '') + v.toString(16);
+    });
+    return out;
   }
 
   /** A #RRGGBB colour darkened towards black by the share t (0..1) */
@@ -739,7 +752,14 @@
     // between the tiles darker still (no gaps that show the page)
     var setColor = d.mode === 'lms' && /^#[0-9a-f]{6}$/i.test(d.color || '') ? d.color : '';
     this.tones = setColor ? [setColor, shade(setColor, .2)] : null;
-    if (setColor) box.style.setProperty('--qw-mosaic', shade(setColor, .5));
+    if (setColor) {
+      box.style.setProperty('--qw-mosaic', shade(setColor, .5));
+      // the small mosaic of a level or exam: open tiles in a very light tone of the colour of the set, answered ones
+      // in the colour itself, the frame in between (the joints of the board made orange look brown there)
+      box.style.setProperty('--qw-tile', tint(setColor, .85));
+      box.style.setProperty('--qw-done', setColor);
+      box.style.setProperty('--qw-mini', tint(setColor, .55));
+    }
     // Optional: answers in their own colour (e.g. lighter than bg); the inline value beats the .qw rule
     if (color(d.surface, '')) box.style.setProperty('--qw-surface', d.surface);
     // Optional: text colour of the answers only (letters and code follow it), default: text
@@ -2233,7 +2253,8 @@
       var cls = 'tile';
       if (solved[id]) cls += data.mode === 'exam' ? ' is-answered' : ' is-correct';
       else if (wrong[id]) cls += ' is-wrong';
-      else if (known[id]) cls += ' is-known';
+      // known from an earlier round: only a level shows it, an exam starts blank every time
+      else if (known[id] && data.mode !== 'exam') cls += ' is-known';
       if (id === current) cls += ' is-current';
       if (tile.className.indexOf('is-flipping') !== -1) cls += ' is-flipping';
       tile.className = cls;
@@ -2698,7 +2719,7 @@
 
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   /** From this inner width of the widget the mosaic stands beside the question */
-  var SIDE_FROM = 800;
+  var SIDE_FROM = 680;
   var PAPER = '#FFF8EC', INK = '#22305A', GOLD = '#E8B04B', APRICOT = '#E2683C', TONES = ['#34477C', '#2B3A6A'];
   var QUOTE_ALPHA = 0.3;
   var SCROLL_DELAY = 700;
@@ -3375,8 +3396,9 @@
     var back = box('', p.x, p.y, t, t);
     if (ok) {
       back.style.borderRadius = '4px';
-      back.style.border = '2px solid ' + GOLD;
-      back.style.background = 'rgba(232,176,75,.28)';
+      // the accent colour of the platform (the gold of Qwissit by default)
+      back.style.border = '2px solid var(--qw-accent, ' + GOLD + ')';
+      back.style.background = 'color-mix(in srgb, var(--qw-accent, ' + GOLD + ') 28%, transparent)';
     } else {
       back.appendChild(this.face('wrong', i));
     }
@@ -3387,7 +3409,7 @@
         sparks.push({ dx: Math.cos(a) * d, dy: Math.sin(a) * d });
         var dot = box('', p.x + t / 2 - size / 2, p.y + t / 2 - size / 2, size, size);
         dot.style.borderRadius = '50%';
-        dot.style.background = GOLD;
+        dot.style.background = 'var(--qw-accent, ' + GOLD + ')';
         dots.push(dot);
       }
       wrap.appendChild(shadow);
