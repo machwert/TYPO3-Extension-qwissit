@@ -120,8 +120,8 @@
 				<target state="translated">Akzentfarbe: Knöpfe „Runde starten“ und „Neue Runde“, aktiver Reiter, Kreis eines bestandenen Kurses</target>
 			</trans-unit>
 			<trans-unit id="conf.mainColor" resname="conf.mainColor">
-				<source>Main colour: circles of the courses (empty = the accent colour, darker)</source>
-				<target state="translated">Hauptfarbe: Kreise der Kurse (leer = die Akzentfarbe, dunkler)</target>
+				<source>Main colour: circles of the courses (empty = the colour of the set)</source>
+				<target state="translated">Hauptfarbe: Kreise der Kurse (leer = die Farbe des Sets)</target>
 			</trans-unit>
 			<trans-unit id="conf.tileColor" resname="conf.tileColor">
 				<source>Tile colour of my own instead of the colour of each set (empty = colour of each set)</source>

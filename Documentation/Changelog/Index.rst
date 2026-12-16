@@ -7,6 +7,15 @@ Changelog
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3
 11.5 (2.1.0 = 1.1.0).
 
+2.2.1 / 1.2.1
+=============
+
+Released on 16 December 2026.
+
+*   Colours: the main colour (circles of the courses, chosen level) is
+    empty by default the colour of the set of the element, no longer a
+    darker tone of the accent colour.
+
 2.2.0 / 1.2.0
 =============
 

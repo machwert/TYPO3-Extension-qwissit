@@ -166,7 +166,7 @@ final class Block
         $config = ['post' => (int)$settings['page'], 'uid' => (string)$settings['uid'], 'rest' => $env->restBase(), 'close' => T::__('Close')];
         $labels = ['learn' => T::__('Learning page'), 'practise' => T::__('Practise'), 'exam' => T::__('Exam')];
         $id = 'qw-' . $settings['uid'];
-        $html = '<div class="qw-block' . ($embedded ? ' qw-embedded' : '') . '" id="' . self::e($id) . '"' . ($embedded ? '' : self::backgroundAttrs($env))
+        $html = '<div class="qw-block' . ($embedded ? ' qw-embedded' : '') . '" id="' . self::e($id) . '"' . ($embedded ? '' : self::backgroundAttrs($env, $set))
             . ' data-qwissit="' . self::e((string)json_encode($config, JSON_UNESCAPED_SLASHES)) . '">';
         $html .= self::head($set, $course, $settings, !$embedded);
         $first = self::firstTab($settings, $tabs);
@@ -236,12 +236,17 @@ final class Block
     }
 
     /**
-     * Attributes of the root of an element for its background.
+     * Attributes of the root of an element: its background, and the colour of its set (--qw-set), which the circles of
+     * the courses take unless the site chose a main colour.
      */
-    private static function backgroundAttrs(Env $env): string
+    private static function backgroundAttrs(Env $env, ?array $set = null): string
     {
         $bg = self::background($env);
         $style = $bg !== '' && $bg !== 'transparent' ? '--qw-bg:' . $bg . ';' : '';
+        if ($set) {
+            $color = strtolower(Mosaic::color($set));
+            $style .= '--qw-set:' . $color . ';--qw-on-set:' . (Renderer::luminance($color) > 0.45 ? '#1a1f36' : '#fff') . ';';
+        }
         return ($bg === 'transparent' ? ' data-qw-bg="transparent"' : '') . ($style !== '' ? ' style="' . self::e($style) . '"' : '');
     }
 
@@ -295,7 +300,7 @@ final class Block
                 'sum' => T::__('%1$d of %2$d courses passed in all levels'),
             ],
         ];
-        $html = '<div class="qw-block qw-set" id="' . self::e('qwissit-' . $settings['uid']) . '"' . self::backgroundAttrs($env)
+        $html = '<div class="qw-block qw-set" id="' . self::e('qwissit-' . $settings['uid']) . '"' . self::backgroundAttrs($env, $set)
             . ' data-qwissit-set="' . self::e((string)json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '">';
         $html .= '<div class="qw-set-list">' . self::setHead($set, true) . '<div class="qw-body">';
         $html .= '<p class="qw-sum">' . self::e(($state === 'trial'

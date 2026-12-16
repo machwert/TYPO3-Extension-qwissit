@@ -7,13 +7,11 @@
 	--qw-muted: #495057;
 	--qw-line: #dee2e6;
 	--qw-accent: #e8b04b;
-	/* main colour (full screen, chosen level, circles of the courses): a darker tone of the accent colour unless the
-	   site chose one */
-	--qw-mosaic: #2a3352;
-	--qw-mosaic: color-mix(in srgb, var(--qw-accent) 50%, #000);
-	--qw-on-mosaic: #fff;
-	--qw-tile: #34477c;
-	--qw-tile: color-mix(in srgb, var(--qw-accent) 50%, #000);
+	/* main colour (circles of the courses, chosen level): the colour of the element's set (--qw-set on the element)
+	   unless the site chose one */
+	--qw-mosaic: var(--qw-set, #2a3352);
+	--qw-on-mosaic: var(--qw-on-set, #fff);
+	--qw-tile: var(--qw-set, #34477c);
 	--qw-soft: #f4f5f9;
 }
 .qw-block {

@@ -139,7 +139,7 @@ Extension configuration
     :type: color
     :default: (empty)
 
-    The circles of the courses. Empty: the accent colour, 50 % darker
+    The circles of the courses. Empty: the colour of the set of the element
     (the old default #2a3352 counts as empty).
 
 ..  confval:: tileColor
