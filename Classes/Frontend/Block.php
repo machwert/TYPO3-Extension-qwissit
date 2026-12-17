@@ -474,12 +474,9 @@ final class Block
         return Mosaic::render($tiles, Mosaic::pattern($set, $course ? (int)$course['id'] : 0), Mosaic::color($set), $progress);
     }
 
-    /** Note for administrators on a set without a licence, with the way to the licence in the backend. */
-    public static function licenceNote(Env $env, array $set, string $state): string
+    /** What a trial or a set without a licence means, with the price from (also in the element form). */
+    public static function licenceText(array $set, string $state): string
     {
-        if (!$env->isAdmin()) {
-            return '';
-        }
         $price = (int)($set['license']['price_from'] ?? 0);
         $one = (int)($set['license']['months'] ?? 0) === 1 && ($set['license']['currency'] ?? '') === 'EUR';
         $amount = $price % 100 === 0 ? number_format($price / 100, 0, ',', '.') : number_format($price / 100, 2, ',', '.');
@@ -487,8 +484,17 @@ final class Block
         $text = $state === 'trial'
             ? T::f('%s runs as a trial – one round of 12 free questions per course and the beginning of the learning page. A licence adds the levels Easy, Medium and Hard, the whole learning page and the exam.', $set['name'])
             : T::f('%s needs a licence. Visitors do not see this content element until then.', $set['name']);
+        return $text . $from;
+    }
+
+    /** Note for administrators on a set without a licence, with the way to the licence in the backend. */
+    public static function licenceNote(Env $env, array $set, string $state): string
+    {
+        if (!$env->isAdmin()) {
+            return '';
+        }
         $module = Links::fromFrontend(['action' => 'connection', 'site' => $env->site->getIdentifier()]);
-        return '<div class="qw-note qw-note-admin"><b>' . self::e(T::__('Only visible to administrators:')) . '</b> ' . self::e($text . $from)
+        return '<div class="qw-note qw-note-admin"><b>' . self::e(T::__('Only visible to administrators:')) . '</b> ' . self::e(self::licenceText($set, $state))
             . '<div class="qw-row"><a class="qw-go" href="' . self::e(Links::fromFrontend(['action' => 'buy', 'site' => $env->site->getIdentifier(), 'set' => (int)$set['id']])) . '" target="_blank" rel="noopener">' . self::e(T::__('Get a licence')) . '</a>'
             . '<a class="qw-ghost" href="' . self::e($module . '#qwissit-key') . '" target="_blank" rel="noopener">' . self::e(T::__('Enter a licence key')) . '</a></div></div>';
     }

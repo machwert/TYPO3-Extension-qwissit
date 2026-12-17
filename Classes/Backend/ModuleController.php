@@ -68,17 +68,23 @@ final class ModuleController
         }
         switch ($action) {
             case 'sets':
-                return $this->page('sets', $this->ownSets()->page());
+                return $this->page('sets', $this->setsPage()->page());
             case 'import':
-                [$token, $error] = $this->ownSets()->upload();
-                return $error !== '' ? $this->back('sets', 'error', $error) : new RedirectResponse($this->url(['action' => 'sets', 'preview' => $token]) . '#qwissit-import');
+                [$token, $error] = $this->setsPage()->upload();
+                return $error !== '' ? $this->back('sets', 'error', $error, ['view' => 'import']) : new RedirectResponse($this->url(['action' => 'sets', 'view' => 'import', 'preview' => $token]));
             case 'importsave':
-                [$ok, $message] = $this->ownSets()->save();
-                return $this->back('sets', $ok ? 'success' : 'error', $message);
+                [$ok, $message] = $this->setsPage()->save();
+                return $this->back('sets', $ok ? 'success' : 'error', $message, $ok ? ['tab' => 'add'] : ['view' => 'import']);
             case 'setexport':
-                return $this->ownSets()->download((string)($request->getQueryParams()['as'] ?? 'json'));
+                return $this->setsPage()->download((string)($request->getQueryParams()['as'] ?? 'json'));
             case 'template':
-                return $this->ownSets()->download('template');
+                return $this->setsPage()->download('template');
+            case 'setcopy':
+            case 'setdelete':
+            case 'settranslate':
+            case 'pagecreate':
+            case 'pagetranslate':
+                return $this->setsAction($action);
             case 'checkout':
                 return $this->checkout($admin);
             case 'buy':
@@ -123,9 +129,55 @@ final class ModuleController
         return $this->handle($request->withQueryParams(['action' => 'checkout'] + $request->getQueryParams()));
     }
 
-    private function ownSets(): OwnSets
+    private function setsPage(): SetsPage
     {
-        return new OwnSets($this->request, fn(array $params): string => $this->url($params), fn(string $action, string $inner, string $class): string => $this->form($action, $inner, $class));
+        return new SetsPage($this->request, fn(array $params): string => $this->url($params), fn(string $action, string $inner, string $class, array $params = []): string => $this->form($action, $inner, $class, $params), $this->isAdmin());
+    }
+
+    /**
+     * A step of the area "Sets" (POST): copy, delete or translate an own set, put a set on a new page, translate a
+     * page with its Qwissit elements. Afterwards to the form, the page module or back to the area with a message.
+     */
+    private function setsAction(string $action): ResponseInterface
+    {
+        if ($this->request->getMethod() !== 'POST') {
+            return $this->forbidden();
+        }
+        $post = (array)$this->request->getParsedBody();
+        $tab = ($post['tab'] ?? '') === 'add' ? 'add' : 'use';
+        $site = $this->site();
+        $back = ['tab' => $tab] + ($site !== null && count($this->sites()) > 1 ? ['site' => $site->getIdentifier()] : []);
+        $set = (int)($post['set'] ?? 0);
+        $language = (int)($post['lang'] ?? 0);
+        switch ($action) {
+            case 'setcopy':
+                [$ok, $message] = SetsActions::copySet($set);
+                return $this->back('sets', $ok ? 'success' : 'error', $message, $ok ? ['tab' => 'add'] + $back : $back);
+            case 'setdelete':
+                [$ok, $message] = SetsActions::deleteSet($set);
+                return $this->back('sets', $ok ? 'success' : 'error', $message, $back);
+            case 'settranslate':
+                [$ok, $message, $uid] = SetsActions::translateSet($set, $language);
+                if (!$ok) {
+                    return $this->back('sets', 'error', $message, $back);
+                }
+                // the form of the translation; back to the area afterwards
+                return new RedirectResponse((string)GeneralUtility::makeInstance(UriBuilder::class)->buildUriFromRoute('record_edit', [
+                    'edit' => [\Makewert\Qwissit\Local\Sets::SET => [$uid => 'edit']],
+                    'returnUrl' => $this->url(['action' => 'sets'] + $back),
+                ]));
+            case 'pagecreate':
+                if ($site === null) {
+                    return $this->back('sets', 'error', T::__('Not found.'), $back);
+                }
+                [$ok, $message, $uid] = SetsActions::createPage($site, (string)($post['set'] ?? ''), (string)($post['title'] ?? ''), (int)($post['parent'] ?? 0));
+                return $ok ? new RedirectResponse(SetsPage::pageModuleUrl($uid)) : $this->back('sets', 'error', $message, $back);
+            case 'pagetranslate':
+                $pid = (int)($post['page'] ?? 0);
+                [$ok, $message] = SetsActions::translatePage($pid, $language);
+                return $ok ? new RedirectResponse(SetsPage::pageModuleUrl($pid, $language)) : $this->back('sets', 'error', $message, $back);
+        }
+        return $this->forbidden();
     }
 
     private function isAdmin(): bool
@@ -209,7 +261,7 @@ final class ModuleController
         $notice = $GLOBALS['BE_USER']->getSessionData('qwissit_notice');
         $GLOBALS['BE_USER']->setAndSaveSessionData('qwissit_notice', null);
         $html = '<div class="qw-be"><h1>' . $this->e(T::__('Qwissit')) . '</h1><nav class="qw-nav">';
-        $tabs = ['results' => T::__('Results'), 'sets' => T::__('Own sets')];
+        $tabs = ['results' => T::__('Results'), 'sets' => T::__('Sets')];
         if ($this->isAdmin()) {
             $tabs['connection'] = T::__('Settings');
             $tabs['person'] = T::__('Data of a person');
@@ -589,21 +641,7 @@ final class ModuleController
     /** Sets used in Qwissit elements of the pages of a site. */
     private function usedSets(Site $site): array
     {
-        $sets = [];
-        foreach (Db::rows('tt_content', "SELECT uid, pid, CType, pi_flexform, sys_language_uid, l18n_parent FROM tt_content WHERE CType = 'qwissit_quiz' AND deleted = 0") as $row) {
-            try {
-                if (GeneralUtility::makeInstance(SiteFinder::class)->getSiteByPageId((int)$row['pid'])->getIdentifier() !== $site->getIdentifier()) {
-                    continue;
-                }
-            } catch (\Throwable $e) {
-                continue;
-            }
-            $settings = Settings::fromRow($row);
-            if ($settings && $settings['source'] === 'qwissit' && $settings['set']) {
-                $sets[$settings['set']] = $settings['set'];
-            }
-        }
-        return array_values($sets);
+        return \Makewert\Qwissit\Content\Usage::setIds(\Makewert\Qwissit\Content\Usage::all(), 'qwissit', $site->getIdentifier());
     }
 
     private function licences(Client $client, Site $site): string

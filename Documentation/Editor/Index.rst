@@ -72,7 +72,7 @@ Tab "Tabs and rounds"
 ---------------------
 
 ..  figure:: /Images/BackendElementTabs.png
-    :alt: Form of the content element, sub-tab Tabs and rounds: check boxes Learning page, Practise, Exam, tab shown first, order of the tabs
+    :alt: Form of the content element, sub-tab Tabs and rounds: check boxes Learning page, Practise, Exam, order of the tabs, tab shown first
     :class: with-shadow
 
     Tabs and rounds.
@@ -80,7 +80,7 @@ Tab "Tabs and rounds"
 ..  confval:: Learning page / Practise / Exam
     :name: quiz-tabs
     :type: boolean
-    :default: all on
+    :default: Practise and Exam on, Learning page off
 
     Which tabs the element shows. The learning page needs a set or
     course that has one.
@@ -219,6 +219,9 @@ Results
 results. Choose one under :guilabel:`Content`: one row per person with
 the best result per level. With a pass mark, passed results are green.
 :guilabel:`Download CSV` exports the list.
+
+Which sets stand on which pages, in which languages, and how to put
+another set on a new page: :ref:`sets`.
 
 ..  figure:: /Images/BackendModuleResults.png
     :alt: Area Results: content element Extbase, table with person, Easy, Medium, Hard, Exam, Trial, rounds and last date

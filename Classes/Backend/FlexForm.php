@@ -16,16 +16,20 @@ final class FlexForm
     {
         $sheets = [
             'sDEF' => ['flex.sheet.content', [
-                'set' => self::select($major, 'flex.set', [], \Makewert\Qwissit\Backend\ItemsProc::class . '->sets', true),
+                'set' => self::select($major, 'flex.set', [], \Makewert\Qwissit\Backend\ItemsProc::class . '->sets', true, '', '', true,
+                    // Search field above the choice, the way to a licence below it (Backend/Form/SetSearch, SetLicence).
+                    // (a field information may not hold an input field: the script moves the search above the choice).
+                    '<fieldWizard><qwissitSetSearch><renderType>qwissitSetSearch</renderType></qwissitSetSearch>'
+                    . '<qwissitSetLicence><renderType>qwissitSetLicence</renderType></qwissitSetLicence></fieldWizard>'),
                 'scope' => self::select($major, 'flex.scope', [['flex.scope.course', 'course'], ['flex.scope.set', 'set'], ['flex.scope.exam', 'exam']], '', true, 'course'),
                 'course' => self::select($major, 'flex.course', [], \Makewert\Qwissit\Backend\ItemsProc::class . '->courses', false, '', 'FIELD:scope:=:course'),
                 'setExam' => self::check('flex.setExam', true, 'FIELD:scope:=:set'),
             ]],
             'sTabs' => ['flex.sheet.tabs', [
-                'learn' => self::check('flex.learn', true),
+                // A new element starts without the learning page (the editor switches it on).
+                'learn' => self::check('flex.learn', false),
                 'practise' => self::check('flex.practise', true),
                 'exam' => self::check('flex.exam', true),
-                'firstTab' => self::select($major, 'flex.firstTab', [['flex.firstTab.auto', ''], ['flex.learn', 'learn'], ['flex.practise', 'practise'], ['flex.exam', 'exam']], '', false, ''),
                 'tabOrder' => self::select($major, 'flex.tabOrder', [
                     // Short values: FormEngine splits a value of a select at commas.
                     ['flex.tabOrder.lpe', 'lpe'],
@@ -33,6 +37,7 @@ final class FlexForm
                     ['flex.tabOrder.pel', 'pel'],
                     ['flex.tabOrder.elp', 'elp'],
                 ], '', false, 'lpe'),
+                'firstTab' => self::select($major, 'flex.firstTab', [['flex.firstTab.auto', ''], ['flex.learn', 'learn'], ['flex.practise', 'practise'], ['flex.exam', 'exam']], '', false, ''),
                 'questions' => self::select($major, 'flex.questions', [['6', '6'], ['12', '12'], ['20', '20']], '', false, '20', '', false),
                 'examQuestions' => self::select($major, 'flex.examQuestions', [['12', '12'], ['20', '20'], ['30', '30']], '', false, '30', '', false),
                 'timeLimit' => self::number($major, 'flex.timeLimit', 0, 0, 600),
@@ -54,6 +59,29 @@ final class FlexForm
         return $xml . '</sheets></T3DataStructure>';
     }
 
+    /**
+     * The default values of all fields as the DataHandler takes a FlexForm: data → sheet → lDEF → field → vDEF.
+     * A new element made by the module (Put on a new page) starts with them, as one made in the form would.
+     */
+    public static function defaults(int $major): array
+    {
+        $out = ['data' => []];
+        $xml = simplexml_load_string(self::xml($major));
+        if ($xml === false) {
+            return $out;
+        }
+        foreach ($xml->sheets->children() as $sheet) {
+            $fields = [];
+            foreach ($sheet->ROOT->el->children() as $field) {
+                // XPath instead of ->config: the extension scanner takes that property for the removed TSFE
+                $default = $field->xpath('config/default');
+                $fields[$field->getName()] = ['vDEF' => is_array($default) && $default !== [] ? (string)$default[0] : ''];
+            }
+            $out['data'][$sheet->getName()] = ['lDEF' => $fields];
+        }
+        return $out;
+    }
+
     private static function e(string $text): string
     {
         return htmlspecialchars($text, ENT_XML1 | ENT_QUOTES);
@@ -69,7 +97,7 @@ final class FlexForm
         return '<label>' . self::label($label) . '</label>' . ($condition !== '' ? '<displayCond>' . self::e($condition) . '</displayCond>' : '') . '<config>' . $config . '</config>';
     }
 
-    private static function select(int $major, string $label, array $items, string $proc, bool $reload, string $default = '', string $condition = '', bool $translate = true): string
+    private static function select(int $major, string $label, array $items, string $proc, bool $reload, string $default = '', string $condition = '', bool $translate = true, string $extra = ''): string
     {
         $config = '<type>select</type><renderType>selectSingle</renderType><items type="array">';
         foreach ($items as $i => [$itemLabel, $value]) {
@@ -85,7 +113,7 @@ final class FlexForm
         if ($default !== '') {
             $config .= '<default>' . self::e($default) . '</default>';
         }
-        $out = self::field($label, $config, $condition);
+        $out = self::field($label, $config . $extra, $condition);
         return $reload ? '<onChange>reload</onChange>' . $out : $out;
     }
 

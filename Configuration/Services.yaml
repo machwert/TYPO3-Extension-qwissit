@@ -19,6 +19,7 @@ services:
       - '../Classes/Http/Endpoints.php'
       - '../Classes/Http/EndpointError.php'
       - '../Classes/Http/Proxy.php'
+      - '../Classes/Backend/Form/*'
 
   Makewert\Qwissit\Frontend\Renderer:
     public: true

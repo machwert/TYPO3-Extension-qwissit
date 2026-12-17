@@ -24,9 +24,9 @@ final class ItemsProc
     public function sets(array &$params): void
     {
         $this->useBackendLanguage();
-        $client = $this->client($params);
+        $client = self::clientFor((int)($params['flexParentDatabaseRow']['pid'] ?? $params['row']['pid'] ?? 0));
         $items = [];
-        $own = Sets::all();
+        $own = self::sorted(Sets::all());
         if ($own) {
             $items[] = $this->item(T::__('Own sets of this site'), '--div--');
             foreach ($own as $set) {
@@ -38,9 +38,10 @@ final class ItemsProc
         } else {
             try {
                 $catalog = $client->catalog(T::lang());
-                foreach ($catalog['subjects'] ?? [] as $subject) {
+                // Subjects and their sets A to Z (own sets stay first).
+                foreach (self::sorted($catalog['subjects'] ?? []) as $subject) {
                     $items[] = $this->item((string)$subject['name'], '--div--');
-                    foreach ($subject['sets'] ?? [] as $set) {
+                    foreach (self::sorted($subject['sets'] ?? []) as $set) {
                         $state = !empty($set['usable']) ? '' : (!empty($set['trial']) ? ' – ' . T::__('trial') : ' – ' . T::__('licence needed'));
                         $items[] = $this->item((string)$set['name'] . $state, 'q:' . (int)$set['id']);
                     }
@@ -66,7 +67,7 @@ final class ItemsProc
         if (str_starts_with($value, 'l:')) {
             $set = Sets::catalogSet((int)substr($value, 2), 0);
         } elseif (str_starts_with($value, 'q:')) {
-            $client = $this->client($params);
+            $client = self::clientFor((int)($params['flexParentDatabaseRow']['pid'] ?? $params['row']['pid'] ?? 0));
             if ($client !== null && $client->isConnected()) {
                 try {
                     $set = Client::findSet($client->catalog(T::lang()), (int)substr($value, 2));
@@ -75,7 +76,8 @@ final class ItemsProc
                 }
             }
         }
-        $items[0] = $this->item(T::__('No course: exam of the whole set'), '0');
+        // Empty first: a new element, or the set was changed (its course belongs to the other set), asks for a course.
+        $items = [$this->item('', ''), $this->item(T::__('No course: exam of the whole set'), '0')];
         foreach ($set['courses'] ?? [] as $course) {
             $levels = Block::levels($course);
             $count = array_sum($levels);
@@ -86,7 +88,10 @@ final class ItemsProc
             $items[] = $this->item($label, (string)(int)$course['id']);
         }
         $current = $this->value($params['row']['course'] ?? '');
-        if ($current !== '' && $current !== '0' && !in_array($current, array_map(fn($i) => $this->valueOf($i), $items), true)) {
+        // A course of another set (the set was just changed) is dropped: the choice shows empty. Only a course that is
+        // nowhere any more stays as "not available", so saving does not lose it unnoticed.
+        if ($current !== '' && $current !== '0' && !in_array($current, array_map(fn($i) => $this->valueOf($i), $items), true)
+            && !$this->courseOfOtherSet((int)$current, $params)) {
             $items[] = $this->item(T::f('Course %s (not available)', $current), $current);
         }
         $params['items'] = $items;
@@ -98,10 +103,51 @@ final class ItemsProc
         T::setLang($lang === '' || $lang === 'default' ? 'en' : $lang);
     }
 
-    /** The client of the site of the element's page. */
-    private function client(array $params): ?Client
+    /** Whether a course belongs to another set of this site (own sets or the catalogue). */
+    private function courseOfOtherSet(int $course, array $params): bool
     {
-        $pid = (int)($params['flexParentDatabaseRow']['pid'] ?? $params['row']['pid'] ?? 0);
+        foreach (Sets::all() as $own) {
+            $set = Sets::catalogSet((int)$own['id'], 0);
+            foreach ($set['courses'] ?? [] as $c) {
+                if ((int)$c['id'] === $course) {
+                    return true;
+                }
+            }
+        }
+        $client = self::clientFor((int)($params['flexParentDatabaseRow']['pid'] ?? $params['row']['pid'] ?? 0));
+        if ($client === null || !$client->isConnected()) {
+            return false;
+        }
+        try {
+            $catalog = $client->catalog(T::lang());
+        } catch (ApiError $e) {
+            return false;
+        }
+        foreach ($catalog['subjects'] ?? [] as $subject) {
+            foreach ($subject['sets'] ?? [] as $set) {
+                if (Client::findCourse($set, $course)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Sets or subjects by name, A to Z (umlauts as their base letter where intl is there). */
+    public static function sorted(array $sets): array
+    {
+        $collator = class_exists(\Collator::class) ? new \Collator(T::lang()) : null;
+        usort($sets, static function ($a, $b) use ($collator): int {
+            $x = (string)($a['name'] ?? '');
+            $y = (string)($b['name'] ?? '');
+            return $collator !== null ? (int)$collator->compare($x, $y) : strnatcasecmp($x, $y);
+        });
+        return $sets;
+    }
+
+    /** The client of the site of a page (the element's page). */
+    public static function clientFor(int $pid): ?Client
+    {
         if ($pid <= 0) {
             return null;
         }

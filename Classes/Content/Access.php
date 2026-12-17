@@ -23,7 +23,7 @@ final class Access
     public static function element(Env $env, int $page, int $uid, string $ctype = Settings::CTYPE): ?array
     {
         $row = Db::row('tt_content', 'SELECT * FROM tt_content WHERE uid = ? AND pid = ? AND deleted = 0', [$uid, $page]);
-        if ($row === null || $row['CType'] !== $ctype || !self::visible($env, $row) || !self::pageVisible($page)) {
+        if ($row === null || $row['CType'] !== $ctype || !self::visible($env, $row) || !self::pageVisible($page, $env)) {
             return null;
         }
         return $row;
@@ -57,8 +57,15 @@ final class Access
         return false;
     }
 
-    public static function pageVisible(int $page): bool
+    /**
+     * The page is visible to the person. An editor of the page sees it hidden too (a page made with "Put on a new
+     * page" or a translation from the module starts hidden, and the editor tries it there before publishing it).
+     */
+    public static function pageVisible(int $page, ?Env $env = null): bool
     {
-        return GeneralUtility::makeInstance(PageRepository::class)->getPage($page) !== [];
+        if (GeneralUtility::makeInstance(PageRepository::class)->getPage($page) !== []) {
+            return true;
+        }
+        return $env !== null && $env->isEditor($page) && Db::row('pages', 'SELECT uid FROM pages WHERE uid = ? AND deleted = 0', [$page]) !== null;
     }
 }

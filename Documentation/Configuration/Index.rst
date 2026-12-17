@@ -8,8 +8,8 @@ Everything is set in the backend module :guilabel:`Content > Qwissit`
 (in TYPO3 11 to 13 the module group is called :guilabel:`Web`). It has
 four areas:
 
-*   :guilabel:`Results` and :guilabel:`Own sets` – for editors, limited
-    to the pages and folders they may access,
+*   :guilabel:`Results` and :guilabel:`Sets` (see :ref:`sets`) – for
+    editors, limited to the pages and folders they may access,
 *   :guilabel:`Settings` (connection, licences and display) and
     :guilabel:`Data of a person` – for administrators only.
 

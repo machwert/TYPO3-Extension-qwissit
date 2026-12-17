@@ -18,7 +18,7 @@ if ((new \TYPO3\CMS\Core\Information\Typo3Version())->getMajorVersion() < 12) {
             'routeTarget' => \Makewert\Qwissit\Backend\ModuleController::class . '::handle',
             'access' => 'user,group',
             'name' => 'web_qwissit',
-            'iconIdentifier' => 'qwissit-module',
+            'iconIdentifier' => 'qwissit-module-color',
             'labels' => 'LLL:EXT:qwissit/Resources/Private/Language/locallang_mod.xlf',
             'navigationComponentId' => '',
             'inheritNavigationComponentFromMainModule' => false,

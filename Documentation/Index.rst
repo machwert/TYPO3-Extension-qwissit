@@ -63,10 +63,10 @@ frontend users and – if you allow it – for guests.
         Add the content elements "Qwissit quiz" and "Qwissit: my
         progress" to a page and see the results.
 
-    ..  card:: :ref:`Own sets <own-sets>`
+    ..  card:: :ref:`Sets <sets>`
 
-        Create sets with courses, questions and answers in TYPO3,
-        translate them, import and export them.
+        See which sets are in use, put a set on a new page, translate
+        pages, and create, translate, import and export own sets.
 
     ..  card:: :ref:`For developers <developer>`
 
@@ -92,7 +92,7 @@ frontend users and – if you allow it – for guests.
     Installation/Index
     Configuration/Index
     Editor/Index
-    OwnSets/Index
+    Sets/Index
     Developer/Index
     Privacy/Index
     KnownProblems/Index

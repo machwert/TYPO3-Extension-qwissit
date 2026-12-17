@@ -22,8 +22,13 @@ defined('TYPO3') or die();
     $add('qwissit_quiz', 'qwissit-quiz');
     $add('qwissit_progress', 'qwissit-progress');
 
-    $general = '--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,--palette--;;general,header,';
-    $access = '--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,--palette--;;hidden,--palette--;;access,'
+    $general = '--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,--palette--;;general,--palette--;;headers,';
+    // Tab "Appearance": layout, frame, space before/after and links, rendered by lib.contentElement.
+    $appearance = '--div--;' . ($major >= 13
+            ? 'LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance'
+            : 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:tabs.appearance')
+        . ',--palette--;;frames,--palette--;;appearanceLinks,';
+    $access = $appearance . '--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,--palette--;;hidden,--palette--;;access,'
         . '--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language,--palette--;;language';
 
     $GLOBALS['TCA']['tt_content']['types']['qwissit_quiz'] = [

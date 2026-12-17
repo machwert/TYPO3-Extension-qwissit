@@ -41,7 +41,7 @@
 .qw-tabs { display: flex; gap: 2px; padding: 0 6px; border-bottom: 1px solid var(--qw-line); overflow-x: auto; }
 .qw-tabs button { border: 0; background: none; padding: 12px; min-height: 44px; cursor: pointer; color: var(--qw-muted); border-bottom: 3px solid transparent; border-radius: 0; font: inherit; font-weight: 600; flex: none; margin: 0; }
 .qw-tabs button[aria-selected="true"] { color: var(--qw-ink); border-bottom-color: var(--qw-accent); }
-.qw-body { padding: 20px 18px; }
+.qw-body { padding: 20px 18px; container-type: inline-size; }
 .qw-pane[hidden] { display: none; }
 .qw-levels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 /* Above the player (no start screen in the slot): the board lies 11px down in its frame (room for the tilted first
@@ -53,6 +53,9 @@
 .qw-levels button[aria-pressed="true"] { background: var(--qw-level, var(--qw-mosaic)); color: var(--qw-on-level, #fff); border-color: var(--qw-level, var(--qw-mosaic)); }
 .qw-levels button[aria-pressed="true"]:hover, .qw-levels button[aria-pressed="true"]:focus { background: var(--qw-level, var(--qw-mosaic)); color: var(--qw-on-level, #fff); border-color: var(--qw-level, var(--qw-mosaic)); }
 .qw-start { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 20px; align-items: start; }
+/* Narrow block beside a wide column (two columns, little room): the mosaic gives the text 100px. One column below
+   600px of the window (media query further down) brings back the full size. */
+@container (max-width: 600px) { .qw-start { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); } }
 .qw-art { margin: 0; }
 /* Mosaic as in the Moodle plugin: free tiles in three lightnesses of the set's colour (the pattern of the course),
    strong once known; fixed colours for browsers without color-mix */

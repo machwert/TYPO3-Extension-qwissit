@@ -7,6 +7,27 @@ Changelog
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3
 11.5 (2.1.0 = 1.1.0).
 
+2.4.0 / 1.4.0
+=============
+
+Released on 17 December 2026.
+
+*   Backend module: the area "Own sets" becomes :guilabel:`Sets` with the
+    tabs :guilabel:`In use` and :guilabel:`Add` (see :ref:`sets`): own
+    sets and sets of Qwissit with their pages and languages, licence
+    state, :guilabel:`Put on a new page`, translating a page or an own set
+    with one click, copy and delete of own sets. Import has a view of its
+    own.
+*   Content elements use the content rendering of the site: frame,
+    spacing and header (palette "Headers") can be chosen, the header
+    shows in the frontend.
+*   Set field of the element: categories and sets sorted A–Z, a search
+    field, a hint with :guilabel:`Get a licence` for a trial (admins).
+    Choosing another set empties the course.
+*   Learning page off by default (element and own set).
+*   Editors can try a Qwissit element on a hidden page they may edit.
+*   Module icon in the style of the logo.
+
 2.3.0 / 1.3.0
 =============
 
