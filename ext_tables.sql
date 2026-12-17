@@ -5,6 +5,7 @@ CREATE TABLE tx_qwissit_installation (
 	uid int(11) unsigned NOT NULL auto_increment,
 	site_identifier varchar(255) DEFAULT '' NOT NULL,
 	base varchar(1024) DEFAULT '' NOT NULL,
+	addresses text,
 	site_key varchar(64) DEFAULT '' NOT NULL,
 	secret varchar(255) DEFAULT '' NOT NULL,
 	salt varchar(64) DEFAULT '' NOT NULL,

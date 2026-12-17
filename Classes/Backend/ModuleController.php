@@ -55,7 +55,7 @@ final class ModuleController
         T::setLang($lang === '' || $lang === 'default' ? 'en' : $lang);
         $action = (string)($request->getQueryParams()['action'] ?? $request->getParsedBody()['action'] ?? 'results');
         $admin = $this->isAdmin();
-        $adminOnly = ['connection', 'connect', 'disconnect', 'display', 'redeem', 'checkout', 'buy', 'suggest', 'person', 'forget', 'export'];
+        $adminOnly = ['connection', 'connect', 'disconnect', 'addresses', 'adopt', 'display', 'redeem', 'checkout', 'buy', 'suggest', 'person', 'forget', 'export'];
         if (in_array($action, $adminOnly, true) && !$admin) {
             return $this->forbidden();
         }
@@ -91,6 +91,10 @@ final class ModuleController
                 return $this->connect();
             case 'disconnect':
                 return $this->disconnect();
+            case 'addresses':
+                return $this->addresses();
+            case 'adopt':
+                return $this->adopt();
             case 'display':
                 return $this->display();
             case 'redeem':
@@ -454,7 +458,7 @@ final class ModuleController
         $params = $this->request->getQueryParams();
         $html = '';
         if (count($sites) > 1) {
-            $html .= '<div class="qw-card"><p>' . $this->e(T::__('Every site of this TYPO3 is connected on its own, with its own licences.')) . '</p><div class="qw-nav">';
+            $html .= '<div class="qw-card"><p>' . $this->e(T::__('Every site in Site Management is a website of its own: it is connected on its own, with its own licences.')) . '</p><div class="qw-nav">';
             foreach ($sites as $id => $s) {
                 $state = Installation::forSite($id, SiteBase::of($s))->isConnected() ? ' ✓' : '';
                 $html .= '<a href="' . $this->e($this->url(['action' => 'connection', 'site' => $id])) . '"' . ($id === $site->getIdentifier() ? ' aria-current="page"' : '') . '>'
@@ -482,6 +486,7 @@ final class ModuleController
                 $html .= '<div class="alert alert-info">' . $this->e(T::f('Disconnected on %1$s. Qwissit keeps the learning progress of this site until %2$s. Connect again within that time and everyone carries on where they were.',
                     $this->date((int)$installation->setting('disconnected_at', 0)), $this->date((int)strtotime($keptUntil)))) . '</div>';
             }
+            $html .= $this->orphansCard($site);
             $html .= '<div class="qw-card"><h2>' . $this->e(T::__('Use sets of Qwissit')) . '</h2><p>'
                 . $this->e(T::f('Ready-made sets for certifications and exams come from Qwissit. Connecting registers the site %s with Qwissit (address of the site, TYPO3 and extension version) and gives it its own key. Until then this website sends nothing to Qwissit.', SiteBase::of($site))) . '</p>' . $data
                 . '<p>' . $this->e(T::__('Terms and privacy:')) . ' <a href="https://www.qwissit.com/en/lms-licence-terms" target="_blank" rel="noopener">' . $this->e(T::__('licence terms')) . '</a> · '
@@ -495,7 +500,9 @@ final class ModuleController
                 : '<span class="qw-ok">' . $this->e(T::__('Connected')) . '</span> ';
             $html .= '<div class="qw-card"><h2>' . $this->e(T::__('Connection')) . '</h2><p>' . $state
                 . ($this->blocked ? '· ' : $this->e(T::f('since %s', $this->date($installation->connectedAt()))) . ' · ') . $this->e(SiteBase::of($site)) . '</p>'
-                . ($this->blocked ? '<p>' . $this->e(self::blockedText()) . '</p>' : '') . $data
+                . ($this->blocked ? '<p>' . $this->e(self::blockedText()) . '</p>' : '')
+                . '<p>' . $this->e(T::f('A licence applies to all pages of this site (%s). Every other site in Site Management is a website of its own with its own licences.',
+                    self::domains($installation->addresses()))) . '</p>' . $data
                 . '<div class="qw-row"><a class="btn btn-default" href="' . $this->e($this->url(['action' => 'connection', 'check' => 1] + $sid)) . '">' . $this->e(T::__('Check connection')) . '</a>'
                 . $this->button('disconnect', T::__('Disconnect'), $sid) . '</div>';
             if (isset($params['check'])) {
@@ -506,7 +513,7 @@ final class ModuleController
                 }
                 $html .= '</ul>';
             }
-            $html .= '</div>' . $licences;
+            $html .= '</div>' . ($this->blocked ? '' : $this->addressesCard($installation, $site)) . $licences;
         }
         $html .= $this->displayCard($client, $site);
         if ($installation->isConnected()) {
@@ -715,7 +722,8 @@ final class ModuleController
             return $this->back('connection', 'error', T::__('Not found.'));
         }
         try {
-            $moved = $this->client($site)->register(SiteBase::of($site));
+            $addresses = SiteBase::addresses($site);
+            $moved = $this->client($site)->register($addresses['url'], $addresses['urls']);
         } catch (ApiError $e) {
             return $this->back('connection', 'error', T::f('Connecting failed: %s', $e->getMessage()), ['site' => $site->getIdentifier()]);
         }
@@ -767,6 +775,119 @@ final class ModuleController
         }
         return $this->back('connection', 'success', T::__('The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.')
             . ' ' . T::n('%d round was deleted.', '%d rounds were deleted.', $done['attempts']), $sid);
+    }
+
+    /** Domains of an address list for texts: "example.com, example.de" (the main one with its path) */
+    private static function domains(array $addresses): string
+    {
+        $bare = static fn(string $url): string => (string)preg_replace('#^https?://#i', '', rtrim($url, '/'));
+        return implode(', ', array_map($bare, array_merge([(string)$addresses['url']], (array)$addresses['urls'])));
+    }
+
+    /**
+     * The addresses of the site differ from those reported to Qwissit (new language domain, domain move, or this is
+     * a copy of the website): show both and offer to report them again – only after a dialog, never by itself.
+     */
+    private function addressesCard(Installation $installation, Site $site): string
+    {
+        $now = SiteBase::addresses($site);
+        $reported = $installation->addresses();
+        if (SiteBase::sameAddresses($now, $reported)) {
+            return '';
+        }
+        return '<div class="qw-card qw-note" id="qwissit-addresses"><h2>' . $this->e(T::__('Addresses of this site changed')) . '</h2>'
+            . '<p>' . $this->e(T::__('The players of Qwissit run only under the addresses this site reported to Qwissit. The site has other addresses now.')) . '</p>'
+            . '<ul class="list-unstyled"><li>' . $this->e(T::f('Reported to Qwissit: %s', self::domains($reported))) . '</li>'
+            . '<li>' . $this->e(T::f('Addresses of the site now: %s', self::domains($now))) . '</li></ul>'
+            . '<p>' . $this->e(T::__('Is this a copy of the website (staging, test)? Then leave it as it is: a copy is an installation of its own.')) . '</p>'
+            . '<p>' . $this->button('addresses', T::__('Update addresses at Qwissit'), ['site' => $site->getIdentifier()]) . '</p></div>';
+    }
+
+    /** "Update addresses at Qwissit": a dialog first (Cancel has the focus), then the complete list goes to Qwissit. */
+    private function addresses(): ResponseInterface
+    {
+        $site = $this->site();
+        if ($site === null) {
+            return $this->back('connection', 'error', T::__('Not found.'));
+        }
+        $sid = ['site' => $site->getIdentifier()];
+        $client = $this->client($site);
+        if (!$client->installation()->isConnected()) {
+            return $this->back('connection', 'error', T::__('Not found.'), $sid);
+        }
+        $now = SiteBase::addresses($site);
+        $reported = $client->installation()->addresses();
+        if (empty(((array)$this->request->getParsedBody())['confirm'])) {
+            $text = '<p>' . $this->e(T::f('Qwissit then knows this site under: %s. Licences, rounds and progress stay with the connection.', self::domains($now))) . '</p>';
+            if (strtolower(rtrim($now['url'], '/')) !== strtolower(rtrim($reported['url'], '/'))) {
+                $text .= '<p><b>' . $this->e(T::f('The website under %1$s plays no rounds any more afterwards; %2$s becomes the main address.', self::domains(['url' => $reported['url'], 'urls' => []]), self::domains(['url' => $now['url'], 'urls' => []]))) . '</b></p>';
+            }
+            $text .= '<p>' . $this->e(T::__('Only confirm on the website itself, not on a copy of it (staging, test).')) . '</p>';
+            return $this->page('connection', $this->dialog(T::__('Update addresses at Qwissit?'), $text,
+                $this->button('addresses', T::__('Update addresses'), $sid + ['confirm' => 1], 'btn btn-primary'), $sid) . $this->connectionPage());
+        }
+        try {
+            $client->updateAddresses($now['url'], $now['urls']);
+        } catch (ApiError $e) {
+            return $this->back('connection', 'error', $e->codeName === 'site_blocked' ? self::blockedText() : T::f('Qwissit could not be reached, nothing changed: %s', $e->getMessage()), $sid);
+        }
+        return $this->back('connection', 'success', T::f('Qwissit knows this site under %s now.', self::domains($now)), $sid);
+    }
+
+    /**
+     * Connections whose site is gone and whose address is that of this site (a renamed site identifier). With exactly
+     * one, Installation::forSite took it over already; with several the admin chooses one here.
+     */
+    private function orphansCard(Site $site): string
+    {
+        $orphans = Installation::orphans(SiteBase::of($site));
+        if (!$orphans) {
+            return '';
+        }
+        $rows = '';
+        foreach ($orphans as $orphan) {
+            $licences = 0;
+            try {
+                foreach ((new Client($orphan))->request('GET', '/lms/v1/licenses?lang=' . rawurlencode(T::lang()))['licenses'] ?? [] as $licence) {
+                    $licences += ($licence['status'] ?? 'active') === 'active' ? 1 : 0;
+                }
+            } catch (ApiError $e) {
+                // shown without a number of licences
+            }
+            $rows .= '<li>' . $this->e(T::f('Site “%1$s”, connected since %2$s', $orphan->siteIdentifier(), $this->date($orphan->connectedAt()))
+                . ' · ' . T::n('%d running licence', '%d running licences', $licences)) . ' '
+                . $this->button('adopt', T::__('Take over this connection'), ['site' => $site->getIdentifier(), 'orphan' => $orphan->uid()]) . '</li>';
+        }
+        return '<div class="qw-card qw-note" id="qwissit-orphans"><h2>' . $this->e(T::__('Earlier connections of this address')) . '</h2>'
+            . '<p>' . $this->e(T::__('These connections belong to sites that no longer exist in Site Management, for example after renaming the identifier of the site. Take over the one that belonged to this site: its licences, rounds and progress stay.')) . '</p>'
+            . '<ul class="list-unstyled qw-orphans">' . $rows . '</ul></div>';
+    }
+
+    /** Take over an orphaned connection for this site, after a dialog. */
+    private function adopt(): ResponseInterface
+    {
+        $site = $this->site();
+        if ($site === null) {
+            return $this->back('connection', 'error', T::__('Not found.'));
+        }
+        $sid = ['site' => $site->getIdentifier()];
+        $body = (array)$this->request->getParsedBody();
+        $uid = (int)($body['orphan'] ?? 0);
+        $orphan = null;
+        foreach (Installation::orphans(SiteBase::of($site)) as $candidate) {
+            $orphan = $candidate->uid() === $uid ? $candidate : $orphan;
+        }
+        $installation = $this->client($site)->installation();
+        if ($orphan === null || $installation->isConnected()) {
+            return $this->back('connection', 'error', T::__('Not found.'), $sid);
+        }
+        if (empty($body['confirm'])) {
+            $text = '<p>' . $this->e(T::f('This site takes over the connection of the former site “%1$s” (connected since %2$s) with its licences, rounds and progress.', $orphan->siteIdentifier(), $this->date($orphan->connectedAt()))) . '</p>';
+            return $this->page('connection', $this->dialog(T::__('Take over this connection?'), $text,
+                $this->button('adopt', T::__('Take over'), $sid + ['orphan' => $uid, 'confirm' => 1], 'btn btn-primary'), $sid) . $this->connectionPage());
+        }
+        $installation->adopt($orphan);
+        return $this->back('connection', 'success', T::__('This site uses the connection it had before.'), $sid);
     }
 
     /** A dialog over the page: title, text, the button that does it, and Cancel (back to the page, nothing changes). */

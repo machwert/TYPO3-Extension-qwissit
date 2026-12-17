@@ -77,11 +77,13 @@ final class Client
      * rounds and progress (same pseudonyms: the salt stays). Deletions of persons that waited meanwhile go out right
      * after. Returns how many licences came back.
      */
-    public function register(string $url): int
+    public function register(string $url, array $urls = []): int
     {
         $transfer = (string)$this->installation->setting('transfer', '');
         $result = $this->request('POST', '/lms/v1/register', [
             'url' => $url,
+            // the languages of the site under hosts of their own (SiteBase::addresses): one licence holds for all
+            'urls' => array_values($urls),
             'platform' => 'typo3',
             'platform_version' => Typo3Version::full(),
             'plugin_version' => self::version(),
@@ -90,9 +92,22 @@ final class Client
             throw new ApiError('server', 0, 'register: no site id');
         }
         $this->installation->connect((string)$result['site_id'], (string)$result['secret'], $url);
+        $this->installation->setAddresses($url, $urls);
         $this->installation->setSettings(['transfer' => '', 'delete_after' => '', 'disconnected_at' => 0]);
         Privacy::retry($this);
         return (int)($result['licenses_moved'] ?? 0);
+    }
+
+    /**
+     * Report the addresses of the site again (new language domain, domain move), only after an admin confirmed it in
+     * the module: a staging copy with a copy of the database must never do it by itself (OpenSpec site-addresses).
+     * Qwissit takes the list as it is; the answer is the list it keeps now.
+     */
+    public function updateAddresses(string $url, array $urls): array
+    {
+        $result = $this->request('POST', '/lms/v1/site/addresses', ['url' => $url, 'urls' => array_values($urls)]);
+        $this->installation->setAddresses($url, $urls);
+        return $result;
     }
 
     /**

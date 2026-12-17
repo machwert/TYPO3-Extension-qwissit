@@ -267,6 +267,19 @@ final class OwnSets
         if ($languages) {
             $html .= '<p class="qw-muted">' . $this->e(T::f('Translations in the file: %s. They go into the languages of the site with the same code.', implode(', ', $languages))) . '</p>';
         }
+        // The language of the file against the default language of each site the file may go into.
+        $notes = [];
+        $writable = array_filter($sets, static fn($s) => Import::mayWrite($s['pid']));
+        foreach (array_unique(array_merge(array_keys($folders), array_column($writable, 'pid'))) as $pid) {
+            [$kind, $note] = Import::languageNote($result, (int)$pid);
+            if ($note !== '') {
+                $notes[$note] = $kind;
+            }
+        }
+        if ($notes) {
+            $html .= '<div class="alert ' . (in_array('mismatch', $notes, true) ? 'alert-warning' : 'alert-info') . '">'
+                . implode('<br>', array_map(fn($n) => $this->e($n), array_keys($notes))) . '</div>';
+        }
         if ($count === 0) {
             return $html . '<p><a class="btn btn-default" href="' . $this->e($this->url(['action' => 'sets'])) . '#qwissit-import">' . $this->e(T::__('Choose another file')) . '</a></p></div>';
         }
@@ -282,7 +295,6 @@ final class OwnSets
             }
             $inner .= '</select></div>';
         }
-        $writable = array_filter($sets, static fn($s) => Import::mayWrite($s['pid']));
         if ($writable) {
             $inner .= '<div class="qw-row"><label><input type="radio" name="target" value="add"' . ($folders ? '' : ' checked') . '> ' . $this->e(T::__('Add to a set')) . '</label>'
                 . '<span class="qw-muted">' . $this->e(T::__('(courses with the same name get the questions, others are created)')) . '</span></div>'

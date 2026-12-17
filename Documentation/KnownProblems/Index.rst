@@ -22,6 +22,18 @@ The content element shows nothing on the website
     a missing proxy setting. TYPO3 uses the proxy of
     `$GLOBALS['TYPO3_CONF_VARS']['HTTP']['proxy']`.
 
+"Start round" works on one domain, not on another
+    The player runs only under the addresses the site reported to
+    Qwissit. Open :guilabel:`Settings`: if the box :guilabel:`Addresses
+    of this site changed` is there, report the addresses again (see
+    :ref:`addresses`). Versions before 2.3.0 reported only the base of
+    the site.
+
+The module asks to update the addresses on a staging system
+    The staging system has a copy of the database and so the connection
+    of the website. Do not confirm there; a copy is an installation of
+    its own (see :ref:`addresses`).
+
 "Qwissit refuses the signature of this site. Connect again."
     The key of the site is no longer valid, for example after copying
     the database to another system. Connect again; running licences of

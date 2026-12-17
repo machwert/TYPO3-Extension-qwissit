@@ -135,9 +135,9 @@
 				<source>This TYPO3 has no site yet. Create a site in the module Site Management first.</source>
 				<target state="translated">Este TYPO3 todavía no tiene ningún sitio. Crea primero un sitio en el módulo Site Management.</target>
 			</trans-unit>
-			<trans-unit id="Every site of this TYPO3 is connected on its own, with its own licences." resname="Every site of this TYPO3 is connected on its own, with its own licences.">
-				<source>Every site of this TYPO3 is connected on its own, with its own licences.</source>
-				<target state="translated">Cada sitio de este TYPO3 se conecta por separado, con sus propias licencias.</target>
+			<trans-unit id="Every site in Site Management is a website of its own: it is connected on its own, with its own licences." resname="Every site in Site Management is a website of its own: it is connected on its own, with its own licences.">
+				<source>Every site in Site Management is a website of its own: it is connected on its own, with its own licences.</source>
+				<target state="translated">Cada sitio de Site Management es un sitio web propio: se conecta por separado, con sus propias licencias.</target>
 			</trans-unit>
 			<trans-unit id="Back from the purchase page. A paid licence shows up below within a minute." resname="Back from the purchase page. A paid licence shows up below within a minute.">
 				<source>Back from the purchase page. A paid licence shows up below within a minute.</source>
@@ -210,6 +210,10 @@
 			<trans-unit id="since %s" resname="since %s">
 				<source>since %s</source>
 				<target state="translated">desde %s</target>
+			</trans-unit>
+			<trans-unit id="A licence applies to all pages of this site (%s). Every other site in Site Management is a website of its own with its own licences." resname="A licence applies to all pages of this site (%s). Every other site in Site Management is a website of its own with its own licences.">
+				<source>A licence applies to all pages of this site (%s). Every other site in Site Management is a website of its own with its own licences.</source>
+				<target state="translated">Una licencia es válida para todas las páginas de este sitio (%s). Cada otro sitio de Site Management es un sitio web propio con sus propias licencias.</target>
 			</trans-unit>
 			<trans-unit id="Check connection" resname="Check connection">
 				<source>Check connection</source>
@@ -442,6 +446,90 @@
 			<trans-unit id="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay." resname="The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.">
 				<source>The connection was removed. Qwissit deleted the data of the learners of this site. Results on this site stay.</source>
 				<target state="translated">Se ha eliminado la conexión. Qwissit ha eliminado los datos de las personas que aprenden en este sitio. Los resultados de este sitio se quedan.</target>
+			</trans-unit>
+			<trans-unit id="Addresses of this site changed" resname="Addresses of this site changed">
+				<source>Addresses of this site changed</source>
+				<target state="translated">Las direcciones de este sitio han cambiado</target>
+			</trans-unit>
+			<trans-unit id="The players of Qwissit run only under the addresses this site reported to Qwissit. The site has other addresses now." resname="The players of Qwissit run only under the addresses this site reported to Qwissit. The site has other addresses now.">
+				<source>The players of Qwissit run only under the addresses this site reported to Qwissit. The site has other addresses now.</source>
+				<target state="translated">Los reproductores de Qwissit solo funcionan con las direcciones que este sitio comunicó a Qwissit. Ahora el sitio tiene otras direcciones.</target>
+			</trans-unit>
+			<trans-unit id="Reported to Qwissit: %s" resname="Reported to Qwissit: %s">
+				<source>Reported to Qwissit: %s</source>
+				<target state="translated">Comunicadas a Qwissit: %s</target>
+			</trans-unit>
+			<trans-unit id="Addresses of the site now: %s" resname="Addresses of the site now: %s">
+				<source>Addresses of the site now: %s</source>
+				<target state="translated">Direcciones actuales del sitio: %s</target>
+			</trans-unit>
+			<trans-unit id="Is this a copy of the website (staging, test)? Then leave it as it is: a copy is an installation of its own." resname="Is this a copy of the website (staging, test)? Then leave it as it is: a copy is an installation of its own.">
+				<source>Is this a copy of the website (staging, test)? Then leave it as it is: a copy is an installation of its own.</source>
+				<target state="translated">¿Es una copia del sitio web (staging, prueba)? Entonces déjalo como está: una copia es una instalación propia.</target>
+			</trans-unit>
+			<trans-unit id="Update addresses at Qwissit" resname="Update addresses at Qwissit">
+				<source>Update addresses at Qwissit</source>
+				<target state="translated">Actualizar las direcciones en Qwissit</target>
+			</trans-unit>
+			<trans-unit id="Qwissit then knows this site under: %s. Licences, rounds and progress stay with the connection." resname="Qwissit then knows this site under: %s. Licences, rounds and progress stay with the connection.">
+				<source>Qwissit then knows this site under: %s. Licences, rounds and progress stay with the connection.</source>
+				<target state="translated">Después, Qwissit conocerá este sitio con: %s. Las licencias, rondas y el progreso se quedan en la conexión.</target>
+			</trans-unit>
+			<trans-unit id="The website under %1$s plays no rounds any more afterwards; %2$s becomes the main address." resname="The website under %1$s plays no rounds any more afterwards; %2$s becomes the main address.">
+				<source>The website under %1$s plays no rounds any more afterwards; %2$s becomes the main address.</source>
+				<target state="translated">Después, el sitio web en %1$s ya no reproduce rondas; %2$s pasa a ser la dirección principal.</target>
+			</trans-unit>
+			<trans-unit id="Only confirm on the website itself, not on a copy of it (staging, test)." resname="Only confirm on the website itself, not on a copy of it (staging, test).">
+				<source>Only confirm on the website itself, not on a copy of it (staging, test).</source>
+				<target state="translated">Confirma solo en el propio sitio web, no en una copia (staging, prueba).</target>
+			</trans-unit>
+			<trans-unit id="Update addresses at Qwissit?" resname="Update addresses at Qwissit?">
+				<source>Update addresses at Qwissit?</source>
+				<target state="translated">¿Actualizar las direcciones en Qwissit?</target>
+			</trans-unit>
+			<trans-unit id="Update addresses" resname="Update addresses">
+				<source>Update addresses</source>
+				<target state="translated">Actualizar direcciones</target>
+			</trans-unit>
+			<trans-unit id="Qwissit could not be reached, nothing changed: %s" resname="Qwissit could not be reached, nothing changed: %s">
+				<source>Qwissit could not be reached, nothing changed: %s</source>
+				<target state="translated">No se pudo contactar con Qwissit, no ha cambiado nada: %s</target>
+			</trans-unit>
+			<trans-unit id="Qwissit knows this site under %s now." resname="Qwissit knows this site under %s now.">
+				<source>Qwissit knows this site under %s now.</source>
+				<target state="translated">Ahora Qwissit conoce este sitio con %s.</target>
+			</trans-unit>
+			<trans-unit id="Site “%1$s”, connected since %2$s" resname="Site “%1$s”, connected since %2$s">
+				<source>Site “%1$s”, connected since %2$s</source>
+				<target state="translated">Sitio «%1$s», conectado desde el %2$s</target>
+			</trans-unit>
+			<trans-unit id="Take over this connection" resname="Take over this connection">
+				<source>Take over this connection</source>
+				<target state="translated">Adoptar esta conexión</target>
+			</trans-unit>
+			<trans-unit id="Earlier connections of this address" resname="Earlier connections of this address">
+				<source>Earlier connections of this address</source>
+				<target state="translated">Conexiones anteriores de esta dirección</target>
+			</trans-unit>
+			<trans-unit id="These connections belong to sites that no longer exist in Site Management, for example after renaming the identifier of the site. Take over the one that belonged to this site: its licences, rounds and progress stay." resname="These connections belong to sites that no longer exist in Site Management, for example after renaming the identifier of the site. Take over the one that belonged to this site: its licences, rounds and progress stay.">
+				<source>These connections belong to sites that no longer exist in Site Management, for example after renaming the identifier of the site. Take over the one that belonged to this site: its licences, rounds and progress stay.</source>
+				<target state="translated">Estas conexiones pertenecen a sitios que ya no existen en Site Management, por ejemplo tras cambiar el identificador del sitio. Adopta la que pertenecía a este sitio: sus licencias, rondas y progreso se conservan.</target>
+			</trans-unit>
+			<trans-unit id="This site takes over the connection of the former site “%1$s” (connected since %2$s) with its licences, rounds and progress." resname="This site takes over the connection of the former site “%1$s” (connected since %2$s) with its licences, rounds and progress.">
+				<source>This site takes over the connection of the former site “%1$s” (connected since %2$s) with its licences, rounds and progress.</source>
+				<target state="translated">Este sitio adopta la conexión del antiguo sitio «%1$s» (conectado desde el %2$s) con sus licencias, rondas y progreso.</target>
+			</trans-unit>
+			<trans-unit id="Take over this connection?" resname="Take over this connection?">
+				<source>Take over this connection?</source>
+				<target state="translated">¿Adoptar esta conexión?</target>
+			</trans-unit>
+			<trans-unit id="Take over" resname="Take over">
+				<source>Take over</source>
+				<target state="translated">Adoptar</target>
+			</trans-unit>
+			<trans-unit id="This site uses the connection it had before." resname="This site uses the connection it had before.">
+				<source>This site uses the connection it had before.</source>
+				<target state="translated">Este sitio vuelve a usar la conexión que tenía.</target>
 			</trans-unit>
 			<trans-unit id="Cancel" resname="Cancel">
 				<source>Cancel</source>
@@ -1043,6 +1131,18 @@
 				<source>The course has no name.</source>
 				<target state="translated">El curso no tiene nombre.</target>
 			</trans-unit>
+			<trans-unit id="A CSV file names no language: its texts are saved in the default language of the site (%s)." resname="A CSV file names no language: its texts are saved in the default language of the site (%s).">
+				<source>A CSV file names no language: its texts are saved in the default language of the site (%s).</source>
+				<target state="translated">Un archivo CSV no indica ningún idioma: sus textos se guardan en el idioma predeterminado del sitio (%s).</target>
+			</trans-unit>
+			<trans-unit id="The file is in %1$s. Its texts in %2$s, the default language of the site, become the originals, %1$s a translation." resname="The file is in %1$s. Its texts in %2$s, the default language of the site, become the originals, %1$s a translation.">
+				<source>The file is in %1$s. Its texts in %2$s, the default language of the site, become the originals, %1$s a translation.</source>
+				<target state="translated">El archivo está en %1$s. Sus textos en %2$s, el idioma predeterminado del sitio, pasan a ser los originales y %1$s una traducción.</target>
+			</trans-unit>
+			<trans-unit id="The file is in %1$s and has no texts in %2$s, the default language of the site: they are saved as %2$s originals. Better import it into a folder of a site with the default language %1$s." resname="The file is in %1$s and has no texts in %2$s, the default language of the site: they are saved as %2$s originals. Better import it into a folder of a site with the default language %1$s.">
+				<source>The file is in %1$s and has no texts in %2$s, the default language of the site: they are saved as %2$s originals. Better import it into a folder of a site with the default language %1$s.</source>
+				<target state="translated">El archivo está en %1$s y no tiene textos en %2$s, el idioma predeterminado del sitio: se guardan como originales en %2$s. Es mejor importarlo en una carpeta de un sitio con el idioma predeterminado %1$s.</target>
+			</trans-unit>
 			<trans-unit id="You may not create records in this folder." resname="You may not create records in this folder.">
 				<source>You may not create records in this folder.</source>
 				<target state="translated">No puede crear registros en esta carpeta.</target>
@@ -1183,6 +1283,14 @@
 				<source>%d rounds were deleted.</source>
 				<target state="translated">Se han eliminado %d rondas.</target>
 			</trans-unit>
+			<trans-unit id="%d running licence" resname="%d running licence">
+				<source>%d running licence</source>
+				<target state="translated">%d licencia activa</target>
+			</trans-unit>
+			<trans-unit id="%d running licences" resname="%d running licences">
+				<source>%d running licences</source>
+				<target state="translated">%d licencias activas</target>
+			</trans-unit>
 			<trans-unit id="%d result" resname="%d result">
 				<source>%d result</source>
 				<target state="translated">%d resultado</target>
@@ -1298,6 +1406,14 @@
 			<trans-unit id="You know all %d questions of this level" resname="You know all %d questions of this level">
 				<source>You know all %d questions of this level</source>
 				<target state="translated">Sabes las %d preguntas de este nivel</target>
+			</trans-unit>
+			<trans-unit id="%d question has no usable text in the default language of the site and keeps the one of the file." resname="%d question has no usable text in the default language of the site and keeps the one of the file.">
+				<source>%d question has no usable text in the default language of the site and keeps the one of the file.</source>
+				<target state="translated">%d pregunta no tiene texto utilizable en el idioma predeterminado del sitio y conserva el del archivo.</target>
+			</trans-unit>
+			<trans-unit id="%d questions have no usable text in the default language of the site and keep the one of the file." resname="%d questions have no usable text in the default language of the site and keep the one of the file.">
+				<source>%d questions have no usable text in the default language of the site and keep the one of the file.</source>
+				<target state="translated">%d preguntas no tienen texto utilizable en el idioma predeterminado del sitio y conservan el del archivo.</target>
 			</trans-unit>
 		</body>
 	</file>
