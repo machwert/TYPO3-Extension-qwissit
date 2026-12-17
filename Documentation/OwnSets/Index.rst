@@ -184,6 +184,14 @@ contains the translations as language codes (`de`, `fr`, …). They are
 imported into the site languages with the same code; languages the site
 does not have are skipped with a hint.
 
+The file also names its own language. TYPO3 keeps originals in the
+default language of the site, so a file in another language is turned
+around when it has a translation into the default language: those texts
+become the originals, the language of the file becomes a translation
+(for example a German WordPress set with an English translation on a
+site in English). Without such a translation the preview warns: the
+texts would be saved as originals in the default language.
+
 ..  _own-sets-export:
 
 Export

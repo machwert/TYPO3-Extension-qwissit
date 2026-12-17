@@ -93,6 +93,16 @@ final class Env
     }
 
     /** Path of the proxy, as frames and the signed launch name it. */
+    /**
+     * scheme://host[:port] of the requested page: the site routing bound the host to a language of this site, so it
+     * is the domain of that language ('' without a host, e.g. on the command line).
+     */
+    public function origin(): string
+    {
+        $params = $this->request->getAttribute('normalizedParams');
+        return $params instanceof NormalizedParams ? SiteBase::origin($params->getRequestHost()) : '';
+    }
+
     public function proxyBase(): string
     {
         return $this->languagePath() . '_qwissit/p/';

@@ -30,3 +30,6 @@
 .qw-be dialog.qw-dialog:modal { margin: auto; }
 .qw-be dialog.qw-dialog::backdrop { background: rgba(0, 0, 0, .45); }
 .qw-be dialog.qw-dialog .qw-card { margin: 0; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+/* A card that asks for a decision (addresses changed, earlier connections): whole frame in the warning colour */
+.qw-be .qw-card.qw-note { border-color: #e0b44a; border-color: light-dark(#e0b44a, #8a6300); }
+.qw-be .qw-orphans li { margin: 6px 0; }

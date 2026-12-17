@@ -114,6 +114,42 @@ final class ImportTest extends TestCase
         self::assertSame(['de', 'fr', 'en', 'zh', ''], array_map([Import::class, 'code'], ['de_DE', 'fr-FR', 'en.UTF-8', 'zh_Hans_CN', '']));
     }
 
+    /** A French file with German texts on a German site: German becomes the original, French a translation. */
+    public function testSwapToTheDefaultLanguageOfTheSite(): void
+    {
+        $data = [
+            'format' => 'qwissit-local-set', 'version' => 2,
+            'set' => ['name' => 'Règlement', 'locale' => 'fr_FR'],
+            'courses' => [
+                ['name' => 'Incendie', 'questions' => [
+                    ['level' => 'easy', 'question' => 'Quel numéro ?', 'answers' => [['t' => '110', 'right' => false], ['t' => '112', 'right' => true]], 'explanation' => 'Le 112.'],
+                    ['level' => 'hard', 'question' => 'Quels feux ?', 'answers' => [['t' => 'A', 'right' => true], ['t' => 'B', 'right' => false]], 'explanation' => ''],
+                    ['level' => 'medium', 'question' => 'Où sortir ?', 'answers' => [['t' => 'Ici', 'right' => true], ['t' => 'Là', 'right' => false]], 'explanation' => ''],
+                ]],
+            ],
+            'translations' => [
+                'de_DE' => ['set' => 'Hausordnung', 'courses' => [['name' => 'Brandschutz', 'questions' => [
+                    ['question' => 'Welche Nummer?', 'answers' => ['110', ''], 'explanation' => 'Die 112.', 'image_alt' => 'Telefon'],
+                    ['question' => 'Welche Brände?', 'answers' => ['A'], 'explanation' => '', 'image_alt' => ''],
+                    ['question' => '', 'answers' => [], 'explanation' => '', 'image_alt' => ''],
+                ]]]],
+                'en_US' => ['set' => 'House rules', 'courses' => []],
+            ],
+        ];
+        $r = Import::parse((string)json_encode($data), 'set.json');
+        self::assertSame([$r, 0], Import::swap($r, 'fr'), 'already in the language of the site');
+        self::assertSame([$r, 0], Import::swap($r, 'es'), 'no texts in that language');
+        [$s, $missing] = Import::swap($r, 'de');
+        self::assertSame(1, $missing, 'the third question has no German text');
+        self::assertSame(['Hausordnung', 'de', ['en', 'fr']], [$s['set']['name'], $s['set']['locale'], array_keys($s['set']['texts'])]);
+        self::assertSame(['Règlement', 'Brandschutz', 'Incendie'], [$s['set']['texts']['fr']['name'], $s['courses'][0]['name'], $s['courses'][0]['texts']['fr']['name']]);
+        [$first, $second, $third] = $s['courses'][0]['questions'];
+        self::assertSame(['Welche Nummer?', 'Die 112.', 'Telefon', ['110', '112'], [false, true]], [$first['question'], $first['explanation'], $first['image_alt'], array_column($first['answers'], 't'), array_column($first['answers'], 'right')]);
+        self::assertSame(['Quel numéro ?', 'Le 112.', ['110', '112']], [$first['texts']['fr']['question'], $first['texts']['fr']['explanation'], $first['texts']['fr']['answers']]);
+        self::assertSame(['Welche Brände?', ['A', 'B'], 'hard'], [$second['question'], array_column($second['answers'], 't'), $second['level']], 'answers at other places keep the file\'s');
+        self::assertSame(['Où sortir ?', ['fr']], [$third['question'], array_keys($third['texts'])]);
+    }
+
     public function testSlug(): void
     {
         self::assertSame(['hausordnung-fuer-gaeste', 'set', 'crepe-a-la-francaise'], array_map([Import::class, 'slug'], ['Hausordnung für Gäste', '!!!', 'Crêpe à la française']));

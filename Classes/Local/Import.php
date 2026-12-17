@@ -337,6 +337,64 @@ final class Import
         return $result;
     }
 
+    /**
+     * A JSON in another language than the main language of the site, with a translation into that main language: its
+     * translation becomes the originals and the language of the file a translation (records of TYPO3 are originals
+     * only in the main language). A text missing in the main language keeps the one of the file.
+     *
+     * @return array{0:array,1:int} the read file in the main language, questions without a text in it
+     */
+    public static function swap(array $result, string $to): array
+    {
+        $from = (string)($result['set']['locale'] ?? '');
+        if ($from === '' || $to === '' || $from === $to || !isset($result['set']['texts'][$to])) {
+            return [$result, 0];
+        }
+        $missing = 0;
+        $name = self::line((string)($result['set']['texts'][$to]['name'] ?? ''), 190);
+        $texts = $result['set']['texts'];
+        unset($texts[$to]);
+        $texts[$from] = ['name' => (string)$result['set']['name']];
+        $result['set'] = array_merge($result['set'], ['name' => $name !== '' ? $name : $result['set']['name'], 'locale' => $to, 'texts' => $texts]);
+        foreach ($result['courses'] as $c => $course) {
+            $name = self::line((string)($course['texts'][$to]['name'] ?? ''), 190);
+            $texts = $course['texts'];
+            unset($texts[$to]);
+            $texts[$from] = ['name' => $course['name']];
+            $result['courses'][$c]['name'] = $name !== '' ? $name : $course['name'];
+            $result['courses'][$c]['texts'] = $texts;
+            foreach ($course['questions'] as $q => $question) {
+                $text = (array)($question['texts'][$to] ?? []);
+                $texts = $question['texts'];
+                unset($texts[$to]);
+                $texts[$from] = [
+                    'question' => $question['question'],
+                    'explanation' => $question['explanation'],
+                    'image_alt' => (string)($question['image_alt'] ?? ''),
+                    'answers' => array_column($question['answers'], 't'),
+                ];
+                $answers = array_values(array_map('strval', (array)($text['answers'] ?? [])));
+                // Answers only when they stand at the same places; each empty one keeps the file's.
+                $fits = count($answers) === count($question['answers']);
+                [$clean] = self::anyText($text) ? self::validate([
+                    'question' => trim((string)($text['question'] ?? '')) !== '' ? (string)$text['question'] : $question['question'],
+                    'answers' => array_map(static fn($a, $i) => ['t' => $fits && trim($answers[$i]) !== '' ? $answers[$i] : $a['t'], 'right' => $a['right']], $question['answers'], array_keys($question['answers'])),
+                    'level' => $question['level'],
+                    'explanation' => (string)($text['explanation'] ?? ''),
+                ]) : [null];
+                if ($clean === null) {
+                    ++$missing;
+                    $clean = $question;
+                } else {
+                    $clean['image_alt'] = self::line((string)($text['image_alt'] ?? ''), 255);
+                }
+                $clean['texts'] = $texts;
+                $result['courses'][$c]['questions'][$q] = $clean;
+            }
+        }
+        return [$result, $missing];
+    }
+
     /** Two-letter code of a locale (de_DE, fr-FR, de_DE_formal, en.UTF-8 …), or ''. */
     public static function code(string $locale): string
     {
@@ -377,6 +435,39 @@ final class Import
             }
         }
         return $out;
+    }
+
+    /**
+     * What the import does with the language of the file on the site of a page.
+     *
+     * @return array{0:string,1:string} kind ('' nothing to say, csv, swap, mismatch) and text
+     */
+    public static function languageNote(array $result, int $pid): array
+    {
+        $site = self::site($pid);
+        if ($site === null) {
+            return ['', ''];
+        }
+        $default = $site->getDefaultLanguage();
+        $own = self::code(self::locale($default));
+        $title = (string)$default->getTitle();
+        $from = (string)($result['set']['locale'] ?? '');
+        if ($from === '') {
+            return self::languages($pid) !== [] ? ['csv', T::f('A CSV file names no language: its texts are saved in the default language of the site (%s).', $title)] : ['', ''];
+        }
+        if ($from === $own) {
+            return ['', ''];
+        }
+        $name = (string)(GeneralUtility::makeInstance(\TYPO3\CMS\Core\Localization\Locales::class)->getLanguages()[$from] ?? strtoupper($from));
+        foreach (self::languages($pid) as $language) {
+            if ($language['code'] === $from) {
+                $name = $language['title'];
+            }
+        }
+        if (isset($result['set']['texts'][$own])) {
+            return ['swap', T::f('The file is in %1$s. Its texts in %2$s, the default language of the site, become the originals, %1$s a translation.', $name, $title)];
+        }
+        return ['mismatch', T::f('The file is in %1$s and has no texts in %2$s, the default language of the site: they are saved as %2$s originals. Better import it into a folder of a site with the default language %1$s.', $name, $title)];
     }
 
     /** Locale of the default language of the site of a page (de_DE …), '' without a site. */
@@ -518,6 +609,14 @@ final class Import
             $languages[$language['code']] = $id;
         }
         $own = self::code(self::defaultLocale($pid));
+        [$kind, $note] = self::languageNote($result, $pid);
+        if ($kind === 'swap' || $kind === 'mismatch') {
+            $hints[] = $note;
+        }
+        [$result, $missing] = self::swap($result, $own);
+        if ($missing > 0) {
+            $hints[] = T::n('%d question has no usable text in the default language of the site and keeps the one of the file.', '%d questions have no usable text in the default language of the site and keep the one of the file.', $missing);
+        }
         $wanted = array_keys((array)($result['set']['texts'] ?? []));
         foreach ($wanted as $code) {
             if ($code === $own) {

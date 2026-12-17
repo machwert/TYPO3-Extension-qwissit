@@ -252,6 +252,8 @@ final class Endpoints
             'locale' => $block['settings']['source'] === 'local' ? (string)$this->env->languageId : '',
             // Where the player loads its files from: part of the signed call, the browser cannot choose it.
             'base' => $this->env->proxyBase(),
+            // The address of this page: Qwissit lets the player be framed there if it is a reported address.
+            'origin' => $this->env->origin(),
         ];
     }
 
@@ -410,6 +412,7 @@ final class Endpoints
                 'course' => $block['settings']['course'],
                 'lang' => $this->env->langCode,
                 'base' => $this->env->proxyBase(),
+                'origin' => $this->env->origin(),
             ], true, Client::ROUND_TIMEOUT);
         } catch (ApiError $e) {
             return ['token' => '', 'message' => T::__('The learning page cannot be loaded at the moment.')];

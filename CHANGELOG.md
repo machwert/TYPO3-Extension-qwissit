@@ -2,6 +2,22 @@
 
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3 11.5 (2.1.0 = 1.1.0).
 
+## 2.3.0 / 1.3.0 – 17 December 2026
+
+- Languages under domains of their own: connecting reports the domains of all languages of the site, and a round
+  starts with the address of its page. The player now runs on `example.de` as well as on `example.com`; one licence
+  holds for all of them. Versions before could play only under the base of the site.
+- Settings: says what a licence applies to (all pages of this site, with its domains). If the addresses of the site
+  changed (new language domain, domain move), a box shows reported and current addresses and reports them again after
+  a confirmation – never by itself, so a staging copy with a copy of the database leaves the website alone.
+- Renamed site identifier: the site finds its connection again by its address and keeps licences and pseudonyms. With
+  several former connections of this address the module lets the admin choose one.
+
+- Import of own sets: a JSON in another language than the default language of the site (e.g. a German WordPress set
+  on an English site) gave its texts to the default language and dropped the translation into it. Now the texts in
+  the default language become the originals and the language of the file a translation. Without such a translation
+  the preview warns; for a CSV it names the language the texts go into.
+
 ## 2.2.1 / 1.2.1 – 16 December 2026
 
 - Colours: the main colour (circles of the courses, chosen level) is empty by default the colour of the set of the

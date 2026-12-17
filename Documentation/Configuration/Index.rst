@@ -42,6 +42,40 @@ The site address comes from the site configuration. If the base of the
 site is only a path (for example `/`), the extension adds the host of
 the current request.
 
+..  _addresses:
+
+Languages under domains of their own
+------------------------------------
+
+A licence applies to all pages of the site, also to languages with a
+domain of their own (for example `example.com` and `example.de`).
+Connecting reports the base of the site and the domains of all its
+languages to Qwissit; the player runs only under these addresses.
+Languages under a path of the same domain (`/de/`) need nothing.
+
+If the addresses change later – a new language with its own domain, or
+the website moves to another domain – the area :guilabel:`Settings`
+shows the reported and the current addresses. :guilabel:`Update
+addresses at Qwissit` reports them again after a confirmation. Licences,
+rounds and progress stay with the connection.
+
+The extension never reports addresses by itself: a copy of the website
+(staging, test) with a copy of the database shows the box too. Leave it
+there – a copy is an installation of its own, and reporting from it
+would move the website's licences to the copy's address.
+
+..  _renamed-site:
+
+Renamed site identifier
+-----------------------
+
+The connection belongs to the identifier of the site. After renaming
+it, the extension finds the connection again by the address of the site
+and keeps using it, with its licences and the pseudonyms of the
+learners. If several former connections have this address, the area
+:guilabel:`Settings` lists them under :guilabel:`Earlier connections of
+this address`; :guilabel:`Take over this connection` chooses one.
+
 ..  _licences:
 
 Licences
@@ -49,8 +83,10 @@ Licences
 
 Free sets need no licence. Paid sets run as a trial (a few questions)
 until the site has a licence for them. A licence is for everyone on this
-website, with no limit on the number of people. It runs for a fixed
-term and ends by itself.
+website, with no limit on the number of people, and for all its pages
+and languages (see :ref:`addresses`). Every other site in
+:guilabel:`Site Management` is a website of its own with its own
+licences. A licence runs for a fixed term and ends by itself.
 
 Get a licence
     :guilabel:`Get a licence` opens the purchase page of Qwissit in the
