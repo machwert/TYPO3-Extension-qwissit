@@ -19,6 +19,14 @@
 				<source>The suggestion could not be sent: %s</source>
 				<target state="translated">La proposition n’a pas pu être envoyée : %s</target>
 			</trans-unit>
+			<trans-unit id="Get a licence" resname="Get a licence">
+				<source>Get a licence</source>
+				<target state="translated">Obtenir une licence</target>
+			</trans-unit>
+			<trans-unit id="Search sets" resname="Search sets">
+				<source>Search sets</source>
+				<target state="translated">Rechercher des séries</target>
+			</trans-unit>
 			<trans-unit id="Own sets of this site" resname="Own sets of this site">
 				<source>Own sets of this site</source>
 				<target state="translated">Séries propres à ce site</target>
@@ -55,6 +63,10 @@
 				<source>Course %s (not available)</source>
 				<target state="translated">Cours %s (non disponible)</target>
 			</trans-unit>
+			<trans-unit id="Not found." resname="Not found.">
+				<source>Not found.</source>
+				<target state="translated">Introuvable.</target>
+			</trans-unit>
 			<trans-unit id="Sorry, you are not allowed to do that." resname="Sorry, you are not allowed to do that.">
 				<source>Sorry, you are not allowed to do that.</source>
 				<target state="translated">Désolé, tu n’as pas le droit de faire cela.</target>
@@ -67,9 +79,9 @@
 				<source>Results</source>
 				<target state="translated">Résultats</target>
 			</trans-unit>
-			<trans-unit id="Own sets" resname="Own sets">
-				<source>Own sets</source>
-				<target state="translated">Séries personnelles</target>
+			<trans-unit id="Sets" resname="Sets">
+				<source>Sets</source>
+				<target state="translated">Séries</target>
 			</trans-unit>
 			<trans-unit id="Settings" resname="Settings">
 				<source>Settings</source>
@@ -291,10 +303,6 @@
 				<source>Suggest a set to us – for an exam, a subject or a curriculum. We usually create new sets within 3 working days; then you find it here in the choice.</source>
 				<target state="translated">Propose-nous une série : pour un examen, une matière ou un programme. Nous créons généralement les nouvelles séries sous 3 jours ouvrables ; tu la trouveras ensuite ici dans la liste.</target>
 			</trans-unit>
-			<trans-unit id="Get a licence" resname="Get a licence">
-				<source>Get a licence</source>
-				<target state="translated">Obtenir une licence</target>
-			</trans-unit>
 			<trans-unit id="The purchase page of Qwissit opens in this window. Afterwards it leads back here." resname="The purchase page of Qwissit opens in this window. Afterwards it leads back here.">
 				<source>The purchase page of Qwissit opens in this window. Afterwards it leads back here.</source>
 				<target state="translated">La page d’achat de Qwissit s’ouvre dans cette fenêtre. Ensuite, elle te ramène ici.</target>
@@ -398,10 +406,6 @@
 			<trans-unit id="Qwissit has blocked the connection of this site: rounds cannot start, results already saved stay on this website. Questions to contact@qwissit.com." resname="Qwissit has blocked the connection of this site: rounds cannot start, results already saved stay on this website. Questions to contact@qwissit.com.">
 				<source>Qwissit has blocked the connection of this site: rounds cannot start, results already saved stay on this website. Questions to contact@qwissit.com.</source>
 				<target state="translated">Qwissit a bloqué la connexion de ce site : les manches ne peuvent pas démarrer, les résultats déjà enregistrés restent sur ce site web. Questions à contact@qwissit.com.</target>
-			</trans-unit>
-			<trans-unit id="Not found." resname="Not found.">
-				<source>Not found.</source>
-				<target state="translated">Introuvable.</target>
 			</trans-unit>
 			<trans-unit id="Connecting failed: %s" resname="Connecting failed: %s">
 				<source>Connecting failed: %s</source>
@@ -623,25 +627,169 @@
 				<source>The data at Qwissit were deleted as well.</source>
 				<target state="translated">Les données chez Qwissit ont également été supprimées.</target>
 			</trans-unit>
-			<trans-unit id="Own sets are records in a folder of the page tree: set, courses, questions with 2 to 6 answers. They run on this website without Qwissit, without a licence and without limits. Translate them like other records into the languages of the site." resname="Own sets are records in a folder of the page tree: set, courses, questions with 2 to 6 answers. They run on this website without Qwissit, without a licence and without limits. Translate them like other records into the languages of the site.">
-				<source>Own sets are records in a folder of the page tree: set, courses, questions with 2 to 6 answers. They run on this website without Qwissit, without a licence and without limits. Translate them like other records into the languages of the site.</source>
-				<target state="translated">Les séries propres sont des enregistrements dans un dossier de l’arborescence : série, cours, questions avec 2 à 6 réponses. Elles fonctionnent sur ce site sans Qwissit, sans licence et sans limites. On les traduit comme d’autres enregistrements dans les langues du site.</target>
+			<trans-unit id="Shows the logged-in visitor their own Qwissit results." resname="Shows the logged-in visitor their own Qwissit results.">
+				<source>Shows the logged-in visitor their own Qwissit results.</source>
+				<target state="translated">Affiche au visiteur connecté ses propres résultats Qwissit.</target>
 			</trans-unit>
-			<trans-unit id="New set in the folder" resname="New set in the folder">
-				<source>New set in the folder</source>
-				<target state="translated">Nouvelle série dans le dossier</target>
+			<trans-unit id="Qwissit: choose a set in the content element." resname="Qwissit: choose a set in the content element.">
+				<source>Qwissit: choose a set in the content element.</source>
+				<target state="translated">Qwissit : choisis une série dans l’élément de contenu.</target>
+			</trans-unit>
+			<trans-unit id="Set %s" resname="Set %s">
+				<source>Set %s</source>
+				<target state="translated">Série %s</target>
+			</trans-unit>
+			<trans-unit id="Whole set: list of all courses" resname="Whole set: list of all courses">
+				<source>Whole set: list of all courses</source>
+				<target state="translated">Série complète : liste de tous les cours</target>
+			</trans-unit>
+			<trans-unit id="Exam of the whole set" resname="Exam of the whole set">
+				<source>Exam of the whole set</source>
+				<target state="translated">Examen de toute la série</target>
+			</trans-unit>
+			<trans-unit id="Course %d" resname="Course %d">
+				<source>Course %d</source>
+				<target state="translated">Cours %d</target>
+			</trans-unit>
+			<trans-unit id="Guests may play" resname="Guests may play">
+				<source>Guests may play</source>
+				<target state="translated">Les invités peuvent jouer</target>
+			</trans-unit>
+			<trans-unit id="Only logged-in users play" resname="Only logged-in users play">
+				<source>Only logged-in users play</source>
+				<target state="translated">Seuls les utilisateurs connectés jouent</target>
+			</trans-unit>
+			<trans-unit id="Free" resname="Free">
+				<source>Free</source>
+				<target state="translated">Gratuit</target>
+			</trans-unit>
+			<trans-unit id="Licence active" resname="Licence active">
+				<source>Licence active</source>
+				<target state="translated">Licence active</target>
+			</trans-unit>
+			<trans-unit id="Trial" resname="Trial">
+				<source>Trial</source>
+				<target state="translated">Essai</target>
+			</trans-unit>
+			<trans-unit id="Licence expired" resname="Licence expired">
+				<source>Licence expired</source>
+				<target state="translated">Licence expirée</target>
+			</trans-unit>
+			<trans-unit id="Licence needed" resname="Licence needed">
+				<source>Licence needed</source>
+				<target state="translated">Licence nécessaire</target>
+			</trans-unit>
+			<trans-unit id="The set could not be copied: %s" resname="The set could not be copied: %s">
+				<source>The set could not be copied: %s</source>
+				<target state="translated">La série n’a pas pu être copiée : %s</target>
+			</trans-unit>
+			<trans-unit id="%s (copy)" resname="%s (copy)">
+				<source>%s (copy)</source>
+				<target state="translated">%s (copie)</target>
+			</trans-unit>
+			<trans-unit id="“%s” was copied." resname="“%s” was copied.">
+				<source>“%s” was copied.</source>
+				<target state="translated">« %s » a été copiée.</target>
+			</trans-unit>
+			<trans-unit id="The set could not be deleted: %s" resname="The set could not be deleted: %s">
+				<source>The set could not be deleted: %s</source>
+				<target state="translated">La série n’a pas pu être supprimée : %s</target>
+			</trans-unit>
+			<trans-unit id="“%s” was deleted." resname="“%s” was deleted.">
+				<source>“%s” was deleted.</source>
+				<target state="translated">« %s » a été supprimée.</target>
+			</trans-unit>
+			<trans-unit id="The translation could not be created: %s" resname="The translation could not be created: %s">
+				<source>The translation could not be created: %s</source>
+				<target state="translated">La traduction n’a pas pu être créée : %s</target>
+			</trans-unit>
+			<trans-unit id="The page could not be created: %s" resname="The page could not be created: %s">
+				<source>The page could not be created: %s</source>
+				<target state="translated">La page n’a pas pu être créée : %s</target>
+			</trans-unit>
+			<trans-unit id="Import" resname="Import">
+				<source>Import</source>
+				<target state="translated">Importer</target>
+			</trans-unit>
+			<trans-unit id="In use" resname="In use">
+				<source>In use</source>
+				<target state="translated">Utilisées</target>
+			</trans-unit>
+			<trans-unit id="Add" resname="Add">
+				<source>Add</source>
+				<target state="translated">Ajouter</target>
+			</trans-unit>
+			<trans-unit id="Own sets" resname="Own sets">
+				<source>Own sets</source>
+				<target state="translated">Séries personnelles</target>
+			</trans-unit>
+			<trans-unit id="No own set is in a content element yet. New sets and sets not used yet are under" resname="No own set is in a content element yet. New sets and sets not used yet are under">
+				<source>No own set is in a content element yet. New sets and sets not used yet are under</source>
+				<target state="translated">Aucune série propre n’est encore dans un élément de contenu. Les nouvelles séries et celles pas encore utilisées sont sous</target>
+			</trans-unit>
+			<trans-unit id="Sets of Qwissit on this website" resname="Sets of Qwissit on this website">
+				<source>Sets of Qwissit on this website</source>
+				<target state="translated">Séries de Qwissit sur ce site</target>
+			</trans-unit>
+			<trans-unit id="No set of Qwissit is in a content element of this site yet." resname="No set of Qwissit is in a content element of this site yet.">
+				<source>No set of Qwissit is in a content element of this site yet.</source>
+				<target state="translated">Aucune série de Qwissit n’est encore dans un élément de contenu de ce site.</target>
+			</trans-unit>
+			<trans-unit id="No own sets yet. A set has courses, and each course has questions in the levels Easy, Medium and Hard. They run on this website without Qwissit, without a licence and without limits." resname="No own sets yet. A set has courses, and each course has questions in the levels Easy, Medium and Hard. They run on this website without Qwissit, without a licence and without limits.">
+				<source>No own sets yet. A set has courses, and each course has questions in the levels Easy, Medium and Hard. They run on this website without Qwissit, without a licence and without limits.</source>
+				<target state="translated">Pas encore de séries propres. Une série a des cours, et chaque cours a des questions aux niveaux Facile, Moyen et Difficile. Elles fonctionnent sur ce site sans Qwissit, sans licence et sans limites.</target>
+			</trans-unit>
+			<trans-unit id="Import questions" resname="Import questions">
+				<source>Import questions</source>
+				<target state="translated">Importer des questions</target>
 			</trans-unit>
 			<trans-unit id="To create a set, first create a folder in the page tree (page type &quot;Folder&quot;) on which you may edit content." resname="To create a set, first create a folder in the page tree (page type &quot;Folder&quot;) on which you may edit content.">
 				<source>To create a set, first create a folder in the page tree (page type "Folder") on which you may edit content.</source>
 				<target state="translated">Pour créer une série, créez d’abord un dossier dans l’arborescence (type de page « Dossier ») où vous pouvez modifier du contenu.</target>
 			</trans-unit>
-			<trans-unit id="There are no own sets yet, or none in a folder you can reach." resname="There are no own sets yet, or none in a folder you can reach.">
-				<source>There are no own sets yet, or none in a folder you can reach.</source>
-				<target state="translated">Il n’y a pas encore de séries propres, ou aucune dans un dossier auquel vous avez accès.</target>
+			<trans-unit id="%d not used yet" resname="%d not used yet">
+				<source>%d not used yet</source>
+				<target state="translated">%d pas encore utilisée(s)</target>
 			</trans-unit>
-			<trans-unit id="Folder" resname="Folder">
-				<source>Folder</source>
-				<target state="translated">Dossier</target>
+			<trans-unit id="Every own set is in a content element." resname="Every own set is in a content element.">
+				<source>Every own set is in a content element.</source>
+				<target state="translated">Chaque série propre est dans un élément de contenu.</target>
+			</trans-unit>
+			<trans-unit id="New set" resname="New set">
+				<source>New set</source>
+				<target state="translated">Nouvelle série</target>
+			</trans-unit>
+			<trans-unit id="in “%s”" resname="in “%s”">
+				<source>in “%s”</source>
+				<target state="translated">dans « %s »</target>
+			</trans-unit>
+			<trans-unit id="Website" resname="Website">
+				<source>Website</source>
+				<target state="translated">Site web</target>
+			</trans-unit>
+			<trans-unit id="Sets of Qwissit" resname="Sets of Qwissit">
+				<source>Sets of Qwissit</source>
+				<target state="translated">Séries de Qwissit</target>
+			</trans-unit>
+			<trans-unit id="This site is not connected with Qwissit yet. Once it is, the sets of Qwissit appear here." resname="This site is not connected with Qwissit yet. Once it is, the sets of Qwissit appear here.">
+				<source>This site is not connected with Qwissit yet. Once it is, the sets of Qwissit appear here.</source>
+				<target state="translated">Ce site n’est pas encore connecté à Qwissit. Ensuite, les séries de Qwissit apparaissent ici.</target>
+			</trans-unit>
+			<trans-unit id="Qwissit cannot be reached at the moment. The list shows the sets as last known, without the ends of the licences." resname="Qwissit cannot be reached at the moment. The list shows the sets as last known, without the ends of the licences.">
+				<source>Qwissit cannot be reached at the moment. The list shows the sets as last known, without the ends of the licences.</source>
+				<target state="translated">Qwissit est injoignable pour le moment. La liste montre les séries dans leur dernier état connu, sans la fin des licences.</target>
+			</trans-unit>
+			<trans-unit id="Open in the page module" resname="Open in the page module">
+				<source>Open in the page module</source>
+				<target state="translated">Ouvrir dans le module Page</target>
+			</trans-unit>
+			<trans-unit id="Name" resname="Name">
+				<source>Name</source>
+				<target state="translated">Nom</target>
+			</trans-unit>
+			<trans-unit id="Languages" resname="Languages">
+				<source>Languages</source>
+				<target state="translated">Langues</target>
 			</trans-unit>
 			<trans-unit id="Courses" resname="Courses">
 				<source>Courses</source>
@@ -651,29 +799,193 @@
 				<source>Questions</source>
 				<target state="translated">Questions</target>
 			</trans-unit>
-			<trans-unit id="Translations" resname="Translations">
-				<source>Translations</source>
-				<target state="translated">Traductions</target>
+			<trans-unit id="Used on" resname="Used on">
+				<source>Used on</source>
+				<target state="translated">Utilisée sur</target>
+			</trans-unit>
+			<trans-unit id="Changed" resname="Changed">
+				<source>Changed</source>
+				<target state="translated">Modifiée</target>
+			</trans-unit>
+			<trans-unit id="Edit in the form" resname="Edit in the form">
+				<source>Edit in the form</source>
+				<target state="translated">Modifier dans le formulaire</target>
+			</trans-unit>
+			<trans-unit id="Folder" resname="Folder">
+				<source>Folder</source>
+				<target state="translated">Dossier</target>
+			</trans-unit>
+			<trans-unit id="List module" resname="List module">
+				<source>List module</source>
+				<target state="translated">Module Liste</target>
+			</trans-unit>
+			<trans-unit id="Put on a new page" resname="Put on a new page">
+				<source>Put on a new page</source>
+				<target state="translated">Mettre sur une nouvelle page</target>
+			</trans-unit>
+			<trans-unit id="%s: original language" resname="%s: original language">
+				<source>%s: original language</source>
+				<target state="translated">%s : langue d’origine</target>
+			</trans-unit>
+			<trans-unit id="%s: translated" resname="%s: translated">
+				<source>%s: translated</source>
+				<target state="translated">%s : traduite</target>
+			</trans-unit>
+			<trans-unit id="%1$s: partly translated (%2$d of %3$d texts)" resname="%1$s: partly translated (%2$d of %3$d texts)">
+				<source>%1$s: partly translated (%2$d of %3$d texts)</source>
+				<target state="translated">%1$s : traduite en partie (%2$d textes sur %3$d)</target>
+			</trans-unit>
+			<trans-unit id="Create translation: %s" resname="Create translation: %s">
+				<source>Create translation: %s</source>
+				<target state="translated">Créer une traduction : %s</target>
+			</trans-unit>
+			<trans-unit id="%s: not translated" resname="%s: not translated">
+				<source>%s: not translated</source>
+				<target state="translated">%s : non traduite</target>
+			</trans-unit>
+			<trans-unit id="Copy" resname="Copy">
+				<source>Copy</source>
+				<target state="translated">Copier</target>
 			</trans-unit>
 			<trans-unit id="Export" resname="Export">
 				<source>Export</source>
 				<target state="translated">Export</target>
 			</trans-unit>
-			<trans-unit id="translated" resname="translated">
-				<source>translated</source>
-				<target state="translated">traduite</target>
+			<trans-unit id="Delete" resname="Delete">
+				<source>Delete</source>
+				<target state="translated">Supprimer</target>
 			</trans-unit>
-			<trans-unit id="partly" resname="partly">
-				<source>partly</source>
-				<target state="translated">en partie</target>
+			<trans-unit id="until %s" resname="until %s">
+				<source>until %s</source>
+				<target state="translated">jusqu’au %s</target>
 			</trans-unit>
-			<trans-unit id="missing" resname="missing">
-				<source>missing</source>
-				<target state="translated">manquante</target>
+			<trans-unit id="Licence" resname="Licence">
+				<source>Licence</source>
+				<target state="translated">Licence</target>
 			</trans-unit>
-			<trans-unit id="Import questions" resname="Import questions">
-				<source>Import questions</source>
-				<target state="translated">Importer des questions</target>
+			<trans-unit id="%s: page translated, element visible" resname="%s: page translated, element visible">
+				<source>%s: page translated, element visible</source>
+				<target state="translated">%s : page traduite, élément visible</target>
+			</trans-unit>
+			<trans-unit id="%s: page hidden, or the element is hidden or missing" resname="%s: page hidden, or the element is hidden or missing">
+				<source>%s: page hidden, or the element is hidden or missing</source>
+				<target state="translated">%s : page masquée, ou l’élément est masqué ou manquant</target>
+			</trans-unit>
+			<trans-unit id="Translate the page with the element: %s" resname="Translate the page with the element: %s">
+				<source>Translate the page with the element: %s</source>
+				<target state="translated">Traduire la page avec l’élément : %s</target>
+			</trans-unit>
+			<trans-unit id="%s: no page yet" resname="%s: no page yet">
+				<source>%s: no page yet</source>
+				<target state="translated">%s : pas encore de page</target>
+			</trans-unit>
+			<trans-unit id="%s: the set does not have this language" resname="%s: the set does not have this language">
+				<source>%s: the set does not have this language</source>
+				<target state="translated">%s : la série n’a pas cette langue</target>
+			</trans-unit>
+			<trans-unit id="More sets of Qwissit" resname="More sets of Qwissit">
+				<source>More sets of Qwissit</source>
+				<target state="translated">Autres séries de Qwissit</target>
+			</trans-unit>
+			<trans-unit id="Put one of these sets on a new page: a hidden page with the Qwissit element opens in the page module." resname="Put one of these sets on a new page: a hidden page with the Qwissit element opens in the page module.">
+				<source>Put one of these sets on a new page: a hidden page with the Qwissit element opens in the page module.</source>
+				<target state="translated">Place une de ces séries sur une nouvelle page : une page masquée avec l’élément Qwissit s’ouvre dans le module Page.</target>
+			</trans-unit>
+			<trans-unit id="%s: the set has this language" resname="%s: the set has this language">
+				<source>%s: the set has this language</source>
+				<target state="translated">%s : la série a cette langue</target>
+			</trans-unit>
+			<trans-unit id="No set matches the search." resname="No set matches the search.">
+				<source>No set matches the search.</source>
+				<target state="translated">Aucune série ne correspond à la recherche.</target>
+			</trans-unit>
+			<trans-unit id="Every set of Qwissit that runs on this site is in a content element." resname="Every set of Qwissit that runs on this site is in a content element.">
+				<source>Every set of Qwissit that runs on this site is in a content element.</source>
+				<target state="translated">Chaque série de Qwissit qui fonctionne sur ce site est dans un élément de contenu.</target>
+			</trans-unit>
+			<trans-unit id="Show more" resname="Show more">
+				<source>Show more</source>
+				<target state="translated">Afficher plus</target>
+			</trans-unit>
+			<trans-unit id="Suggest a set to us – for an exam, a subject or a curriculum." resname="Suggest a set to us – for an exam, a subject or a curriculum.">
+				<source>Suggest a set to us – for an exam, a subject or a curriculum.</source>
+				<target state="translated">Propose-nous une série – pour un examen, une matière ou un programme.</target>
+			</trans-unit>
+			<trans-unit id="Suggest a set" resname="Suggest a set">
+				<source>Suggest a set</source>
+				<target state="translated">Proposer une série</target>
+			</trans-unit>
+			<trans-unit id="An administrator can suggest a new set to Qwissit under Settings." resname="An administrator can suggest a new set to Qwissit under Settings.">
+				<source>An administrator can suggest a new set to Qwissit under Settings.</source>
+				<target state="translated">Un administrateur peut proposer une nouvelle série à Qwissit sous Réglages.</target>
+			</trans-unit>
+			<trans-unit id="%1$s and %2$s are deleted, with their translations. Results of the learners stay under Results." resname="%1$s and %2$s are deleted, with their translations. Results of the learners stay under Results.">
+				<source>%1$s and %2$s are deleted, with their translations. Results of the learners stay under Results.</source>
+				<target state="translated">%1$s et %2$s sont supprimés, avec leurs traductions. Les résultats des apprenants restent sous Résultats.</target>
+			</trans-unit>
+			<trans-unit id="Content elements on %s show “Set not found” afterwards." resname="Content elements on %s show “Set not found” afterwards.">
+				<source>Content elements on %s show “Set not found” afterwards.</source>
+				<target state="translated">Les éléments de contenu sur %s affichent ensuite « Série introuvable ».</target>
+			</trans-unit>
+			<trans-unit id="Like every delete in TYPO3, the records can be restored from the recycler." resname="Like every delete in TYPO3, the records can be restored from the recycler.">
+				<source>Like every delete in TYPO3, the records can be restored from the recycler.</source>
+				<target state="translated">Comme pour toute suppression dans TYPO3, les enregistrements peuvent être restaurés depuis la corbeille.</target>
+			</trans-unit>
+			<trans-unit id="Delete “%s”?" resname="Delete “%s”?">
+				<source>Delete “%s”?</source>
+				<target state="translated">Supprimer « %s » ?</target>
+			</trans-unit>
+			<trans-unit id="Delete set" resname="Delete set">
+				<source>Delete set</source>
+				<target state="translated">Supprimer la série</target>
+			</trans-unit>
+			<trans-unit id="TYPO3 creates the %s records of the set, its courses, questions and answers with the texts of the original and opens the form. Then replace the texts." resname="TYPO3 creates the %s records of the set, its courses, questions and answers with the texts of the original and opens the form. Then replace the texts.">
+				<source>TYPO3 creates the %s records of the set, its courses, questions and answers with the texts of the original and opens the form. Then replace the texts.</source>
+				<target state="translated">TYPO3 crée les enregistrements en %s de la série, de ses cours, questions et réponses avec les textes de l’original et ouvre le formulaire. Remplace ensuite les textes.</target>
+			</trans-unit>
+			<trans-unit id="Translate “%1$s” into %2$s" resname="Translate “%1$s” into %2$s">
+				<source>Translate “%1$s” into %2$s</source>
+				<target state="translated">Traduire « %1$s » en %2$s</target>
+			</trans-unit>
+			<trans-unit id="Create translation" resname="Create translation">
+				<source>Create translation</source>
+				<target state="translated">Créer la traduction</target>
+			</trans-unit>
+			<trans-unit id="TYPO3 creates the %1$s page with the Qwissit element (mode “Translate”) and opens it in the page module. The element shows the questions in %1$s by itself; the page stays hidden until you publish it." resname="TYPO3 creates the %1$s page with the Qwissit element (mode “Translate”) and opens it in the page module. The element shows the questions in %1$s by itself; the page stays hidden until you publish it.">
+				<source>TYPO3 creates the %1$s page with the Qwissit element (mode “Translate”) and opens it in the page module. The element shows the questions in %1$s by itself; the page stays hidden until you publish it.</source>
+				<target state="translated">TYPO3 crée la page en %1$s avec l’élément Qwissit (mode « Traduire ») et l’ouvre dans le module Page. L’élément affiche les questions en %1$s de lui-même ; la page reste masquée jusqu’à ce que tu la publies.</target>
+			</trans-unit>
+			<trans-unit id="Other content of the page is not translated here: translate it in the page module as usual." resname="Other content of the page is not translated here: translate it in the page module as usual.">
+				<source>Other content of the page is not translated here: translate it in the page module as usual.</source>
+				<target state="translated">Les autres contenus de la page ne sont pas traduits ici : traduis-les comme d’habitude dans le module Page.</target>
+			</trans-unit>
+			<trans-unit id="Translate page “%1$s” into %2$s" resname="Translate page “%1$s” into %2$s">
+				<source>Translate page “%1$s” into %2$s</source>
+				<target state="translated">Traduire la page « %1$s » en %2$s</target>
+			</trans-unit>
+			<trans-unit id="A hidden page with one Qwissit content element for the whole set is created and opens in the page module. Make it visible there when it is ready." resname="A hidden page with one Qwissit content element for the whole set is created and opens in the page module. Make it visible there when it is ready.">
+				<source>A hidden page with one Qwissit content element for the whole set is created and opens in the page module. Make it visible there when it is ready.</source>
+				<target state="translated">Une page masquée avec un élément de contenu Qwissit pour toute la série est créée et s’ouvre dans le module Page. Rends-la visible quand elle est prête.</target>
+			</trans-unit>
+			<trans-unit id="Title of the page" resname="Title of the page">
+				<source>Title of the page</source>
+				<target state="translated">Titre de la page</target>
+			</trans-unit>
+			<trans-unit id="Below the page" resname="Below the page">
+				<source>Below the page</source>
+				<target state="translated">Sous la page</target>
+			</trans-unit>
+			<trans-unit id="Only pages of the chosen website on which you may create pages. The element follows the language of the page." resname="Only pages of the chosen website on which you may create pages. The element follows the language of the page.">
+				<source>Only pages of the chosen website on which you may create pages. The element follows the language of the page.</source>
+				<target state="translated">Uniquement les pages du site choisi sous lesquelles tu peux créer des pages. L’élément suit la langue de la page.</target>
+			</trans-unit>
+			<trans-unit id="Put “%s” on a new page" resname="Put “%s” on a new page">
+				<source>Put “%s” on a new page</source>
+				<target state="translated">Placer « %s » sur une nouvelle page</target>
+			</trans-unit>
+			<trans-unit id="Create page" resname="Create page">
+				<source>Create page</source>
+				<target state="translated">Créer la page</target>
 			</trans-unit>
 			<trans-unit id="File" resname="File">
 				<source>File</source>
@@ -771,38 +1083,6 @@
 				<source>Set not found.</source>
 				<target state="translated">Série introuvable.</target>
 			</trans-unit>
-			<trans-unit id="Shows the logged-in visitor their own Qwissit results." resname="Shows the logged-in visitor their own Qwissit results.">
-				<source>Shows the logged-in visitor their own Qwissit results.</source>
-				<target state="translated">Affiche au visiteur connecté ses propres résultats Qwissit.</target>
-			</trans-unit>
-			<trans-unit id="Qwissit: choose a set in the content element." resname="Qwissit: choose a set in the content element.">
-				<source>Qwissit: choose a set in the content element.</source>
-				<target state="translated">Qwissit : choisis une série dans l’élément de contenu.</target>
-			</trans-unit>
-			<trans-unit id="Set %s" resname="Set %s">
-				<source>Set %s</source>
-				<target state="translated">Série %s</target>
-			</trans-unit>
-			<trans-unit id="Whole set: list of all courses" resname="Whole set: list of all courses">
-				<source>Whole set: list of all courses</source>
-				<target state="translated">Série complète : liste de tous les cours</target>
-			</trans-unit>
-			<trans-unit id="Exam of the whole set" resname="Exam of the whole set">
-				<source>Exam of the whole set</source>
-				<target state="translated">Examen de toute la série</target>
-			</trans-unit>
-			<trans-unit id="Course %d" resname="Course %d">
-				<source>Course %d</source>
-				<target state="translated">Cours %d</target>
-			</trans-unit>
-			<trans-unit id="Guests may play" resname="Guests may play">
-				<source>Guests may play</source>
-				<target state="translated">Les invités peuvent jouer</target>
-			</trans-unit>
-			<trans-unit id="Only logged-in users play" resname="Only logged-in users play">
-				<source>Only logged-in users play</source>
-				<target state="translated">Seuls les utilisateurs connectés jouent</target>
-			</trans-unit>
 			<trans-unit id="Practise" resname="Practise">
 				<source>Practise</source>
 				<target state="translated">S’entraîner</target>
@@ -826,10 +1106,6 @@
 			<trans-unit id="Exam" resname="Exam">
 				<source>Exam</source>
 				<target state="translated">Examen</target>
-			</trans-unit>
-			<trans-unit id="Trial" resname="Trial">
-				<source>Trial</source>
-				<target state="translated">Essai</target>
 			</trans-unit>
 			<trans-unit id="Qwissit: set not found. It was deleted or is not in a folder you can reach." resname="Qwissit: set not found. It was deleted or is not in a folder you can reach.">
 				<source>Qwissit: set not found. It was deleted or is not in a folder you can reach.</source>
@@ -1299,9 +1575,25 @@
 				<source>%d results</source>
 				<target state="translated">%d résultats</target>
 			</trans-unit>
+			<trans-unit id="+%d page" resname="+%d page">
+				<source>+%d page</source>
+				<target state="translated">+%d page</target>
+			</trans-unit>
+			<trans-unit id="+%d pages" resname="+%d pages">
+				<source>+%d pages</source>
+				<target state="translated">+%d pages</target>
+			</trans-unit>
 			<trans-unit id="%d incomplete" resname="%d incomplete">
 				<source>%d incomplete</source>
 				<target state="translated">%d incomplètes</target>
+			</trans-unit>
+			<trans-unit id="%d course" resname="%d course">
+				<source>%d course</source>
+				<target state="translated">%d cours</target>
+			</trans-unit>
+			<trans-unit id="%d courses" resname="%d courses">
+				<source>%d courses</source>
+				<target state="translated">%d cours</target>
 			</trans-unit>
 			<trans-unit id="%d row" resname="%d row">
 				<source>%d row</source>
@@ -1358,14 +1650,6 @@
 			<trans-unit id="%1$d questions from all %2$d courses" resname="%1$d questions from all %2$d courses">
 				<source>%1$d questions from all %2$d courses</source>
 				<target state="translated">%1$d questions de l’ensemble des %2$d cours</target>
-			</trans-unit>
-			<trans-unit id="%d course" resname="%d course">
-				<source>%d course</source>
-				<target state="translated">%d cours</target>
-			</trans-unit>
-			<trans-unit id="%d courses" resname="%d courses">
-				<source>%d courses</source>
-				<target state="translated">%d cours</target>
 			</trans-unit>
 			<trans-unit id="Exam · %d question" resname="Exam · %d question">
 				<source>Exam · %d question</source>

@@ -29,7 +29,8 @@ return [
             'label' => Tca::LL . 'set.learning_page',
             'description' => Tca::LL . 'set.learning_page.description',
             'l10n_mode' => 'exclude',
-            'config' => Tca::check(true),
+            // Off for a new set: switched on once there is learning content.
+            'config' => Tca::check(false),
         ],
         'courses' => [
             'label' => Tca::LL . 'set.courses',

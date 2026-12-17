@@ -18,6 +18,39 @@ defined('TYPO3') or die();
         . 'tt_content.qwissit_progress = USER_INT' . "\n"
         . 'tt_content.qwissit_progress.userFunc = Makewert\\Qwissit\\Frontend\\Renderer->progress' . "\n"
     );
+    // With a content rendering (fluid_styled_content, bootstrap_package …) the elements go through
+    // lib.contentElement like Extbase plugins: frame, header, space before/after and anchor of the site package.
+    // This part follows the content rendering template (or comes with the site sets), the lines above stay the
+    // fallback for sites without one.
+    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTypoScript(
+        'qwissit',
+        'setup',
+        'tt_content.qwissit_quiz =< lib.contentElement' . "\n"
+        . 'tt_content.qwissit_quiz {' . "\n"
+        . '    templateName = Generic' . "\n"
+        . '    20 = USER' . "\n"
+        . '    20.userFunc = Makewert\\Qwissit\\Frontend\\Renderer->quiz' . "\n"
+        . '}' . "\n"
+        . 'tt_content.qwissit_progress =< lib.contentElement' . "\n"
+        . 'tt_content.qwissit_progress {' . "\n"
+        . '    templateName = Generic' . "\n"
+        . '    20 = USER_INT' . "\n"
+        . '    20.userFunc = Makewert\\Qwissit\\Frontend\\Renderer->progress' . "\n"
+        . '}' . "\n",
+        'defaultContentRendering'
+    );
+
+    // Element form: search above the choice of the set, the way to a licence below it.
+    $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1765980001] = [
+        'nodeName' => 'qwissitSetSearch',
+        'priority' => 40,
+        'class' => \Makewert\Qwissit\Backend\Form\SetSearch::class,
+    ];
+    $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1765980002] = [
+        'nodeName' => 'qwissitSetLicence',
+        'priority' => 40,
+        'class' => \Makewert\Qwissit\Backend\Form\SetLicence::class,
+    ];
 
     // Kept files of the proxy, catalogues and the limit of new guests.
     $GLOBALS['TYPO3_CONF_VARS']['SYS']['caching']['cacheConfigurations']['qwissit'] ??= [

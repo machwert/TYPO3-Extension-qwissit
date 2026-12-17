@@ -74,7 +74,7 @@ CREATE TABLE tx_qwissit_set (
 	title varchar(190) DEFAULT '' NOT NULL,
 	slug varchar(64) DEFAULT '' NOT NULL,
 	color varchar(7) DEFAULT '#2E9A7F' NOT NULL,
-	learning_page tinyint(1) unsigned DEFAULT '1' NOT NULL,
+	learning_page tinyint(1) unsigned DEFAULT '0' NOT NULL,
 	courses int(11) unsigned DEFAULT '0' NOT NULL,
 
 	KEY slug (slug)

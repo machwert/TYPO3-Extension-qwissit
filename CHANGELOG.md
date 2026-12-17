@@ -2,6 +2,24 @@
 
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3 11.5 (2.1.0 = 1.1.0).
 
+## 2.4.0 / 1.4.0 – 17 December 2026
+
+- Backend module: the area "Own sets" becomes "Sets" with the tabs "In use" and "Add". "In use" lists the sets in
+  content elements (also on hidden pages): own sets with copy, export and delete (with a dialog that names courses,
+  questions and the pages that then show "Set not found"), sets of Qwissit with their pages and the licence state
+  ("Get a licence"/"Renew" for admins). Language pills per set and page: translated, partly, missing ("+ FR"
+  translates an own set with all courses, questions and answers, or a page with its Qwissit elements; the page stays
+  hidden). "Add" lists own sets not used yet and the other sets of Qwissit of the site, with a search, "Show more"
+  and "Put on a new page" (a hidden page with one Qwissit element, opened in the page module). Several sites: a
+  choice of the site. Import is a view of its own ("Sets › Import").
+- Editors may try a Qwissit element on a hidden page they may edit (the round is a preview).
+- Content elements through the content rendering of the site (`lib.contentElement`): frame, spacing and header can be
+  chosen, the header shows in the frontend.
+- Set field of the element: categories and sets A–Z, a search field, a hint "Get a licence" for a trial (admins);
+  choosing another set empties the course.
+- Learning page off by default (element and own set); "Order of the tabs" before "Tab shown first"; module icon in
+  the style of the logo.
+
 ## 2.3.0 / 1.3.0 – 17 December 2026
 
 - Languages under domains of their own: connecting reports the domains of all languages of the site, and a round
