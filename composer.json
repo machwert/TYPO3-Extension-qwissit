@@ -1,7 +1,7 @@
 {
 	"name": "makewert/qwissit",
 	"type": "typo3-cms-extension",
-	"description": "Learning quizzes for TYPO3: whole Qwissit question sets (learning page, practice in levels, exam) or your own sets as a content element, with results for logged-in users and guests.",
+	"description": "Qwissit – learning quizzes - Whole Qwissit question sets (learning page, practice in levels, exam) or your own sets as a content element, with results for logged-in users and guests.",
 	"keywords": [
 		"TYPO3",
 		"extension",
