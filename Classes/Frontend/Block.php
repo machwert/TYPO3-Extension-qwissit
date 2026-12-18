@@ -496,7 +496,15 @@ final class Block
             if ($settings['timeLimit'] > 0) {
                 $title .= ' · ' . T::f('%d minutes', $settings['timeLimit']);
             }
-            $text = T::__('Questions from all levels. You see what was right at the end.');
+            // An exam that does not show every question at its end says so before it starts.
+            $review = (string)($settings['examReview'] ?? 'all');
+            if ($review === 'none') {
+                $text = T::__('Questions from all levels. At the end you see your grade, but not which answers were right.');
+            } elseif ($review === 'right') {
+                $text = T::__('Questions from all levels. At the end you see your grade and the questions you answered right.');
+            } else {
+                $text = T::__('Questions from all levels. You see what was right at the end.');
+            }
             $button = T::__('Start exam');
         } elseif ($mode === 'trial') {
             $tiles = Settings::TRIAL_QUESTIONS;
@@ -521,13 +529,6 @@ final class Block
             $text = rtrim($text);
             $text .= $text === '' || in_array(mb_substr($text, -1), ['.', '!', '?', '。'], true) ? ' ' : '. ';
             $text .= T::f('Passed from %d %%.', $settings['pass']);
-        }
-        // An exam that does not show every question at its end says so before it starts.
-        $review = $mode === 'exam' ? (string)($settings['examReview'] ?? 'all') : 'all';
-        if ($review !== 'all') {
-            $text = rtrim($text) . ' ' . ($review === 'none'
-                ? T::__('At the end you see your grade, but not which answers were right.')
-                : T::__('At the end you see your grade and the questions you answered right.'));
         }
         $action = $placeholder ? '<button type="button" class="qw-go" disabled>' . self::e($button) . '</button>'
             : ($canPlay ? '<button type="button" class="qw-go" data-qw-start="' . self::e($mode) . '">' . self::e($button) . '</button>' : '');

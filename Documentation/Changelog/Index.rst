@@ -7,6 +7,26 @@ Changelog
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3
 11.5 (2.1.0 = 1.1.0).
 
+2.5.2 / 1.5.2
+=============
+
+Released on 18 December 2026.
+
+*   Start screen of an exam with :guilabel:`After the exam` set to "only
+    the questions answered right" or "no questions": the text no longer
+    says first that everything is shown at the end and then the opposite.
+    One sentence names what the learner will see.
+*   Exams of own sets tell nothing before their end: the answers of the
+    player no longer carry which questions were answered right, and the
+    answers of an exam count for the progress when it is over, not while
+    it runs. Exams of Qwissit sets already work like this.
+*   Audio of the learning pages: a visitor makes the site fetch at most
+    40 files per hour from Qwissit (kept files are always sent), the
+    folder :file:`var/qwissit-audio` keeps at most 300 MB and a file is
+    at most 32 MB (see :ref:`limits`).
+*   Title of the extension: "Qwissit – learning quiz", so that a search
+    for "quiz" in the TER finds it.
+
 2.5.1 / 1.5.1
 =============
 

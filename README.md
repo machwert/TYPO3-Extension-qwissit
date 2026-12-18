@@ -22,7 +22,7 @@ CSV export.
 | 2.x  | 12.4, 13.4, 14 | ≥ 8.1 | `main` |
 | 1.x  | 11.5          | ≥ 8.1 | `v11`  |
 
-Both lines have the same features (2.5.1 = 1.5.1).
+Both lines have the same features (2.5.2 = 1.5.2).
 
 ## Installation
 

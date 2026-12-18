@@ -202,11 +202,17 @@ final class BlockTest extends TestCase
         self::assertStringNotContainsString('minutes', $noLimit);
         // an exam that does not show every question at its end says so before it starts; a level never does
         self::assertStringNotContainsString('At the end you see', $html);
+        self::assertStringContainsString('<p>Questions from all levels. You see what was right at the end.', $html);
         $none = self::settings(['examReview' => 'none']);
-        self::assertStringContainsString('At the end you see your grade, but not which answers were right.</p>', Block::startScreen($none, self::SET, self::SET['courses'][0], 'exam', null, [null, 0], true));
+        $noneHtml = Block::startScreen($none, self::SET, self::SET['courses'][0], 'exam', null, [null, 0], true);
+        self::assertStringContainsString('<p>Questions from all levels. At the end you see your grade, but not which answers were right.', $noneHtml);
+        // one sentence about the end, not two that contradict each other
+        self::assertStringNotContainsString('You see what was right at the end.', $noneHtml);
         self::assertStringNotContainsString('At the end you see', Block::startScreen($none, self::SET, self::SET['courses'][0], 'easy', null, [null, 0], true));
         $right = self::settings(['examReview' => 'right']);
-        self::assertStringContainsString('At the end you see your grade and the questions you answered right.</p>', Block::startScreen($right, self::SET, self::SET['courses'][0], 'exam', null, [null, 0], true));
+        $rightHtml = Block::startScreen($right, self::SET, self::SET['courses'][0], 'exam', null, [null, 0], true);
+        self::assertStringContainsString('<p>Questions from all levels. At the end you see your grade and the questions you answered right.', $rightHtml);
+        self::assertStringNotContainsString('You see what was right at the end.', $rightHtml);
     }
 
     public function testStartScreenOfATrial(): void

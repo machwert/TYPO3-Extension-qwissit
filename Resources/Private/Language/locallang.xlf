@@ -1119,6 +1119,12 @@
 			<trans-unit id="%d minutes" resname="%d minutes">
 				<source>%d minutes</source>
 			</trans-unit>
+			<trans-unit id="Questions from all levels. At the end you see your grade, but not which answers were right." resname="Questions from all levels. At the end you see your grade, but not which answers were right.">
+				<source>Questions from all levels. At the end you see your grade, but not which answers were right.</source>
+			</trans-unit>
+			<trans-unit id="Questions from all levels. At the end you see your grade and the questions you answered right." resname="Questions from all levels. At the end you see your grade and the questions you answered right.">
+				<source>Questions from all levels. At the end you see your grade and the questions you answered right.</source>
+			</trans-unit>
 			<trans-unit id="Questions from all levels. You see what was right at the end." resname="Questions from all levels. You see what was right at the end.">
 				<source>Questions from all levels. You see what was right at the end.</source>
 			</trans-unit>
@@ -1142,12 +1148,6 @@
 			</trans-unit>
 			<trans-unit id="New round" resname="New round">
 				<source>New round</source>
-			</trans-unit>
-			<trans-unit id="At the end you see your grade, but not which answers were right." resname="At the end you see your grade, but not which answers were right.">
-				<source>At the end you see your grade, but not which answers were right.</source>
-			</trans-unit>
-			<trans-unit id="At the end you see your grade and the questions you answered right." resname="At the end you see your grade and the questions you answered right.">
-				<source>At the end you see your grade and the questions you answered right.</source>
 			</trans-unit>
 			<trans-unit id="%1$s done · %2$d %%" resname="%1$s done · %2$d %%">
 				<source>%1$s done · %2$d %%</source>

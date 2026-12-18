@@ -1491,6 +1491,14 @@
 				<source>%d minutes</source>
 				<target state="translated">%d minutes</target>
 			</trans-unit>
+			<trans-unit id="Questions from all levels. At the end you see your grade, but not which answers were right." resname="Questions from all levels. At the end you see your grade, but not which answers were right.">
+				<source>Questions from all levels. At the end you see your grade, but not which answers were right.</source>
+				<target state="translated">Des questions de tous les niveaux. À la fin, tu vois ta note, mais pas quelles réponses étaient justes.</target>
+			</trans-unit>
+			<trans-unit id="Questions from all levels. At the end you see your grade and the questions you answered right." resname="Questions from all levels. At the end you see your grade and the questions you answered right.">
+				<source>Questions from all levels. At the end you see your grade and the questions you answered right.</source>
+				<target state="translated">Des questions de tous les niveaux. À la fin, tu vois ta note et les questions auxquelles tu as bien répondu.</target>
+			</trans-unit>
 			<trans-unit id="Questions from all levels. You see what was right at the end." resname="Questions from all levels. You see what was right at the end.">
 				<source>Questions from all levels. You see what was right at the end.</source>
 				<target state="translated">Des questions de tous les niveaux. Tu vois ce qui était juste à la fin.</target>
@@ -1522,14 +1530,6 @@
 			<trans-unit id="New round" resname="New round">
 				<source>New round</source>
 				<target state="translated">Nouvelle manche</target>
-			</trans-unit>
-			<trans-unit id="At the end you see your grade, but not which answers were right." resname="At the end you see your grade, but not which answers were right.">
-				<source>At the end you see your grade, but not which answers were right.</source>
-				<target state="translated">À la fin, tu vois ta note, mais pas quelles réponses étaient justes.</target>
-			</trans-unit>
-			<trans-unit id="At the end you see your grade and the questions you answered right." resname="At the end you see your grade and the questions you answered right.">
-				<source>At the end you see your grade and the questions you answered right.</source>
-				<target state="translated">À la fin, tu vois ta note et les questions auxquelles tu as bien répondu.</target>
 			</trans-unit>
 			<trans-unit id="%1$s done · %2$d %%" resname="%1$s done · %2$d %%">
 				<source>%1$s done · %2$d %%</source>

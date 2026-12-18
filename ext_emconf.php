@@ -6,14 +6,14 @@
  */
 
 $EM_CONF[$_EXTKEY] = [
-    'title' => 'Qwissit – learning quizzes',
+    'title' => 'Qwissit – learning quiz',
     'description' => 'Whole Qwissit question sets (learning page, practice in levels, exam) or your own sets as a content element, with results for logged-in users and guests.',
     'category' => 'plugin',
     'author' => 'Volker Golbig',
     'author_email' => 'info@makewert.com',
     'author_company' => 'makewert',
     'state' => 'beta',
-    'version' => '1.5.1',
+    'version' => '1.5.2',
     'constraints' => [
         'depends' => [
             'php' => '8.1.0-8.5.99',

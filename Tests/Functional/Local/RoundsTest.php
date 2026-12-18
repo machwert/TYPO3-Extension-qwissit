@@ -422,6 +422,10 @@ final class RoundsTest extends TestCase
         self::assertArrayNotHasKey('x', $answer);
         self::assertFalse($answer['done']);
         self::assertSame([$id], $answer['solved'], 'answered, right or not');
+        // nothing of the progress either: "known" stays empty and the answer counts only when the exam is over
+        self::assertSame([], $first['known']);
+        self::assertSame([], $answer['known']);
+        self::assertSame([], Engine::knownIds($learner, $order), 'no progress while the exam runs');
 
         // pause: no question, no answer, the clock stands
         $paused = Engine::pause($this->env, $session, true);
@@ -458,6 +462,9 @@ final class RoundsTest extends TestCase
         self::assertFalse($late['pausable']);
         // the review as the element chose it: only the questions answered right, with the solution
         self::assertSame('right', $late['review_mode']);
+        self::assertSame([], $late['known']);
+        self::assertSame([$id], Engine::knownIds($learner, $order), 'the answers count for the progress at the end');
+        self::assertSame(2, (int)Db::one(Engine::PROGRESS, 'SELECT COUNT(*) FROM ' . Engine::PROGRESS . ' WHERE learner = ?', [$learner]), 'the right and the wrong answer, not the late one');
         self::assertCount(1, $late['review']);
         $review = $late['review'][0];
         self::assertSame($id, $review['id']);
