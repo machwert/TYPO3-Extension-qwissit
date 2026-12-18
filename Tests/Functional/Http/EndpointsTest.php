@@ -563,6 +563,28 @@ final class EndpointsTest extends TestCase
         self::assertSame(404, $this->proxy('POST', '/local/widget/v1/qwissit-widget.js')->getStatusCode());
     }
 
+    public function testAudioIsFetchedOnlySoOftenPerAddressAndHour(): void
+    {
+        $before = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['audioPerHour'] ?? null;
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['audioPerHour'] = 2;
+        // the count hangs on the salt of the throwaway installation: fresh in every test
+        $from = fn(string $ip): Proxy => new Proxy($this->scene->env($this->installation, Scene::request('GET', Scene::languagePath() . '_qwissit/p/audio/x.mp3', ['server' => ['REMOTE_ADDR' => $ip]])));
+        try {
+            self::assertTrue($from('198.51.100.7')->audioFetchAllowed());
+            self::assertTrue($from('198.51.100.7')->audioFetchAllowed());
+            self::assertFalse($from('198.51.100.7')->audioFetchAllowed(), 'the third fetch of this address in the hour');
+            self::assertTrue($from('203.0.113.7')->audioFetchAllowed(), 'another address has its own count');
+            $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['audioPerHour'] = 0;
+            self::assertTrue($from('198.51.100.7')->audioFetchAllowed(), '0 switches the limit off');
+        } finally {
+            if ($before === null) {
+                unset($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['audioPerHour']);
+            } else {
+                $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['audioPerHour'] = $before;
+            }
+        }
+    }
+
     public function testASiteThatIsNotConnectedPassesNothingOnToQwissit(): void
     {
         // files and pages of Qwissit: not found, without asking Qwissit

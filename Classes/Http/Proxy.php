@@ -56,6 +56,12 @@ final class Proxy
     public const AUDIO_TIMEOUT = 120;
     public const AUDIO_FIXED = '#^/audio/lernseite-[0-9]+-[a-z]{2}-[0-9a-f]{12}-[A-Za-z0-9]+\.(mp3|json)$#D';
     public const AUDIO_TTL = 86400;
+    /** Audio files this site fetches from Qwissit per address and hour (kept files are always sent). */
+    public const AUDIO_PER_HOUR = 40;
+    /** Bytes of kept audio; beyond them the files fetched longest ago go. */
+    public const AUDIO_MAX_BYTES = 314572800;
+    /** Largest audio file that is fetched. */
+    public const AUDIO_MAX_FILE = 33554432;
 
     private Env $env;
 
@@ -285,6 +291,11 @@ final class Proxy
         $file = self::audioDir() . '/' . substr(hash_hmac('sha256', $path, $this->env->client->installation()->salt()), 0, 40);
         $time = @filemtime($file);
         if ($time === false || (!$fixed && $time < time() - self::AUDIO_TTL)) {
+            // Fetching costs time and space of this site: only so often per address, and the folder stays bounded.
+            if (!$this->audioFetchAllowed()) {
+                return self::plain(429, 'Too many requests')->withHeader('Retry-After', '3600');
+            }
+            self::audioRoom(self::audioMaxBytes());
             $part = $file . '.' . getmypid() . '.part';
             try {
                 $response = GeneralUtility::makeInstance(RequestFactory::class)->request($url, 'GET', [
@@ -293,8 +304,18 @@ final class Proxy
                     'allow_redirects' => false,
                     'http_errors' => false,
                     'sink' => $part,
+                    // A file larger than the limit is not taken: the transfer stops.
+                    'progress' => static function ($total, $loaded): void {
+                        if ((int)$total > self::AUDIO_MAX_FILE || (int)$loaded > self::AUDIO_MAX_FILE) {
+                            throw new \RuntimeException('Audio file too large', 1766080001);
+                        }
+                    },
                 ]);
                 $status = $response->getStatusCode();
+                clearstatcache(true, $part);
+                if ($status === 200 && (int)@filesize($part) > self::AUDIO_MAX_FILE) {
+                    $status = 0;
+                }
             } catch (\Throwable $e) {
                 $status = 0;
             }
@@ -335,6 +356,61 @@ final class Proxy
         $stream->rewind();
         $headers['Content-Length'] = (string)($end - $start + 1);
         return new Response($stream, $status, $headers);
+    }
+
+    /** Whether this visitor may make the site fetch one more audio file from Qwissit. */
+    public function audioFetchAllowed(): bool
+    {
+        // 0 switches the limit off
+        $limit = (int)($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['audioPerHour'] ?? self::AUDIO_PER_HOUR);
+        if ($limit <= 0) {
+            return true;
+        }
+        $cache = GeneralUtility::makeInstance(CacheManager::class)->getCache('qwissit');
+        $key = 'audio_' . substr(hash_hmac('sha256', $this->env->clientIp() . '|' . gmdate('YmdH'), $this->env->client->installation()->salt()), 0, 20);
+        $count = (int)$cache->get($key);
+        if ($count >= $limit) {
+            return false;
+        }
+        $cache->set($key, $count + 1, [], 3600);
+        return true;
+    }
+
+    public static function audioMaxBytes(): int
+    {
+        return max(0, (int)($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['audioMaxBytes'] ?? self::AUDIO_MAX_BYTES));
+    }
+
+    /**
+     * Keep the folder of the audio bounded: beyond the limit the files fetched longest ago go (they are fetched again
+     * when asked for). Returns the number of files removed.
+     */
+    public static function audioRoom(int $max, ?string $dir = null): int
+    {
+        $files = [];
+        $sum = 0;
+        foreach (glob(($dir ?? self::audioDir()) . '/*') ?: [] as $file) {
+            if (str_ends_with($file, '.part') || !is_file($file)) {
+                continue;
+            }
+            $size = (int)filesize($file);
+            $sum += $size;
+            $files[$file] = [(int)filemtime($file), $size];
+        }
+        if ($sum <= $max) {
+            return 0;
+        }
+        uasort($files, static fn(array $a, array $b): int => $a[0] <=> $b[0]);
+        $removed = 0;
+        foreach ($files as $file => $one) {
+            if ($sum <= $max) {
+                break;
+            }
+            @unlink($file);
+            $sum -= $one[1];
+            ++$removed;
+        }
+        return $removed;
     }
 
     /** Remove kept audio older than 30 days. */

@@ -620,7 +620,10 @@ final class Engine
         if (!self::saveState($round, $state)) {
             throw new LocalError(409, 'busy', 'The round is busy, try again');
         }
-        self::progress($round['learner'], $questionId, $correct);
+        // An exam tells nothing before its end: its answers count for the progress when it is over (finish()).
+        if ($round['mode'] !== 'exam') {
+            self::progress($round['learner'], $questionId, $correct);
+        }
         $round['state'] = $state;
         ++$round['state_version'];
         if (!$state['queue']) {
@@ -678,6 +681,7 @@ final class Engine
     public static function finish(array $round): array
     {
         $state = $round['state'];
+        $answered = (array)$state['first'];
         foreach ($state['order'] as $id) {
             if (!isset($state['first'][(string)$id])) {
                 $state['first'][(string)$id] = 0;
@@ -695,6 +699,12 @@ final class Engine
             [(string)json_encode($state), $correct, $grade, time(), $round['id']]
         );
         $round = self::round($round['id']);
+        if ($ended === 1 && $round['mode'] === 'exam') {
+            // The answers of an exam count now, not while it ran: nothing could be read from the progress meanwhile.
+            foreach ($answered as $id => $right) {
+                self::progress($round['learner'], (int)$id, (int)$right === 1);
+            }
+        }
         if ($ended === 1 && !$round['preview']) {
             $installation = Installation::byUid($round['installation']);
             if ($installation !== null) {
@@ -749,7 +759,8 @@ final class Engine
             'order' => $state['order'],
             'solved' => $solved,
             'wrong' => $wrong,
-            'known' => self::knownIds($round['learner'], $state['order']),
+            // Known from earlier rounds: a level shows it, an exam starts blank and must not tell right from wrong.
+            'known' => $round['mode'] === 'exam' ? [] : self::knownIds($round['learner'], $state['order']),
             'seconds_left' => $round['deadline_at'] > 0 && $playing ? (int)$round['seconds_left'] : null,
             'pausable' => $round['pausable'] && $round['deadline_at'] > 0 && $playing,
             'paused' => $round['paused_at'] > 0 && $playing,

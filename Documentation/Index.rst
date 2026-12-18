@@ -1,7 +1,7 @@
 ..  _start:
 
 ============================
-Qwissit – learning quizzes
+Qwissit – learning quiz
 ============================
 
 :Extension key:

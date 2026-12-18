@@ -120,6 +120,26 @@ final class ProxyRulesTest extends TestCase
         self::assertFalse(Proxy::keeps('/lms/v1/play', '9'));
     }
 
+    public function testTheFolderOfTheAudioStaysBounded(): void
+    {
+        $dir = sys_get_temp_dir() . '/qwissit-audio-test-' . bin2hex(random_bytes(6));
+        mkdir($dir);
+        try {
+            foreach (['old' => 300, 'mid' => 200, 'new' => 100] as $name => $age) {
+                file_put_contents($dir . '/' . $name, str_repeat('x', 1000));
+                touch($dir . '/' . $name, time() - $age);
+            }
+            file_put_contents($dir . '/loading.part', str_repeat('x', 5000));
+            self::assertSame(0, Proxy::audioRoom(3000, $dir), 'within the limit nothing goes; a file being fetched does not count');
+            self::assertSame(2, Proxy::audioRoom(1500, $dir));
+            self::assertSame(['loading.part', 'new'], array_map('basename', glob($dir . '/*') ?: []), 'the files fetched longest ago went');
+            self::assertSame(1, Proxy::audioRoom(0, $dir));
+        } finally {
+            array_map('unlink', glob($dir . '/*') ?: []);
+            rmdir($dir);
+        }
+    }
+
     public function testOwnHeadersOfEveryAnswer(): void
     {
         $headers = Proxy::ownHeaders('/widget/v1/qwissit-widget.js');

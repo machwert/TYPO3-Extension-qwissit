@@ -237,3 +237,43 @@ to Qwissit – for an exam, a subject or a curriculum. New sets are usually
 ready within three working days and then appear in the choice of the
 content element. The text, the language and, only if given, an e-mail
 address are sent to Qwissit.
+
+..  _limits:
+
+Limits
+======
+
+Two limits protect the site from scripts. Both can be changed in
+:file:`config/system/additional.php` (TYPO3 11:
+:file:`typo3conf/AdditionalConfiguration.php`):
+
+..  code-block:: php
+
+    $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['guestsPerHour'] = 10;
+    $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['audioPerHour'] = 40;
+    $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['audioMaxBytes'] = 314572800;
+
+..  confval:: guestsPerHour
+    :name: ext-guestsPerHour
+    :type: int
+    :default: 10
+
+    New guests per address and hour. 0 = no limit.
+
+..  confval:: audioPerHour
+    :name: ext-audioPerHour
+    :type: int
+    :default: 40
+
+    Audio files of the learning pages the site fetches from Qwissit per
+    address and hour. Files the site already keeps are always sent.
+    0 = no limit.
+
+..  confval:: audioMaxBytes
+    :name: ext-audioMaxBytes
+    :type: int
+    :default: 314572800
+
+    Bytes of audio kept in :file:`var/qwissit-audio` (300 MB). Beyond
+    them the files fetched longest ago are removed; they are fetched
+    again when asked for. A single file is at most 32 MB.
