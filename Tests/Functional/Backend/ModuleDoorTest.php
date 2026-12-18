@@ -72,7 +72,17 @@ final class ModuleDoorTest extends TestCase
     private static function open(string $method, array $params): ResponseInterface
     {
         $o = $method === 'POST' ? ['parsed' => $params, 'query' => ['action' => $params['action'] ?? '']] : ['query' => $params];
-        return (new ModuleController())->handle(Scene::request($method, '/typo3/module/web/qwissit', $o));
+        $request = Scene::request($method, '/typo3/module/web/qwissit', $o)->withAttribute('applicationType', 2);
+        // TYPO3 12 and newer find the templates of a backend page through the route of the request
+        $request = $request->withAttribute('route', new \TYPO3\CMS\Backend\Routing\Route('/module/web/qwissit', ['packageName' => 'makewert/qwissit', '_identifier' => 'web_qwissit']));
+        // a page of the module renders with the doc header of TYPO3, whose hooks read the request from here
+        $before = $GLOBALS['TYPO3_REQUEST'] ?? null;
+        $GLOBALS['TYPO3_REQUEST'] = $request;
+        try {
+            return (new ModuleController())->handle($request);
+        } finally {
+            $GLOBALS['TYPO3_REQUEST'] = $before;
+        }
     }
 
     /** @return array{0:int,1:int,2:string} frontend user, result row, pseudonym */
@@ -116,6 +126,36 @@ final class ModuleDoorTest extends TestCase
         self::assertStringContainsString('action=person', $response->getHeaderLine('Location'));
         self::assertNotNull(Db::one(Results::TABLE, 'SELECT uid FROM ' . Results::TABLE . ' WHERE uid = ?', [$row]), 'the result is still there');
         self::assertSame(['type' => 'error', 'text' => 'Nothing was changed. Please use the button on this page.'], self::notice());
+    }
+
+    public function testDeletingTheDataOfAPersonAsksFirst(): void
+    {
+        [$user, $row] = $this->personWithAResult();
+        T::setLang('en');
+        $name = (string)Db::one('fe_users', 'SELECT username FROM fe_users WHERE uid = ?', [$user]);
+        $token = static fn(): array => ['qwissit_token' => \Makewert\Qwissit\Compat\FormToken::generate(Scene::request('POST', '/typo3/module/web/qwissit', []), 'forget')];
+
+        // the list names the person; a name in the address finds nobody (only the uid may stand there)
+        $list = (string)self::open('GET', ['action' => 'person'])->getBody();
+        self::assertStringContainsString('who=' . $user . '"', $list);
+        self::assertStringContainsString($name, $list);
+        self::assertStringContainsString('No frontend user found.', (string)self::open('GET', ['action' => 'person', 'who' => $name])->getBody());
+
+        // the button of the page: a dialog, nothing is deleted
+        $response = self::open('POST', ['action' => 'forget', 'who' => (string)$user] + $token());
+        self::assertSame(200, $response->getStatusCode());
+        $page = (string)$response->getBody();
+        self::assertStringContainsString('<dialog class="qw-dialog" open', $page);
+        self::assertStringContainsString('Delete the data of this person?', $page);
+        self::assertStringContainsString('name="confirm" value="1"', $page);
+        self::assertNotNull(Db::one(Results::TABLE, 'SELECT uid FROM ' . Results::TABLE . ' WHERE uid = ?', [$row]), 'the result is still there');
+
+        // the button of the dialog deletes
+        $response = self::open('POST', ['action' => 'forget', 'who' => (string)$user, 'confirm' => '1'] + $token());
+        self::assertContains($response->getStatusCode(), [302, 303]);
+        self::assertStringContainsString('who=' . $user, $response->getHeaderLine('Location'));
+        self::assertNull(Db::one(Results::TABLE, 'SELECT uid FROM ' . Results::TABLE . ' WHERE uid = ?', [$row]));
+        self::assertSame('success', self::notice()['type']);
     }
 
     public function testResultsGoOnlyWhenTheFrontendUserIsReallyDeleted(): void

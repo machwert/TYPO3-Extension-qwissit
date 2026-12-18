@@ -179,20 +179,27 @@ element can choose otherwise in its tab :guilabel:`Display` (see
 :ref:`quiz-display`).
 
 ..  figure:: /Images/BackendModuleDisplay.png
-    :alt: Settings, box Display: check boxes for the link to qwissit.com, the full-screen button and Open in a window of its own, the choice Display on the page, the background with colour picker and hex field, and the login page for guests
+    :alt: Settings, box Display: check boxes for the link to qwissit.com, the full-screen button and Open in a window of its own, the choice Display on the page, the background with colour picker and hex field, the three colours, and the login page for guests
     :class: with-shadow
 
     :guilabel:`Settings > Display` of a site.
 
 ..  _extension-configuration:
 
-Extension configuration
-=======================
+Colours
+=======
 
-:guilabel:`Admin Tools > Settings > Extension Configuration > qwissit`
-(for the whole instance):
+:guilabel:`Content > Qwissit > Settings > Display`, part
+:guilabel:`Colours`, per site. Each colour has a colour picker and a
+field for the hex value; an empty field means the standard.
 
-..  confval:: accentColor
+Until 2.5.0 / 1.5.0 the colours were in the extension configuration,
+for the whole instance. A site that has not saved its colours in the
+module yet keeps those values: the module shows them, and
+:guilabel:`Save` takes them over. From then on only the setting of the
+site counts.
+
+..  confval:: Accent colour
     :name: ext-accentColor
     :type: color
     :default: #e8b04b
@@ -200,7 +207,7 @@ Extension configuration
     Buttons "Start round" and "New round", the active tab, the circle of
     a passed course.
 
-..  confval:: mainColor
+..  confval:: Main colour
     :name: ext-mainColor
     :type: color
     :default: (empty)
@@ -208,7 +215,7 @@ Extension configuration
     The circles of the courses. Empty: the colour of the set of the element
     (the old default #2a3352 counts as empty).
 
-..  confval:: tileColor
+..  confval:: Tile colour
     :name: ext-tileColor
     :type: color
     :default: (empty)

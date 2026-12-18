@@ -153,18 +153,18 @@ final class Proxy
                 'base' => $this->env->proxyBase(),
             ];
             if ($path === self::POST_LEARNING) {
-                // the read-aloud button of the learning page in the accent colour of the configuration
+                // the read-aloud button of the learning page in the accent colour of the site
                 $fields['accent'] = Renderer::chosenColor('accentColor') ?: '#e8b04b';
             }
             if ($path === self::POST_PLAY) {
                 $fields['review'] = !empty($post['review']) ? '1' : '';
                 $fields['report'] = '1';
-                // the accent colour of the element (extension configuration or the site's CSS): a plain colour only
+                // the accent colour of the element (setting of the site or the site's CSS): a plain colour only
                 $accent = (string)($post['accent'] ?? '');
                 if (preg_match('/^#[0-9a-fA-F]{6}$/D', $accent)) {
                     $fields['accent'] = $accent;
                 }
-                // the board of the round in the tile colour of the site (configuration; none = the colour of the set)
+                // the board of the round in the tile colour of the site (none = the colour of the set)
                 if (Renderer::chosenColor('tileColor') !== '') {
                     $fields['color'] = Renderer::chosenColor('tileColor');
                 }

@@ -211,7 +211,7 @@ final class Scene
     /** The values of the element's form as TYPO3 stores them (every field in the sheet the form has it in). */
     public static function flexXml(array $flex): string
     {
-        $sheets = ['sDEF' => ['set', 'scope', 'course', 'setExam'], 'sTabs' => ['learn', 'practise', 'exam', 'tabOrder', 'firstTab', 'questions', 'examQuestions', 'timeLimit', 'pass'], 'sDisplay' => ['display', 'window'], 'sAccess' => ['guests', 'loginPage']];
+        $sheets = ['sDEF' => ['set', 'scope', 'course', 'setExam'], 'sTabs' => ['learn', 'practise', 'exam', 'tabOrder', 'firstTab', 'questions', 'examQuestions', 'timeLimit', 'pass', 'examReview'], 'sDisplay' => ['display', 'window'], 'sAccess' => ['guests', 'loginPage']];
         $xml = '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><T3FlexForms><data>';
         foreach ($sheets as $sheet => $names) {
             $fields = '';

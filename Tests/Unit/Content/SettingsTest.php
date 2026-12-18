@@ -32,6 +32,8 @@ final class SettingsTest extends TestCase
         self::assertSame(30, $s['examQuestions']);
         self::assertSame(0, $s['timeLimit']);
         self::assertSame(80, $s['pass']);
+        // An element saved before the field existed shows every question after the exam, as before.
+        self::assertSame('all', $s['examReview']);
         self::assertFalse($s['guests']);
         self::assertSame(0, $s['loginPage']);
         self::assertTrue($s['setExam']);
@@ -251,6 +253,13 @@ final class SettingsTest extends TestCase
         self::assertNotNull(Settings::find($element, '11c254'));
     }
 
+    public function testWhatTheExamShowsAtItsEnd(): void
+    {
+        foreach (['all' => 'all', 'right' => 'right', 'none' => 'none', 'wrong' => 'all', '' => 'all', 'NONE' => 'all'] as $value => $expected) {
+            self::assertSame($expected, Settings::fromFlex(['set' => 'q:1', 'course' => 1, 'examReview' => (string)$value], 1, 1)['examReview'], (string)$value);
+        }
+    }
+
     public function testTargetOfARound(): void
     {
         $s = Settings::fromFlex(['set' => 'q:12', 'course' => '254', 'questions' => '12', 'examQuestions' => '20', 'timeLimit' => '45'], 4, 3);
@@ -260,6 +269,13 @@ final class SettingsTest extends TestCase
             ['set' => 12, 'course' => 254, 'mode' => 'exam', 'questions' => 20, 'time_limit' => 45, 'pausable' => false, 'review' => 'all'],
             Settings::target($s, 'exam')
         );
+        // what the exam shows at its end goes to Qwissit (or the engine of own sets) with the round
+        foreach (['right', 'none'] as $review) {
+            $chosen = Settings::fromFlex(['set' => 'q:12', 'course' => '254', 'examReview' => $review], 4, 3);
+            self::assertSame($review, Settings::target($chosen, 'exam')['review']);
+            self::assertSame($review, Settings::target(Settings::setExam($chosen), 'exam')['review'], 'the exam of a set element as well');
+            self::assertArrayNotHasKey('review', Settings::target($chosen, 'easy'));
+        }
         // The exam of a whole set names no course.
         $exam = Settings::fromFlex(['set' => 'q:12', 'scope' => 'exam'], 4, 3);
         self::assertNull(Settings::target($exam, 'exam')['course']);

@@ -522,6 +522,13 @@ final class Block
             $text .= $text === '' || in_array(mb_substr($text, -1), ['.', '!', '?', '。'], true) ? ' ' : '. ';
             $text .= T::f('Passed from %d %%.', $settings['pass']);
         }
+        // An exam that does not show every question at its end says so before it starts.
+        $review = $mode === 'exam' ? (string)($settings['examReview'] ?? 'all') : 'all';
+        if ($review !== 'all') {
+            $text = rtrim($text) . ' ' . ($review === 'none'
+                ? T::__('At the end you see your grade, but not which answers were right.')
+                : T::__('At the end you see your grade and the questions you answered right.'));
+        }
         $action = $placeholder ? '<button type="button" class="qw-go" disabled>' . self::e($button) . '</button>'
             : ($canPlay ? '<button type="button" class="qw-go" data-qw-start="' . self::e($mode) . '">' . self::e($button) . '</button>' : '');
         return '<div class="qw-start">' . self::mosaic($set, $course, $tiles, $mode === 'exam' ? null : $progress)

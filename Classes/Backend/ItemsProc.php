@@ -21,6 +21,24 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 final class ItemsProc
 {
+    /**
+     * Names for a list to choose from: sets that share their name get their uid behind it, so that they can be told
+     * apart (as the list module does); a name that stands alone stays as it is.
+     *
+     * @param list<array{id:int|string,name:string}> $sets
+     * @return array<int,string> uid => name
+     */
+    public static function distinctNames(array $sets): array
+    {
+        $count = array_count_values(array_map(static fn(array $set): string => mb_strtolower(trim((string)$set['name'])), $sets));
+        $names = [];
+        foreach ($sets as $set) {
+            $name = (string)$set['name'];
+            $names[(int)$set['id']] = $count[mb_strtolower(trim($name))] > 1 ? $name . ' [' . (int)$set['id'] . ']' : $name;
+        }
+        return $names;
+    }
+
     public function sets(array &$params): void
     {
         $this->useBackendLanguage();
@@ -29,8 +47,9 @@ final class ItemsProc
         $own = self::sorted(Sets::all());
         if ($own) {
             $items[] = $this->item(T::__('Own sets of this site'), '--div--');
+            $names = self::distinctNames($own);
             foreach ($own as $set) {
-                $items[] = $this->item((string)$set['name'] . ($set['hidden'] ? ' – ' . T::__('hidden') : ''), 'l:' . (int)$set['id']);
+                $items[] = $this->item($names[(int)$set['id']] . ($set['hidden'] ? ' – ' . T::__('hidden') : ''), 'l:' . (int)$set['id']);
             }
         }
         if ($client === null || !$client->isConnected()) {

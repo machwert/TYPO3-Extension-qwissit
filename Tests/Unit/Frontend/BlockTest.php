@@ -200,6 +200,13 @@ final class BlockTest extends TestCase
         $noLimit = Block::startScreen(self::settings(['examQuestions' => '30']), self::SET, self::SET['courses'][1], 'exam', null, [null, 0], true);
         self::assertStringContainsString('<h3>Exam · 4 questions</h3>', $noLimit);
         self::assertStringNotContainsString('minutes', $noLimit);
+        // an exam that does not show every question at its end says so before it starts; a level never does
+        self::assertStringNotContainsString('At the end you see', $html);
+        $none = self::settings(['examReview' => 'none']);
+        self::assertStringContainsString('At the end you see your grade, but not which answers were right.</p>', Block::startScreen($none, self::SET, self::SET['courses'][0], 'exam', null, [null, 0], true));
+        self::assertStringNotContainsString('At the end you see', Block::startScreen($none, self::SET, self::SET['courses'][0], 'easy', null, [null, 0], true));
+        $right = self::settings(['examReview' => 'right']);
+        self::assertStringContainsString('At the end you see your grade and the questions you answered right.</p>', Block::startScreen($right, self::SET, self::SET['courses'][0], 'exam', null, [null, 0], true));
     }
 
     public function testStartScreenOfATrial(): void

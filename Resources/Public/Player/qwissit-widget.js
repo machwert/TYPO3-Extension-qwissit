@@ -455,8 +455,10 @@
     '.review-dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}',
     '.review-dot{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 6px;border-radius:8px;font:600 13px/1 var(--qw-font,inherit);cursor:pointer;color:#fff;background:var(--qw-ok)}',
     '.review-dot.is-wrong{background:var(--qw-bad)}',
-    '.review-dot[aria-current=true]{box-shadow:0 0 0 2px var(--qw-bg),0 0 0 4px var(--qw-text)}',
-    '.review-dot:focus-visible,.review-nav .btn:focus-visible{outline:2px solid var(--qw-accent);outline-offset:2px}',
+    // the ring of the shown question lies inside the dot: outside it, the edge of the frame cut it off at the first dot
+    '.review-dot[aria-current=true]{box-shadow:inset 0 0 0 2px var(--qw-text),inset 0 0 0 4px var(--qw-bg)}',
+    '.review-nav .btn:focus-visible{outline:2px solid var(--qw-accent);outline-offset:2px}',
+    '.review-dot:focus-visible{outline:2px solid var(--qw-accent);outline-offset:-2px}',
     '@media (max-width:420px){.qw.is-lms .mosaic{width:100px}}',
     '.share{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--qw-surface);border:1px solid var(--qw-border);font-size:14px;text-align:left;overflow-wrap:anywhere;user-select:all}',
     '.copied{margin:6px 0 0;min-height:1.2em;font-size:13px;color:var(--qw-ok)}',

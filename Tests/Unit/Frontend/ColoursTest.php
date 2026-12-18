@@ -70,6 +70,38 @@ final class ColoursTest extends TestCase
         self::assertSame('', Renderer::colorCss());
     }
 
+    /** A site with these settings (no database: the row only). */
+    private static function site(array $settings): \Makewert\Qwissit\Domain\Installation
+    {
+        $class = new \ReflectionClass(\Makewert\Qwissit\Domain\Installation::class);
+        $site = $class->newInstanceWithoutConstructor();
+        $row = $class->getProperty('row');
+        $row->setAccessible(true);
+        $row->setValue($site, ['uid' => 1, 'settings' => json_encode($settings)]);
+        return $site;
+    }
+
+    public function testTheSettingOfTheSiteCountsBeforeTheExtensionConfiguration(): void
+    {
+        self::configure(['accentColor' => '#ffee00', 'mainColor' => '#101820', 'tileColor' => '#00aa55']);
+        // a site that never saved its colours keeps what the extension configuration held
+        $never = self::site(['background' => 'theme']);
+        self::assertSame('#ffee00', Renderer::chosenColor('accentColor', $never));
+        self::assertSame('#101820', Renderer::chosenColor('mainColor', $never));
+        self::assertSame('#00aa55', Renderer::chosenColor('tileColor', $never));
+        // saved: the site's colours, and a field saved empty means "none", not the old value
+        $saved = self::site(['accent_color' => '#AA0000', 'main_color' => '', 'tile_color' => '#0000aa']);
+        self::assertSame('#aa0000', Renderer::chosenColor('accentColor', $saved));
+        self::assertSame('', Renderer::chosenColor('mainColor', $saved));
+        self::assertSame('#0000aa', Renderer::chosenColor('tileColor', $saved));
+        // the standard accent and what is no colour count as not chosen here as well
+        $plain = self::site(['accent_color' => '#e8b04b', 'main_color' => 'red;}', 'tile_color' => null]);
+        self::assertSame('', Renderer::chosenColor('accentColor', $plain));
+        self::assertSame('', Renderer::chosenColor('mainColor', $plain));
+        self::assertSame('#00aa55', Renderer::chosenColor('tileColor', $plain), 'null = never saved');
+        self::assertSame('', Renderer::chosenColor('unknown', $saved));
+    }
+
     public function testLuminance(): void
     {
         self::assertEqualsWithDelta(1.0, Renderer::luminance('#ffffff'), 0.0001);

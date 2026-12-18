@@ -90,7 +90,7 @@ final class Mosaic
     }
 
     /**
-     * Colour of the tiles of a set: the tile colour of the extension configuration if the site chose one, else the
+     * Colour of the tiles of a set: the tile colour of the site if it chose one (Renderer::chosenColor), else the
      * set's.
      *
      * @param array|null $set Set.

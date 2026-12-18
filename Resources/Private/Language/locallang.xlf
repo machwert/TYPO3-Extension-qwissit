@@ -207,6 +207,12 @@
 			<trans-unit id="Disconnect" resname="Disconnect">
 				<source>Disconnect</source>
 			</trans-unit>
+			<trans-unit id="Text for your privacy policy" resname="Text for your privacy policy">
+				<source>Text for your privacy policy</source>
+			</trans-unit>
+			<trans-unit id="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests." resname="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.">
+				<source>This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.</source>
+			</trans-unit>
 			<trans-unit id="Show a small link to qwissit.com below the Qwissit content elements" resname="Show a small link to qwissit.com below the Qwissit content elements">
 				<source>Show a small link to qwissit.com below the Qwissit content elements</source>
 			</trans-unit>
@@ -248,6 +254,30 @@
 			</trans-unit>
 			<trans-unit id="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour." resname="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.">
 				<source>Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.</source>
+			</trans-unit>
+			<trans-unit id="Colours" resname="Colours">
+				<source>Colours</source>
+			</trans-unit>
+			<trans-unit id="Accent colour" resname="Accent colour">
+				<source>Accent colour</source>
+			</trans-unit>
+			<trans-unit id="Buttons “Start round” and “New round”, the active tab, the circle of a passed course. Empty = the standard (#e8b04b)." resname="Buttons “Start round” and “New round”, the active tab, the circle of a passed course. Empty = the standard (#e8b04b).">
+				<source>Buttons “Start round” and “New round”, the active tab, the circle of a passed course. Empty = the standard (#e8b04b).</source>
+			</trans-unit>
+			<trans-unit id="Main colour" resname="Main colour">
+				<source>Main colour</source>
+			</trans-unit>
+			<trans-unit id="Circles of the courses. Empty = the colour of each set." resname="Circles of the courses. Empty = the colour of each set.">
+				<source>Circles of the courses. Empty = the colour of each set.</source>
+			</trans-unit>
+			<trans-unit id="Tile colour" resname="Tile colour">
+				<source>Tile colour</source>
+			</trans-unit>
+			<trans-unit id="Tiles of the mosaic and the board of the round, instead of the colour of each set. Empty = the colour of each set." resname="Tiles of the mosaic and the board of the round, instead of the colour of each set. Empty = the colour of each set.">
+				<source>Tiles of the mosaic and the board of the round, instead of the colour of each set. Empty = the colour of each set.</source>
+			</trans-unit>
+			<trans-unit id="Standard" resname="Standard">
+				<source>Standard</source>
 			</trans-unit>
 			<trans-unit id="Login page for guests (page uid)" resname="Login page for guests (page uid)">
 				<source>Login page for guests (page uid)</source>
@@ -492,14 +522,44 @@
 			<trans-unit id="This set has a licence already." resname="This set has a licence already.">
 				<source>This set has a licence already.</source>
 			</trans-unit>
-			<trans-unit id="Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself." resname="Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself.">
-				<source>Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself.</source>
-			</trans-unit>
-			<trans-unit id="User name, e-mail or uid" resname="User name, e-mail or uid">
-				<source>User name, e-mail or uid</source>
-			</trans-unit>
 			<trans-unit id="No frontend user found." resname="No frontend user found.">
 				<source>No frontend user found.</source>
+			</trans-unit>
+			<trans-unit id="The frontend users with results on the sites of this TYPO3. Choose a person to see, export or delete what is saved – here and at Qwissit. When a frontend user is deleted, this happens by itself." resname="The frontend users with results on the sites of this TYPO3. Choose a person to see, export or delete what is saved – here and at Qwissit. When a frontend user is deleted, this happens by itself.">
+				<source>The frontend users with results on the sites of this TYPO3. Choose a person to see, export or delete what is saved – here and at Qwissit. When a frontend user is deleted, this happens by itself.</source>
+			</trans-unit>
+			<trans-unit id="Search people" resname="Search people">
+				<source>Search people</source>
+			</trans-unit>
+			<trans-unit id="User name" resname="User name">
+				<source>User name</source>
+			</trans-unit>
+			<trans-unit id="Name" resname="Name">
+				<source>Name</source>
+			</trans-unit>
+			<trans-unit id="E-mail" resname="E-mail">
+				<source>E-mail</source>
+			</trans-unit>
+			<trans-unit id="No person matches the search." resname="No person matches the search.">
+				<source>No person matches the search.</source>
+			</trans-unit>
+			<trans-unit id="No results of a logged-in person yet." resname="No results of a logged-in person yet.">
+				<source>No results of a logged-in person yet.</source>
+			</trans-unit>
+			<trans-unit id="Show more" resname="Show more">
+				<source>Show more</source>
+			</trans-unit>
+			<trans-unit id="Someone is not in the list?" resname="Someone is not in the list?">
+				<source>Someone is not in the list?</source>
+			</trans-unit>
+			<trans-unit id="A frontend user who started a round but finished none has no result here, yet rounds at Qwissit. Open the person with the uid of the frontend user (list module). Guests cannot be found: they are known only by a random value in a cookie of their browser." resname="A frontend user who started a round but finished none has no result here, yet rounds at Qwissit. Open the person with the uid of the frontend user (list module). Guests cannot be found: they are known only by a random value in a cookie of their browser.">
+				<source>A frontend user who started a round but finished none has no result here, yet rounds at Qwissit. Open the person with the uid of the frontend user (list module). Guests cannot be found: they are known only by a random value in a cookie of their browser.</source>
+			</trans-unit>
+			<trans-unit id="uid of the frontend user" resname="uid of the frontend user">
+				<source>uid of the frontend user</source>
+			</trans-unit>
+			<trans-unit id="All people" resname="All people">
+				<source>All people</source>
 			</trans-unit>
 			<trans-unit id="Export as JSON" resname="Export as JSON">
 				<source>Export as JSON</source>
@@ -507,17 +567,44 @@
 			<trans-unit id="Delete the data of this person" resname="Delete the data of this person">
 				<source>Delete the data of this person</source>
 			</trans-unit>
-			<trans-unit id="Text for your privacy policy" resname="Text for your privacy policy">
-				<source>Text for your privacy policy</source>
+			<trans-unit id="No results are saved of this person on this TYPO3. Rounds that were started may still be at Qwissit; deleting removes them as well." resname="No results are saved of this person on this TYPO3. Rounds that were started may still be at Qwissit; deleting removes them as well.">
+				<source>No results are saved of this person on this TYPO3. Rounds that were started may still be at Qwissit; deleting removes them as well.</source>
 			</trans-unit>
-			<trans-unit id="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests." resname="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.">
-				<source>This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.</source>
+			<trans-unit id="Site" resname="Site">
+				<source>Site</source>
 			</trans-unit>
-			<trans-unit id="The results on this website were deleted." resname="The results on this website were deleted.">
-				<source>The results on this website were deleted.</source>
+			<trans-unit id="Page" resname="Page">
+				<source>Page</source>
 			</trans-unit>
-			<trans-unit id="There were no results on this website." resname="There were no results on this website.">
-				<source>There were no results on this website.</source>
+			<trans-unit id="Level" resname="Level">
+				<source>Level</source>
+			</trans-unit>
+			<trans-unit id="Result" resname="Result">
+				<source>Result</source>
+			</trans-unit>
+			<trans-unit id="Correct" resname="Correct">
+				<source>Correct</source>
+			</trans-unit>
+			<trans-unit id="Finished" resname="Finished">
+				<source>Finished</source>
+			</trans-unit>
+			<trans-unit id="%1$d of %2$d" resname="%1$d of %2$d">
+				<source>%1$d of %2$d</source>
+			</trans-unit>
+			<trans-unit id="The results, rounds and progress of “%s” are deleted on all sites of this TYPO3 and at Qwissit. The frontend user itself stays. This cannot be undone." resname="The results, rounds and progress of “%s” are deleted on all sites of this TYPO3 and at Qwissit. The frontend user itself stays. This cannot be undone.">
+				<source>The results, rounds and progress of “%s” are deleted on all sites of this TYPO3 and at Qwissit. The frontend user itself stays. This cannot be undone.</source>
+			</trans-unit>
+			<trans-unit id="Delete the data of this person?" resname="Delete the data of this person?">
+				<source>Delete the data of this person?</source>
+			</trans-unit>
+			<trans-unit id="Delete the data" resname="Delete the data">
+				<source>Delete the data</source>
+			</trans-unit>
+			<trans-unit id="The results on this TYPO3 were deleted." resname="The results on this TYPO3 were deleted.">
+				<source>The results on this TYPO3 were deleted.</source>
+			</trans-unit>
+			<trans-unit id="There were no results on this TYPO3." resname="There were no results on this TYPO3.">
+				<source>There were no results on this TYPO3.</source>
 			</trans-unit>
 			<trans-unit id="Qwissit could not be reached; the deletion there is sent again within the hour." resname="Qwissit could not be reached; the deletion there is sent again within the hour.">
 				<source>Qwissit could not be reached; the deletion there is sent again within the hour.</source>
@@ -729,9 +816,6 @@
 			<trans-unit id="Open in the page module" resname="Open in the page module">
 				<source>Open in the page module</source>
 			</trans-unit>
-			<trans-unit id="Name" resname="Name">
-				<source>Name</source>
-			</trans-unit>
 			<trans-unit id="Languages" resname="Languages">
 				<source>Languages</source>
 			</trans-unit>
@@ -818,9 +902,6 @@
 			</trans-unit>
 			<trans-unit id="Every set of Qwissit that runs on this site is in a content element." resname="Every set of Qwissit that runs on this site is in a content element.">
 				<source>Every set of Qwissit that runs on this site is in a content element.</source>
-			</trans-unit>
-			<trans-unit id="Show more" resname="Show more">
-				<source>Show more</source>
 			</trans-unit>
 			<trans-unit id="Suggest a set to us – for an exam, a subject or a curriculum." resname="Suggest a set to us – for an exam, a subject or a curriculum.">
 				<source>Suggest a set to us – for an exam, a subject or a curriculum.</source>
@@ -1011,9 +1092,6 @@
 			<trans-unit id="best result %d %%" resname="best result %d %%">
 				<source>best result %d %%</source>
 			</trans-unit>
-			<trans-unit id="%1$d of %2$d" resname="%1$d of %2$d">
-				<source>%1$d of %2$d</source>
-			</trans-unit>
 			<trans-unit id="%1$d of %2$d courses passed in all levels" resname="%1$d of %2$d courses passed in all levels">
 				<source>%1$d of %2$d courses passed in all levels</source>
 			</trans-unit>
@@ -1064,6 +1142,12 @@
 			</trans-unit>
 			<trans-unit id="New round" resname="New round">
 				<source>New round</source>
+			</trans-unit>
+			<trans-unit id="At the end you see your grade, but not which answers were right." resname="At the end you see your grade, but not which answers were right.">
+				<source>At the end you see your grade, but not which answers were right.</source>
+			</trans-unit>
+			<trans-unit id="At the end you see your grade and the questions you answered right." resname="At the end you see your grade and the questions you answered right.">
+				<source>At the end you see your grade and the questions you answered right.</source>
 			</trans-unit>
 			<trans-unit id="%1$s done · %2$d %%" resname="%1$s done · %2$d %%">
 				<source>%1$s done · %2$d %%</source>

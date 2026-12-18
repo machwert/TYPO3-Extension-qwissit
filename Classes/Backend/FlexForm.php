@@ -42,6 +42,7 @@ final class FlexForm
                 'examQuestions' => self::select($major, 'flex.examQuestions', [['12', '12'], ['20', '20'], ['30', '30']], '', false, '30', '', false),
                 'timeLimit' => self::number($major, 'flex.timeLimit', 0, 0, 600),
                 'pass' => self::number($major, 'flex.pass', 80, 0, 100),
+                'examReview' => self::select($major, 'flex.examReview', [['flex.examReview.all', 'all'], ['flex.examReview.right', 'right'], ['flex.examReview.none', 'none']], '', false, 'all'),
             ]],
             'sDisplay' => ['flex.sheet.display', [
                 // Empty = the setting of the site (module Qwissit › Settings › Display).
