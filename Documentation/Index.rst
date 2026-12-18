@@ -34,6 +34,13 @@ Learning quizzes as content elements: whole question sets of Qwissit
 create as records in TYPO3. Results are stored on your website, for
 frontend users and – if you allow it – for guests.
 
+..  tip::
+    The illustrated guide for admins and editors, also as a PDF:
+    `Qwissit for TYPO3 – Guide <https://www.qwissit.com/en/typo3-extension/>`__
+    (`Deutsch <https://www.qwissit.com/de/typo3-extension/>`__,
+    `Español <https://www.qwissit.com/es/typo3-extension/>`__,
+    `Français <https://www.qwissit.com/fr/typo3-extension/>`__).
+
 ----
 
 ..  card-grid::

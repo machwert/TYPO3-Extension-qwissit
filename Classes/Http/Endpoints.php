@@ -77,7 +77,7 @@ final class Endpoints
     {
         $page = (int)($this->body['post'] ?? 0);
         $uid = (string)($this->body['uid'] ?? '');
-        if ($page < 1 || !preg_match('/^[1-9]\d{0,9}(c[1-9]\d{0,9})?$/', $uid)) {
+        if ($page < 1 || !preg_match('/^[1-9]\d{0,9}(c[1-9]\d{0,9})?$/D', $uid)) {
             throw new EndpointError(400, 'Not found.');
         }
         return $page;
@@ -150,7 +150,7 @@ final class Endpoints
             }
             $settings = Settings::setExam($block['settings']);
             $title = T::__('Exam of the whole set');
-        } elseif (preg_match('/^[1-9]\d{0,9}$/', $which)) {
+        } elseif (preg_match('/^[1-9]\d{0,9}$/D', $which)) {
             $course = Client::findCourse($block['set'], (int)$which);
             if (!$course) {
                 throw new EndpointError(404, 'Not available.');
@@ -210,15 +210,35 @@ final class Endpoints
         if (empty($block['settings']['guests'])) {
             return null;
         }
-        $random = (string)($this->env->request->getCookieParams()[self::GUEST_COOKIE] ?? '');
-        if (!preg_match('/^[a-f0-9]{64}$/', $random)) {
-            if (!$create || !$this->newGuestAllowed()) {
+        $cookie = (string)($this->env->request->getCookieParams()[self::GUEST_COOKIE] ?? '');
+        $random = $this->guestOf($cookie);
+        if ($random === '') {
+            // A cookie of an older version (the random value alone, unsigned) keeps its guest, but counts as a new one
+            // for the limit: any value a script makes up looks just like it.
+            $old = preg_match('/^[a-f0-9]{64}$/D', $cookie) ? $cookie : '';
+            if ((!$create && $old === '') || !$this->newGuestAllowed()) {
                 return null;
             }
-            $random = bin2hex(random_bytes(32));
-            $this->cookies[self::GUEST_COOKIE] = $random;
+            $random = $old !== '' ? $old : bin2hex(random_bytes(32));
+            $this->cookies[self::GUEST_COOKIE] = $random . $this->guestSignature($random);
         }
         return [$client->learnerGuest($random), 0];
+    }
+
+    /** The random value of a guest cookie this site made (value + signature), or ''. */
+    private function guestOf(string $cookie): string
+    {
+        if (!preg_match('/^[a-f0-9]{96}$/D', $cookie)) {
+            return '';
+        }
+        $random = substr($cookie, 0, 64);
+        return hash_equals($this->guestSignature($random), substr($cookie, 64)) ? $random : '';
+    }
+
+    /** Signature of a guest value with the salt of the site (32 hex), so the limit of new guests cannot be skipped. */
+    private function guestSignature(string $random): string
+    {
+        return substr(hash_hmac('sha256', 'guest-cookie:' . $random, $this->env->client->installation()->salt()), 0, 32);
     }
 
     /** Limit of new guests per address and hour, so no script fills Qwissit with pseudonyms. */
@@ -288,7 +308,7 @@ final class Endpoints
         }
         $this->refreshed = true;
         $this->env->client->installation()->forget();
-        PageCache::flushElementPages();
+        PageCache::flushElementPagesForVisitor();
         return true;
     }
 
@@ -319,7 +339,7 @@ final class Endpoints
             // The page came from the page cache while the set ran otherwise (levels of a licence that has ended, or
             // the trial before a licence): the start screen of what runs now, and the page out of the cache.
             $mode = $default;
-            PageCache::flushElementPages();
+            PageCache::flushPageForVisitor((int)$block['settings']['page']);
         }
         if (!in_array($mode, self::MODES, true) || !$this->hasMode($block, $mode)) {
             throw new EndpointError(400, 'Not available.');

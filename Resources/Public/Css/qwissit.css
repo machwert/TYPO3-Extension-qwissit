@@ -225,3 +225,43 @@ html.qw-full-on, html.qw-full-on body { overflow: hidden; }
 .qw-learn-content img, .qw-learn-content video, .qw-learn-content iframe { max-width: 100%; height: auto; }
 .qw-learn-content table { max-width: 100%; }
 .qw-block .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* "Open in a window of its own": the round in a dialog over the page, in the colours of its block */
+.qw-window { box-sizing: border-box; width: min(1000px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 14px; background: var(--qw-bg, #fff); color: var(--qw-ink, #1a1f36); box-shadow: 0 20px 60px rgba(15, 20, 40, .35); overflow: hidden; font-family: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.5; }
+.qw-window[open] { display: flex; flex-direction: column; }
+.qw-window::backdrop { background: rgba(15, 20, 40, .55); }
+.qw-window *, .qw-window *::before, .qw-window *::after { box-sizing: border-box; min-width: 0; }
+.qw-window-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--qw-line, #dee2e6); }
+.qw-window-head b { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qw-window-head .qw-x { flex: none; }
+.qw-window-body { flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; }
+.qw-continue { padding: 8px 0; }
+html:has(.qw-window[open]) { overflow: hidden; }
+@media (max-width: 600px) { .qw-window { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; } }
+
+/* Display "Buttons": a row of buttons in the text, one per level */
+.qw-block.qw-buttons { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.qw-buttons-title { margin: 0 0 8px; font-weight: 700; }
+.qw-btn-group { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--qw-accent); border-radius: 10px; overflow: hidden; }
+.qw-btn-group button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 8px 16px; border: 0; border-radius: 0; background: var(--qw-bg, #fff); color: var(--qw-ink, #1a1f36); font: inherit; font-weight: 700; cursor: pointer; }
+.qw-btn-group button + button { border-left: 2px solid var(--qw-accent); }
+.qw-btn-group button:hover, .qw-btn-group button:focus-visible { background: color-mix(in srgb, var(--qw-accent) 25%, #fff); color: var(--qw-ink, #1a1f36); }
+.qw-btn-group button:focus-visible { outline: 2px solid var(--qw-ink, #1a1f36); outline-offset: -4px; }
+.qw-buttons .qw-admin-note:not(:empty) { margin-top: 12px; }
+.qw-buttons .qw-credit { padding-inline: 0; }
+/* Whole set with buttons: the list of courses as always, each row with the buttons of its levels at the end. */
+.qw-crow.qw-crow-go { grid-template-columns: 56px minmax(0, 1fr) auto auto; cursor: default; }
+.qw-crow.qw-crow-go:hover { border-color: var(--qw-line); }
+.qw-crow-exam.qw-crow-go:hover { background: var(--qw-soft); }
+.qw-block .qw-crow-buttons { background: transparent; overflow: visible; }
+@media (max-width: 600px) {
+	/* on a phone: icon and name, below them the progress and, where they fit, the buttons beside it (else below,
+	   at the right); the row grows with them */
+	.qw-crow.qw-crow-go { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 8px; }
+	.qw-crow.qw-crow-go .qw-icon { flex: 0 0 44px; }
+	.qw-crow.qw-crow-go .qw-crow-name { flex: 1 1 calc(100% - 58px); min-width: 0; }
+	.qw-crow.qw-crow-go .qw-dots { margin-left: 58px; }
+	.qw-crow.qw-crow-go .qw-dots:empty { display: none; }
+	/* the buttons of a row are a block of their own: not as wide as the screen like the blocks of the page */
+	.qw-crow.qw-crow-go .qw-crow-buttons { width: auto !important; max-width: none !important; margin: 0 0 0 auto !important; }
+}

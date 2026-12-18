@@ -7,6 +7,30 @@ Changelog
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3
 11.5 (2.1.0 = 1.1.0).
 
+2.5.0 / 1.5.0
+=============
+
+Released on 18 December 2026.
+
+*   Area :guilabel:`Results` with charts: people and rounds over time,
+    levels, most played content and shares, per day, week, month or year
+    (see :ref:`results`).
+*   :guilabel:`Settings > Display`: the full-screen button can be
+    switched off, a hex field next to the colour picker, the link to
+    qwissit.com is off by default (see :ref:`display`).
+*   Security review: access through parent pages, workspaces and sites,
+    signed guest cookie, proxy with its own content type, rights for the
+    import, names of frontend users only with the right to read them
+    (details in `CHANGELOG.md`).
+*   Illustrated guide on qwissit.com, linked on the start page of this
+    documentation.
+
+*   :guilabel:`Open in a window of its own` (off by default): a round
+    opens in a window over the page and is played there to the end
+    (see :ref:`display` and :ref:`quiz-display`).
+*   :guilabel:`Display on the page`: Standard or Buttons, one button per
+    level and for the exam, each opening its round in the window.
+
 2.4.0 / 1.4.0
 =============
 

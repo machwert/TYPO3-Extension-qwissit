@@ -5,6 +5,8 @@
  * - Sets › Add: the search field filters "More sets of Qwissit", "Show more" shows the rest without a reload.
  *   Without the script every set is listed, "Show more" is a link.
  * - An old link to "#qwissit-import" of the area leads to the view Sets › Import.
+ * - Colour of your own: the colour picker and the field with the hex value show the same colour (the field is the
+ *   one that is saved, so it works without the script as well).
  * - An open menu (<details class="qw-drop">) closes on a click elsewhere or on one of its entries (a download
  *   leaves the page where it is).
  */
@@ -74,8 +76,40 @@
 			} );
 		} );
 	}
+	function colours() {
+		document.querySelectorAll( '.qw-colour' ).forEach( function ( box ) {
+			var pick = box.querySelector( '[data-qw-pick]' );
+			var hex = box.querySelector( '[data-qw-hex]' );
+			if ( !pick || !hex ) {
+				return;
+			}
+			// choosing a colour chooses "Colour of your own" as well
+			var row = box.closest( '.form-check' );
+			var radio = row ? row.querySelector( 'input[type=radio]' ) : null;
+			var choose = function () {
+				if ( radio ) {
+					radio.checked = true;
+				}
+			};
+			pick.addEventListener( 'input', function () {
+				hex.value = pick.value;
+				choose();
+			} );
+			hex.addEventListener( 'input', function () {
+				choose();
+				var value = hex.value.trim().replace( /^#/, '' ).toLowerCase();
+				if ( /^[0-9a-f]{3}$/.test( value ) ) {
+					value = value.replace( /(.)/g, '$1$1' );
+				}
+				if ( /^[0-9a-f]{6}$/.test( value ) ) {
+					pick.value = '#' + value;
+				}
+			} );
+		} );
+	}
 	function start() {
 		importAnchor();
+		colours();
 		dialogs();
 		search();
 		menus();

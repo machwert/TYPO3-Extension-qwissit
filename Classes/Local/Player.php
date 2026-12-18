@@ -24,10 +24,10 @@ final class Player
 {
     /** Paths of the files under <proxy>/local/ → file in Resources/Public/Player/. */
     public const FILES = [
-        '#^/local/widget/v1/(qwissit-(?:widget|finale)\.js)$#' => '$1',
-        '#^/local/widget/v1/font/((?:Figtree-Regular|Figtree-SemiBold|BricolageGrotesque-Bold)\.ttf)$#' => 'font/$1',
-        '#^/local/pages-assets/(lms-player\.css)$#' => '$1',
-        '#^/local/audio/(widget-[a-z0-9-]+\.mp3)$#' => 'audio/$1',
+        '#^/local/widget/v1/(qwissit-(?:widget|finale)\.js)$#D' => '$1',
+        '#^/local/widget/v1/font/((?:Figtree-Regular|Figtree-SemiBold|BricolageGrotesque-Bold)\.ttf)$#D' => 'font/$1',
+        '#^/local/pages-assets/(lms-player\.css)$#D' => '$1',
+        '#^/local/audio/(widget-[a-z0-9-]+\.mp3)$#D' => 'audio/$1',
     ];
     public const TYPES = [
         'js' => 'text/javascript; charset=utf-8',
@@ -160,7 +160,7 @@ final class Player
         if ($bg !== '') {
             $attrs['data-bg'] = $bg;
         }
-        if (preg_match('/^#[0-9a-fA-F]{6}$/', $accent)) {
+        if (preg_match('/^#[0-9a-fA-F]{6}$/D', $accent)) {
             $attrs['data-accent'] = $accent;
         }
         $div = '';

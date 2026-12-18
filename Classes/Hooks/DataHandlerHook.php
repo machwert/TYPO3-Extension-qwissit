@@ -24,15 +24,14 @@ final class DataHandlerHook
     /** @var array<int,true> questions to check after this call of the DataHandler */
     private array $touched = [];
 
-    public function processCmdmap_deleteAction(string $table, $id, array $record, &$recordWasDeleted, DataHandler $dataHandler): void
-    {
-        if ($table === 'fe_users' && (int)$id > 0) {
-            Privacy::forgetUser((int)$id);
-        }
-    }
-
     public function processCmdmap_postProcess(string $command, string $table, $id, $value, DataHandler $dataHandler): void
     {
+        // After the command, and only when TYPO3 really deleted the user: a delete it refuses (no right on the record
+        // or its folder) must not take the results along.
+        if ($command === 'delete' && $table === 'fe_users' && (int)$id > 0
+            && Db::row('fe_users', 'SELECT uid FROM fe_users WHERE uid = ? AND deleted = 0', [(int)$id]) === null) {
+            Privacy::forgetUser((int)$id);
+        }
         if (in_array($table, self::OWN_SETS, true) || ($table === 'tt_content' && self::learningContent([(int)$id]))) {
             // Pages with elements show sets, courses and the learning page as they were when cached.
             PageCache::flushElementPages();

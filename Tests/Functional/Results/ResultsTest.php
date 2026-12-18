@@ -200,7 +200,10 @@ final class RecordingDispatcher implements EventDispatcherInterface
 
     public function dispatch(object $event)
     {
-        $this->events[] = $event;
+        // only what the extension announces: in TYPO3 11 the DataHandler sends its own events through here as well
+        if (strpos(get_class($event), 'Makewert\\Qwissit\\') === 0) {
+            $this->events[] = $event;
+        }
         return $this->real->dispatch($event);
     }
 }

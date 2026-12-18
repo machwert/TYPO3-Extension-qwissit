@@ -48,6 +48,9 @@
 			<trans-unit id="Course %s (not available)" resname="Course %s (not available)">
 				<source>Course %s (not available)</source>
 			</trans-unit>
+			<trans-unit id="Nothing was changed. Please use the button on this page." resname="Nothing was changed. Please use the button on this page.">
+				<source>Nothing was changed. Please use the button on this page.</source>
+			</trans-unit>
 			<trans-unit id="Not found." resname="Not found.">
 				<source>Not found.</source>
 			</trans-unit>
@@ -72,6 +75,9 @@
 			<trans-unit id="content element removed" resname="content element removed">
 				<source>content element removed</source>
 			</trans-unit>
+			<trans-unit id="Logged-in user" resname="Logged-in user">
+				<source>Logged-in user</source>
+			</trans-unit>
 			<trans-unit id="Deleted user" resname="Deleted user">
 				<source>Deleted user</source>
 			</trans-unit>
@@ -87,8 +93,32 @@
 			<trans-unit id="Content" resname="Content">
 				<source>Content</source>
 			</trans-unit>
+			<trans-unit id="All content elements" resname="All content elements">
+				<source>All content elements</source>
+			</trans-unit>
 			<trans-unit id="Show" resname="Show">
 				<source>Show</source>
+			</trans-unit>
+			<trans-unit id="Period" resname="Period">
+				<source>Period</source>
+			</trans-unit>
+			<trans-unit id="Day" resname="Day">
+				<source>Day</source>
+			</trans-unit>
+			<trans-unit id="Week" resname="Week">
+				<source>Week</source>
+			</trans-unit>
+			<trans-unit id="Month" resname="Month">
+				<source>Month</source>
+			</trans-unit>
+			<trans-unit id="Year" resname="Year">
+				<source>Year</source>
+			</trans-unit>
+			<trans-unit id="People" resname="People">
+				<source>People</source>
+			</trans-unit>
+			<trans-unit id="Choose a content above to see the people with their best results." resname="Choose a content above to see the people with their best results.">
+				<source>Choose a content above to see the people with their best results.</source>
 			</trans-unit>
 			<trans-unit id="Download CSV" resname="Download CSV">
 				<source>Download CSV</source>
@@ -180,6 +210,27 @@
 			<trans-unit id="Show a small link to qwissit.com below the Qwissit content elements" resname="Show a small link to qwissit.com below the Qwissit content elements">
 				<source>Show a small link to qwissit.com below the Qwissit content elements</source>
 			</trans-unit>
+			<trans-unit id="Show the full-screen button on the Qwissit content elements" resname="Show the full-screen button on the Qwissit content elements">
+				<source>Show the full-screen button on the Qwissit content elements</source>
+			</trans-unit>
+			<trans-unit id="Open in a window of its own" resname="Open in a window of its own">
+				<source>Open in a window of its own</source>
+			</trans-unit>
+			<trans-unit id="A round opens over the page and is played there to the end; closing the window leads back to the same place on the page." resname="A round opens over the page and is played there to the end; closing the window leads back to the same place on the page.">
+				<source>A round opens over the page and is played there to the end; closing the window leads back to the same place on the page.</source>
+			</trans-unit>
+			<trans-unit id="Display on the page" resname="Display on the page">
+				<source>Display on the page</source>
+			</trans-unit>
+			<trans-unit id="Standard: tabs, levels and mosaic" resname="Standard: tabs, levels and mosaic">
+				<source>Standard: tabs, levels and mosaic</source>
+			</trans-unit>
+			<trans-unit id="Buttons: one button per level, the round opens in a window" resname="Buttons: one button per level, the round opens in a window">
+				<source>Buttons: one button per level, the round opens in a window</source>
+			</trans-unit>
+			<trans-unit id="Both apply to all Qwissit content elements of this site; a content element can choose otherwise (tab Display)." resname="Both apply to all Qwissit content elements of this site; a content element can choose otherwise (tab Display).">
+				<source>Both apply to all Qwissit content elements of this site; a content element can choose otherwise (tab Display).</source>
+			</trans-unit>
 			<trans-unit id="Background" resname="Background">
 				<source>Background</source>
 			</trans-unit>
@@ -191,6 +242,9 @@
 			</trans-unit>
 			<trans-unit id="Colour of your own" resname="Colour of your own">
 				<source>Colour of your own</source>
+			</trans-unit>
+			<trans-unit id="Hex value, e.g. #f5f0e8" resname="Hex value, e.g. #f5f0e8">
+				<source>Hex value, e.g. #f5f0e8</source>
 			</trans-unit>
 			<trans-unit id="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour." resname="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.">
 				<source>Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.</source>
@@ -509,6 +563,93 @@
 			</trans-unit>
 			<trans-unit id="Licence needed" resname="Licence needed">
 				<source>Licence needed</source>
+			</trans-unit>
+			<trans-unit id="%d %%" resname="%d %%">
+				<source>%d %%</source>
+			</trans-unit>
+			<trans-unit id="%1$s: %2$s" resname="%1$s: %2$s">
+				<source>%1$s: %2$s</source>
+			</trans-unit>
+			<trans-unit id="Rounds per person" resname="Rounds per person">
+				<source>Rounds per person</source>
+			</trans-unit>
+			<trans-unit id="in the same period" resname="in the same period">
+				<source>in the same period</source>
+			</trans-unit>
+			<trans-unit id="still running" resname="still running">
+				<source>still running</source>
+			</trans-unit>
+			<trans-unit id="People and rounds over time" resname="People and rounds over time">
+				<source>People and rounds over time</source>
+			</trans-unit>
+			<trans-unit id="The last point is still running (until today)." resname="The last point is still running (until today).">
+				<source>The last point is still running (until today).</source>
+			</trans-unit>
+			<trans-unit id="Levels over time" resname="Levels over time">
+				<source>Levels over time</source>
+			</trans-unit>
+			<trans-unit id="stacked per section of time" resname="stacked per section of time">
+				<source>stacked per section of time</source>
+			</trans-unit>
+			<trans-unit id="The hatched column is still running (until today)." resname="The hatched column is still running (until today).">
+				<source>The hatched column is still running (until today).</source>
+			</trans-unit>
+			<trans-unit id="Most played content" resname="Most played content">
+				<source>Most played content</source>
+			</trans-unit>
+			<trans-unit id="Rounds in the period" resname="Rounds in the period">
+				<source>Rounds in the period</source>
+			</trans-unit>
+			<trans-unit id="Shares in the period" resname="Shares in the period">
+				<source>Shares in the period</source>
+			</trans-unit>
+			<trans-unit id="%1$s · finished rounds: %2$s" resname="%1$s · finished rounds: %2$s">
+				<source>%1$s · finished rounds: %2$s</source>
+			</trans-unit>
+			<trans-unit id="Levels" resname="Levels">
+				<source>Levels</source>
+			</trans-unit>
+			<trans-unit id="Who plays" resname="Who plays">
+				<source>Who plays</source>
+			</trans-unit>
+			<trans-unit id="Logged in" resname="Logged in">
+				<source>Logged in</source>
+			</trans-unit>
+			<trans-unit id="Guests" resname="Guests">
+				<source>Guests</source>
+			</trans-unit>
+			<trans-unit id="logged in" resname="logged in">
+				<source>logged in</source>
+			</trans-unit>
+			<trans-unit id="Passed" resname="Passed">
+				<source>Passed</source>
+			</trans-unit>
+			<trans-unit id="Not passed" resname="Not passed">
+				<source>Not passed</source>
+			</trans-unit>
+			<trans-unit id="passed" resname="passed">
+				<source>passed</source>
+			</trans-unit>
+			<trans-unit id="No rounds in this period." resname="No rounds in this period.">
+				<source>No rounds in this period.</source>
+			</trans-unit>
+			<trans-unit id="finished rounds, counted on the day they ended in the time zone of the website. Rounds that were started and not finished are not counted." resname="finished rounds, counted on the day they ended in the time zone of the website. Rounds that were started and not finished are not counted.">
+				<source>finished rounds, counted on the day they ended in the time zone of the website. Rounds that were started and not finished are not counted.</source>
+			</trans-unit>
+			<trans-unit id="different learners (logged in or as a guest) who finished at least one round in the section of time. Someone who plays on Monday and on Tuesday counts on both days, but only once in the week." resname="different learners (logged in or as a guest) who finished at least one round in the section of time. Someone who plays on Monday and on Tuesday counts on both days, but only once in the week.">
+				<source>different learners (logged in or as a guest) who finished at least one round in the section of time. Someone who plays on Monday and on Tuesday counts on both days, but only once in the week.</source>
+			</trans-unit>
+			<trans-unit id="Change" resname="Change">
+				<source>Change</source>
+			</trans-unit>
+			<trans-unit id="compared with just as many days of the section before (this week Monday to Thursday with Monday to Thursday of the week before). Otherwise every running week would look like a drop." resname="compared with just as many days of the section before (this week Monday to Thursday with Monday to Thursday of the week before). Otherwise every running week would look like a drop.">
+				<source>compared with just as many days of the section before (this week Monday to Thursday with Monday to Thursday of the week before). Otherwise every running week would look like a drop.</source>
+			</trans-unit>
+			<trans-unit id="rounds with a grade from the pass mark of their content on, among all rounds with a pass mark. Trial rounds and content without a pass mark are left out; without such rounds there is no ring." resname="rounds with a grade from the pass mark of their content on, among all rounds with a pass mark. Trial rounds and content without a pass mark are left out; without such rounds there is no ring.">
+				<source>rounds with a grade from the pass mark of their content on, among all rounds with a pass mark. Trial rounds and content without a pass mark are left out; without such rounds there is no ring.</source>
+			</trans-unit>
+			<trans-unit id="How it is counted" resname="How it is counted">
+				<source>How it is counted</source>
 			</trans-unit>
 			<trans-unit id="The set could not be copied: %s" resname="The set could not be copied: %s">
 				<source>The set could not be copied: %s</source>
@@ -846,11 +987,17 @@
 			<trans-unit id="Close" resname="Close">
 				<source>Close</source>
 			</trans-unit>
+			<trans-unit id="Continue the round" resname="Continue the round">
+				<source>Continue the round</source>
+			</trans-unit>
+			<trans-unit id="Qwissit: the display &quot;Buttons&quot; needs the tab Practise or Exam." resname="Qwissit: the display &quot;Buttons&quot; needs the tab Practise or Exam.">
+				<source>Qwissit: the display "Buttons" needs the tab Practise or Exam.</source>
+			</trans-unit>
 			<trans-unit id="Learning page" resname="Learning page">
 				<source>Learning page</source>
 			</trans-unit>
-			<trans-unit id="Levels" resname="Levels">
-				<source>Levels</source>
+			<trans-unit id="Preview – does not count" resname="Preview – does not count">
+				<source>Preview – does not count</source>
 			</trans-unit>
 			<trans-unit id="Here the trial of the learning page ends. With a licence visitors read the whole learning page, practise all questions in the levels and take the exam." resname="Here the trial of the learning page ends. With a licence visitors read the whole learning page, practise all questions in the levels and take the exam.">
 				<source>Here the trial of the learning page ends. With a licence visitors read the whole learning page, practise all questions in the levels and take the exam.</source>
@@ -873,6 +1020,9 @@
 			<trans-unit id="One trial round of 12 questions per course." resname="One trial round of 12 questions per course.">
 				<source>One trial round of 12 questions per course.</source>
 			</trans-unit>
+			<trans-unit id="Choose a course and a level." resname="Choose a course and a level.">
+				<source>Choose a course and a level.</source>
+			</trans-unit>
 			<trans-unit id="Choose a course: learning page, practice in levels and exam." resname="Choose a course: learning page, practice in levels and exam.">
 				<source>Choose a course: learning page, practice in levels and exam.</source>
 			</trans-unit>
@@ -881,9 +1031,6 @@
 			</trans-unit>
 			<trans-unit id="← All courses" resname="← All courses">
 				<source>← All courses</source>
-			</trans-unit>
-			<trans-unit id="Preview – does not count" resname="Preview – does not count">
-				<source>Preview – does not count</source>
 			</trans-unit>
 			<trans-unit id="Full screen" resname="Full screen">
 				<source>Full screen</source>
@@ -920,12 +1067,6 @@
 			</trans-unit>
 			<trans-unit id="%1$s done · %2$d %%" resname="%1$s done · %2$d %%">
 				<source>%1$s done · %2$d %%</source>
-			</trans-unit>
-			<trans-unit id="Passed" resname="Passed">
-				<source>Passed</source>
-			</trans-unit>
-			<trans-unit id="Not passed" resname="Not passed">
-				<source>Not passed</source>
 			</trans-unit>
 			<trans-unit id="You need at least %d %%. Play a new round." resname="You need at least %d %%. Play a new round.">
 				<source>You need at least %d %%. Play a new round.</source>
@@ -1077,6 +1218,12 @@
 			<trans-unit id="The translation “%s” was left out: this site has no such language." resname="The translation “%s” was left out: this site has no such language.">
 				<source>The translation “%s” was left out: this site has no such language.</source>
 			</trans-unit>
+			<trans-unit id="The translation “%s” was left out: you may not edit this language." resname="The translation “%s” was left out: you may not edit this language.">
+				<source>The translation “%s” was left out: you may not edit this language.</source>
+			</trans-unit>
+			<trans-unit id="The content of the learning pages of removed courses was kept: you may not edit content elements." resname="The content of the learning pages of removed courses was kept: you may not edit content elements.">
+				<source>The content of the learning pages of removed courses was kept: you may not edit content elements.</source>
+			</trans-unit>
 			<trans-unit id="Fire safety" resname="Fire safety">
 				<source>Fire safety</source>
 			</trans-unit>
@@ -1139,6 +1286,63 @@
 			</trans-unit>
 			<trans-unit id="Trial round saved: %d %%" resname="Trial round saved: %d %%">
 				<source>Trial round saved: %d %%</source>
+			</trans-unit>
+			<trans-unit id="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" resname="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec">
+				<source>Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec</source>
+			</trans-unit>
+			<trans-unit id="Mon,Tue,Wed,Thu,Fri,Sat,Sun" resname="Mon,Tue,Wed,Thu,Fri,Sat,Sun">
+				<source>Mon,Tue,Wed,Thu,Fri,Sat,Sun</source>
+			</trans-unit>
+			<trans-unit id="Wk %d" resname="Wk %d">
+				<source>Wk %d</source>
+			</trans-unit>
+			<trans-unit id="%1$d %3$s" resname="%1$d %3$s">
+				<source>%1$d %3$s</source>
+			</trans-unit>
+			<trans-unit id="%1$d %3$s %4$d" resname="%1$d %3$s %4$d">
+				<source>%1$d %3$s %4$d</source>
+			</trans-unit>
+			<trans-unit id="Last 30 days" resname="Last 30 days">
+				<source>Last 30 days</source>
+			</trans-unit>
+			<trans-unit id="Last 12 weeks" resname="Last 12 weeks">
+				<source>Last 12 weeks</source>
+			</trans-unit>
+			<trans-unit id="Last 12 months" resname="Last 12 months">
+				<source>Last 12 months</source>
+			</trans-unit>
+			<trans-unit id="All years" resname="All years">
+				<source>All years</source>
+			</trans-unit>
+			<trans-unit id="%1$s · %2$s to %3$s" resname="%1$s · %2$s to %3$s">
+				<source>%1$s · %2$s to %3$s</source>
+			</trans-unit>
+			<trans-unit id="Today" resname="Today">
+				<source>Today</source>
+			</trans-unit>
+			<trans-unit id="This week so far" resname="This week so far">
+				<source>This week so far</source>
+			</trans-unit>
+			<trans-unit id="This month so far" resname="This month so far">
+				<source>This month so far</source>
+			</trans-unit>
+			<trans-unit id="This year so far" resname="This year so far">
+				<source>This year so far</source>
+			</trans-unit>
+			<trans-unit id="compared with the same weekday before" resname="compared with the same weekday before">
+				<source>compared with the same weekday before</source>
+			</trans-unit>
+			<trans-unit id="compared with %s of the week before" resname="compared with %s of the week before">
+				<source>compared with %s of the week before</source>
+			</trans-unit>
+			<trans-unit id="compared with %1$d–%2$d of the month before" resname="compared with %1$d–%2$d of the month before">
+				<source>compared with %1$d–%2$d of the month before</source>
+			</trans-unit>
+			<trans-unit id="compared with the first day of the month before" resname="compared with the first day of the month before">
+				<source>compared with the first day of the month before</source>
+			</trans-unit>
+			<trans-unit id="compared with %s of the year before" resname="compared with %s of the year before">
+				<source>compared with %s of the year before</source>
 			</trans-unit>
 			<trans-unit id="%d question" resname="%d question">
 				<source>%d question</source>

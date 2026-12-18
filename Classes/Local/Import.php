@@ -155,7 +155,7 @@ final class Import
             }
         }
         foreach (self::ANSWER_PREFIXES as $prefix) {
-            if (preg_match('/^' . preg_quote($prefix, '/') . '([1-6])$/u', $key, $m)) {
+            if (preg_match('/^' . preg_quote($prefix, '/') . '([1-6])$/uD', $key, $m)) {
                 return 'answer' . $m[1];
             }
         }
@@ -398,7 +398,7 @@ final class Import
     /** Two-letter code of a locale (de_DE, fr-FR, de_DE_formal, en.UTF-8 …), or ''. */
     public static function code(string $locale): string
     {
-        return preg_match('/^([a-z]{2,3})(?:[_\-.].*)?$/i', trim($locale), $m) ? strtolower($m[1]) : '';
+        return preg_match('/^([a-z]{2,3})(?:[_\-.].*)?$/iD', trim($locale), $m) ? strtolower($m[1]) : '';
     }
 
     public static function count(array $result): int
@@ -482,20 +482,26 @@ final class Import
     {
         $locale = (string)($language->toArray()['locale'] ?? '');
         $locale = str_replace('-', '_', (string)preg_replace('/[.@].*$/', '', $locale));
-        return preg_match('/^[a-z]{2,3}(_[A-Za-z0-9]{2,8})?$/i', $locale) ? $locale : self::code(Env::languageCode($language));
+        return preg_match('/^[a-z]{2,3}(_[A-Za-z0-9]{2,8})?$/iD', $locale) ? $locale : self::code(Env::languageCode($language));
     }
 
     // ----- Saving -----------------------------------------------------------------------------------------------------
 
-    /** Whether the backend user may write own sets into a page (rights on the four tables and on the page). */
+    /**
+     * Whether the backend user may write own sets into a page (rights on the four tables, on the default language and
+     * on the page). Never in a workspace: own sets have no versions, so everything written is live at once.
+     */
     public static function mayWrite(int $pid): bool
     {
         $user = $GLOBALS['BE_USER'] ?? null;
-        if (!is_object($user)) {
+        if (!is_object($user) || (int)($user->workspace ?? 0) !== 0) {
             return false;
         }
         if ($user->isAdmin()) {
             return true;
+        }
+        if (!$user->checkLanguageAccess(0)) {
+            return false;
         }
         foreach ([Sets::SET, Sets::COURSE, Sets::QUESTION, Sets::ANSWER] as $table) {
             if (!$user->check('tables_modify', $table)) {
@@ -538,6 +544,25 @@ final class Import
         }
         $marks = Db::marks($uids);
         Db::execute($table, 'UPDATE ' . $table . ' SET deleted = 1, tstamp = ? WHERE uid IN (' . $marks . ') OR l10n_parent IN (' . $marks . ')', array_merge([time()], $uids, $uids));
+    }
+
+    /** Whether the backend user may write a language (as the DataHandler checks it). */
+    private static function mayLanguage(int $languageId): bool
+    {
+        $user = $GLOBALS['BE_USER'] ?? null;
+        return is_object($user) && ($user->isAdmin() || $user->checkLanguageAccess($languageId));
+    }
+
+    /** Whether the backend user may change content elements (the learning page of a course is made of them). */
+    private static function mayContent(): bool
+    {
+        $user = $GLOBALS['BE_USER'] ?? null;
+        return is_object($user) && ($user->isAdmin() || $user->check('tables_modify', 'tt_content'));
+    }
+
+    private static function hasContent(int $courseId): bool
+    {
+        return Db::row('tt_content', 'SELECT uid FROM tt_content WHERE tx_qwissit_course = ? AND deleted = 0', [$courseId]) !== null;
     }
 
     /** The content elements of the learning page of a course and of its translations. */
@@ -594,7 +619,7 @@ final class Import
             $setId = self::insert(Sets::SET, $pid, [
                 'title' => $title,
                 'slug' => self::slug($title),
-                'color' => preg_match('/^#[0-9A-F]{6}$/', $color) ? $color : Sets::COLORS[2],
+                'color' => preg_match('/^#[0-9A-F]{6}$/D', $color) ? $color : Sets::COLORS[2],
                 'learning_page' => !empty($result['set']['learning'] ?? true) ? 1 : 0,
             ], 256);
         }
@@ -626,6 +651,12 @@ final class Import
             }
         }
         $languages = array_intersect_key($languages, array_flip(array_diff($wanted, [$own])));
+        foreach ($languages as $code => $languageId) {
+            if (!self::mayLanguage($languageId)) {
+                $hints[] = T::f('The translation “%s” was left out: you may not edit this language.', $code);
+                unset($languages[$code]);
+            }
+        }
         $have = [];
         foreach (Sets::courseRows($setId) as $course) {
             $have[mb_strtolower((string)$course['title'])] = (int)$course['uid'];
@@ -678,10 +709,16 @@ final class Import
             }
         }
         if ($target === 'replace') {
+            $kept = false;
             foreach (Sets::courseRows($setId) as $course) {
                 if (!isset($keep[(int)$course['uid']])) {
                     self::removeQuestions((int)$course['uid']);
-                    self::removeContent((int)$course['uid']);
+                    if (self::mayContent()) {
+                        self::removeContent((int)$course['uid']);
+                    } elseif (!$kept && self::hasContent((int)$course['uid'])) {
+                        $kept = true;
+                        $hints[] = T::__('The content of the learning pages of removed courses was kept: you may not edit content elements.');
+                    }
                     self::remove(Sets::COURSE, [(int)$course['uid']]);
                 }
             }

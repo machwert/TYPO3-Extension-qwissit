@@ -177,7 +177,7 @@ final class Renderer
         }
         $value = strtolower(trim((string)($conf[$key] ?? '')));
         $old = ['accentColor' => '#e8b04b', 'mainColor' => '#2a3352'][$key] ?? '';
-        return preg_match('/^#[0-9a-f]{6}$/', $value) && $value !== $old ? $value : '';
+        return preg_match('/^#[0-9a-f]{6}$/D', $value) && $value !== $old ? $value : '';
     }
 
     /**

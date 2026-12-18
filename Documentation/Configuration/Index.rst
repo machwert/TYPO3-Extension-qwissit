@@ -141,18 +141,48 @@ In :guilabel:`Content > Qwissit > Settings`, per site:
 
 Background
     White, transparent (the background of the page shows through) or a
-    colour of your own. Boxes with questions and answers stay lightly
-    tinted and the text stays dark: choose a light colour.
+    colour of your own: choose it with the colour picker or type its hex
+    value into the field next to it (`#f5f0e8`, `f5f0e8` or `#abc`).
+    Boxes with questions and answers stay lightly tinted and the text
+    stays dark: choose a light colour.
 
 Link to Qwissit.com
     A small link "Qwissit.com" at the bottom right below the content
-    elements with Qwissit sets. Visitors see where the questions come
-    from; the link opens www.qwissit.com in a new tab.
+    elements with Qwissit sets. Off by default; after connecting, the
+    module asks once whether to show it. Visitors see where the
+    questions come from; the link opens www.qwissit.com in a new tab.
+
+Full-screen button
+    :guilabel:`Show the full-screen button on the Qwissit content
+    elements`, on by default. Switched off, quiz and set elements show
+    no :guilabel:`Full screen` button.
 
 Login page for guests
     Uid of the page with your login form. Visitors who are not logged in
     get a link to it. A content element can name a login page of its
     own.
+
+Open in a window of its own
+    Off by default. On: a round opens in a window over the page and is
+    played there to the end, with its result and :guilabel:`New round`.
+    Closing the window (× or :kbd:`Escape`) leads back to the same place
+    on the page, which then shows the new standing.
+
+Display on the page
+    :guilabel:`Standard` shows tabs, levels and the mosaic.
+    :guilabel:`Buttons` shows one button per level (Easy, Medium, Hard)
+    and for the exam; each opens its round in the window. In a set
+    element the list of courses stays, each row with its buttons.
+
+Both apply to all Qwissit content elements of the site; a content
+element can choose otherwise in its tab :guilabel:`Display` (see
+:ref:`quiz-display`).
+
+..  figure:: /Images/BackendModuleDisplay.png
+    :alt: Settings, box Display: check boxes for the link to qwissit.com, the full-screen button and Open in a window of its own, the choice Display on the page, the background with colour picker and hex field, and the login page for guests
+    :class: with-shadow
+
+    :guilabel:`Settings > Display` of a site.
 
 ..  _extension-configuration:
 

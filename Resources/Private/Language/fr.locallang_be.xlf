@@ -127,6 +127,42 @@
 				<source>Tile colour of my own instead of the colour of each set (empty = colour of each set)</source>
 				<target state="translated">Couleur de tuiles propre au lieu de la couleur de chaque série (vide = couleur de chaque série)</target>
 			</trans-unit>
+			<trans-unit id="flex.sheet.display" resname="flex.sheet.display">
+				<source>Display</source>
+				<target state="translated">Affichage</target>
+			</trans-unit>
+			<trans-unit id="flex.display" resname="flex.display">
+				<source>Display on the page</source>
+				<target state="translated">Affichage sur la page</target>
+			</trans-unit>
+			<trans-unit id="flex.display.site" resname="flex.display.site">
+				<source>As in the settings of the site (module Qwissit)</source>
+				<target state="translated">Comme dans les réglages du site (module Qwissit)</target>
+			</trans-unit>
+			<trans-unit id="flex.display.standard" resname="flex.display.standard">
+				<source>Standard: tabs, levels and mosaic</source>
+				<target state="translated">Standard : onglets, niveaux et mosaïque</target>
+			</trans-unit>
+			<trans-unit id="flex.display.buttons" resname="flex.display.buttons">
+				<source>Buttons: one button per level, the round opens in a window</source>
+				<target state="translated">Boutons : un bouton par niveau, la manche s’ouvre dans une fenêtre</target>
+			</trans-unit>
+			<trans-unit id="flex.window" resname="flex.window">
+				<source>Open in a window of its own</source>
+				<target state="translated">Ouvrir dans une fenêtre à part</target>
+			</trans-unit>
+			<trans-unit id="flex.window.site" resname="flex.window.site">
+				<source>As in the settings of the site (off by default)</source>
+				<target state="translated">Comme dans les réglages du site (désactivé par défaut)</target>
+			</trans-unit>
+			<trans-unit id="flex.window.yes" resname="flex.window.yes">
+				<source>Yes: the round plays in a window over the page</source>
+				<target state="translated">Oui : la manche se joue dans une fenêtre au-dessus de la page</target>
+			</trans-unit>
+			<trans-unit id="flex.window.no" resname="flex.window.no">
+				<source>No: the round plays in the content element</source>
+				<target state="translated">Non : la manche se joue dans l’élément de contenu</target>
+			</trans-unit>
 			<trans-unit id="flex.sheet.access" resname="flex.sheet.access">
 				<source>Who plays</source>
 				<target state="translated">Qui joue</target>

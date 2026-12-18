@@ -24,6 +24,8 @@ final class Settings
     public const TABS = ['learn', 'practise', 'exam'];
     public const SCOPES = ['course', 'set', 'exam'];
     public const TRIAL_QUESTIONS = 12;
+    /** Display on the page: '' = the setting of the site (Settings › Display), standard = tabs and mosaic, buttons = one button per level. */
+    public const DISPLAYS = ['standard', 'buttons'];
 
     /**
      * Settings with defaults, checked.
@@ -52,7 +54,7 @@ final class Settings
         // Order of the tabs as a short value of the FlexForm (lpe = learn, practise, exam …).
         $letters = ['l' => 'learn', 'p' => 'practise', 'e' => 'exam'];
         $code = strtolower((string)($flex['tabOrder'] ?? ''));
-        $order = preg_match('/^[lpe]{3}$/', $code) ? array_map(static fn(string $c): string => $letters[$c], str_split($code)) : [];
+        $order = preg_match('/^[lpe]{3}$/D', $code) ? array_map(static fn(string $c): string => $letters[$c], str_split($code)) : [];
         $order = array_values(array_unique($order));
         $order = array_merge($order, array_values(array_diff(self::TABS, $order)));
         $settings = [
@@ -76,6 +78,9 @@ final class Settings
             'setExam' => $bool($flex['setExam'] ?? null, true),
             'tabOrder' => $order,
             'firstTab' => in_array($first, self::TABS, true) ? $first : '',
+            'display' => in_array((string)($flex['display'] ?? ''), self::DISPLAYS, true) ? (string)$flex['display'] : '',
+            // The round in a window over the page: '' = the setting of the site, '1' yes, '0' no.
+            'window' => in_array((string)($flex['window'] ?? ''), ['0', '1'], true) ? (string)$flex['window'] : '',
         ];
         // A course element without a course is the exam of the whole set: no learning page, no levels.
         if ($settings['scope'] === 'course' && $settings['course'] === 0) {
@@ -122,7 +127,7 @@ final class Settings
     /** Element uid and play uid of an activity id: [contentUid, uid] or null. */
     public static function parseActivity(string $activity): ?array
     {
-        return preg_match('/^t3-([1-9]\d{0,9})((?:c[1-9]\d{0,9})?)$/', $activity, $m) ? [(int)$m[1], $m[1] . $m[2]] : null;
+        return preg_match('/^t3-([1-9]\d{0,9})((?:c[1-9]\d{0,9})?)$/D', $activity, $m) ? [(int)$m[1], $m[1] . $m[2]] : null;
     }
 
     /**
@@ -137,7 +142,7 @@ final class Settings
             }
             return $element['setExam'] ? self::setExam($element) : null;
         }
-        if ($element['scope'] === 'set' && preg_match('/^' . preg_quote($element['uid'], '/') . 'c([1-9]\d{0,9})$/', $uid, $m)) {
+        if ($element['scope'] === 'set' && preg_match('/^' . preg_quote($element['uid'], '/') . 'c([1-9]\d{0,9})$/D', $uid, $m)) {
             return self::forCourse($element, (int)$m[1]);
         }
         return null;

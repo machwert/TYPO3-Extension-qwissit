@@ -1,0 +1,162 @@
+/*
+ * Charts of the area "Results" (TYPO3 module "Qwissit" and WordPress "Qwissit · Results"; the same file in both,
+ * the source is the one of the TYPO3 extension). Everything lives inside .qw-results.
+ * Colours: the variables of the TYPO3 backend where there are any (light and dark scheme of TYPO3 14), with light
+ * values as fallback (older TYPO3, WordPress). light-dark() follows the color-scheme of the page; a browser without
+ * it keeps the light values of the first block.
+ */
+.qw-results {
+	--qwr-card: var(--typo3-component-bg, #fff);
+	--qwr-line: var(--typo3-component-border-color, #d7d7d7);
+	--qwr-ink: var(--typo3-component-color, #1a1a1a);
+	--qwr-mut: var(--typo3-text-color-variant, #666);
+	--qwr-grid: #ececec;
+	--qwr-tip: #1a1a1a;
+	--qwr-on-tip: #fff;
+	--qwr-up: #1e7e34;
+	--qwr-easy: #257de0;
+	--qwr-medium: #f47230;
+	--qwr-hard: #00b894;
+	--qwr-exam: #f2a600;
+	--qwr-extra: #7b5ce6;
+	--qwr-trial: #9a9a9a;
+	--qwr-passed: #008a17;
+	--qwr-failed: #c9c9c9;
+}
+@supports (color: light-dark(#000, #fff)) {
+	.qw-results {
+		--qwr-grid: light-dark(#ececec, #3a3a3a);
+		--qwr-tip: light-dark(#1a1a1a, #f2f2f2);
+		--qwr-on-tip: light-dark(#fff, #1a1a1a);
+		--qwr-up: light-dark(#1e7e34, #6fd08a);
+		--qwr-easy: light-dark(#257de0, #338ced);
+		--qwr-medium: light-dark(#f47230, #e76624);
+		--qwr-hard: light-dark(#00b894, #00a888);
+		--qwr-exam: light-dark(#f2a600, #d28e05);
+		--qwr-extra: light-dark(#7b5ce6, #9a82f0);
+		--qwr-trial: light-dark(#9a9a9a, #777);
+		--qwr-passed: light-dark(#008a17, #0aac23);
+		--qwr-failed: light-dark(#c9c9c9, #555);
+	}
+}
+.qw-results, .qw-results * { box-sizing: border-box; min-width: 0; }
+.qw-results .qw-card {
+	border: 1px solid var(--qwr-line);
+	border-radius: 6px;
+	padding: 16px 20px;
+	margin: 0 0 18px;
+	background: var(--qwr-card);
+	color: var(--qwr-ink);
+}
+.qw-results .qw-card h2 { margin: 0 0 4px; padding: 0; font-size: 16px; line-height: 1.4; font-weight: 600; color: inherit; }
+.qw-results .qw-mut { color: var(--qwr-mut); }
+.qw-results p.qw-mut { margin: 0; }
+.qw-results .qw-sub { margin: 0 0 6px; }
+.qw-results [hidden] { display: none !important; }
+
+/* choice of content and period */
+.qw-results .qw-choice { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+.qw-results .qw-choice label { margin: 0; }
+.qw-results .qw-choice select { flex: 0 1 600px; max-width: 100%; width: auto; }
+.qw-results .qw-space { flex: 1; }
+.qw-results .qw-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+.qw-results .qw-head h2 { margin: 0; }
+.qw-results .qw-seg { display: inline-flex; border: 1px solid var(--qwr-line); border-radius: 4px; overflow: hidden; }
+.qw-results .qw-seg a { padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; text-decoration: none; color: var(--qwr-ink); border-left: 1px solid var(--qwr-line); box-shadow: none; }
+.qw-results .qw-seg a:first-child { border-left: 0; }
+.qw-results .qw-seg a:hover, .qw-results .qw-seg a:focus-visible { text-decoration: underline; }
+.qw-results .qw-seg a[aria-current="true"] { background: var(--qwr-tip); color: var(--qwr-on-tip); }
+
+/* numbers of the running section */
+.qw-results .qw-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.qw-results .qw-kpi { border: 1px solid var(--qwr-line); border-radius: 6px; background: var(--qwr-card); color: var(--qwr-ink); padding: 12px 16px; }
+.qw-results .qw-kpi > span { display: block; color: var(--qwr-mut); }
+.qw-results .qw-kpi strong { display: block; font-size: 30px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
+.qw-results .qw-kpi small { display: block; font-size: 12px; color: var(--qwr-mut); }
+.qw-results .qw-up { color: var(--qwr-up); font-weight: 600; }
+.qw-results .qw-same { font-weight: 600; }
+
+/* charts */
+.qw-results .qw-chart { position: relative; width: 100%; margin-top: 8px; border-radius: 4px; }
+.qw-results .qw-chart:focus-visible { outline: 2px solid var(--qwr-easy); outline-offset: 4px; }
+.qw-results .qw-chart svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.qw-results .qw-chart text { fill: var(--qwr-mut); font-size: 12px; }
+.qw-results .qw-grid { stroke: var(--qwr-grid); }
+.qw-results .qw-base { stroke: var(--qwr-line); }
+.qw-results .qw-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.qw-results .qw-line.qw-c-people, .qw-results .qw-open.qw-c-people { stroke: var(--qwr-easy); }
+.qw-results .qw-line.qw-c-rounds, .qw-results .qw-open.qw-c-rounds { stroke: var(--qwr-medium); }
+.qw-results .qw-open { fill: var(--qwr-card); stroke-width: 2; }
+.qw-results .qw-point { stroke: var(--qwr-card); stroke-width: 2; opacity: 0; }
+.qw-results .qw-point.qw-c-people { fill: var(--qwr-easy); }
+.qw-results .qw-point.qw-c-rounds { fill: var(--qwr-medium); }
+.qw-results .qw-hair { stroke: var(--qwr-mut); stroke-dasharray: 3 3; opacity: 0; }
+.qw-results .qw-hatch { stroke: var(--qwr-card); stroke-width: 2; opacity: .5; }
+.qw-results rect.qw-c-easy { fill: var(--qwr-easy); }
+.qw-results rect.qw-c-medium { fill: var(--qwr-medium); }
+.qw-results rect.qw-c-hard { fill: var(--qwr-hard); }
+.qw-results rect.qw-c-exam { fill: var(--qwr-exam); }
+.qw-results rect.qw-c-extra { fill: var(--qwr-extra); }
+.qw-results rect.qw-c-trial { fill: var(--qwr-trial); }
+@media (prefers-reduced-motion: no-preference) {
+	.qw-results .qw-col { transition: opacity .15s; }
+}
+.qw-results .qw-tip { position: absolute; z-index: 3; display: none; pointer-events: none; transform: translate(-50%, -100%); padding: 6px 9px; border-radius: 4px; font-size: 12px; line-height: 1.5; white-space: nowrap; background: var(--qwr-tip); color: var(--qwr-on-tip); }
+.qw-results .qw-tip b { display: block; }
+.qw-results .qw-tip-row { display: block; }
+
+/* swatches of legends, tooltips and rings */
+.qw-results .qw-dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.qw-results .qw-dot.qw-c-people, .qw-results .qw-dot.qw-c-easy, .qw-results .qw-dot.qw-c-users { background: var(--qwr-easy); }
+.qw-results .qw-dot.qw-c-rounds, .qw-results .qw-dot.qw-c-medium { background: var(--qwr-medium); }
+.qw-results .qw-dot.qw-c-hard, .qw-results .qw-dot.qw-c-guests { background: var(--qwr-hard); }
+.qw-results .qw-dot.qw-c-exam { background: var(--qwr-exam); }
+.qw-results .qw-dot.qw-c-extra { background: var(--qwr-extra); }
+.qw-results .qw-dot.qw-c-trial { background: var(--qwr-trial); }
+.qw-results .qw-dot.qw-c-passed { background: var(--qwr-passed); }
+.qw-results .qw-dot.qw-c-failed { background: var(--qwr-failed); }
+.qw-results .qw-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; color: var(--qwr-mut); }
+
+/* levels and most played content side by side */
+.qw-results .qw-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; margin: 0 0 18px; }
+.qw-results .qw-two .qw-card { margin: 0; }
+.qw-results .qw-hb { display: grid; grid-template-columns: fit-content(55%) 1fr auto; gap: 6px 10px; align-items: center; margin-top: 10px; }
+.qw-results .qw-hb-l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qw-results .qw-hb-t i { display: block; height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--qwr-easy); }
+.qw-results .qw-hb-n { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* rings */
+.qw-results .qw-rings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px; align-items: start; }
+.qw-results .qw-ring { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; }
+.qw-results .qw-ring h3 { grid-column: 1 / -1; margin: 6px 0 0; padding: 0; font-size: 14px; font-weight: 600; color: inherit; }
+.qw-results .qw-ring svg { width: 120px; height: 120px; }
+.qw-results .qw-arc { fill: none; stroke-width: 18; }
+.qw-results .qw-arc.qw-c-easy, .qw-results .qw-arc.qw-c-users { stroke: var(--qwr-easy); }
+.qw-results .qw-arc.qw-c-medium { stroke: var(--qwr-medium); }
+.qw-results .qw-arc.qw-c-hard, .qw-results .qw-arc.qw-c-guests { stroke: var(--qwr-hard); }
+.qw-results .qw-arc.qw-c-exam { stroke: var(--qwr-exam); }
+.qw-results .qw-arc.qw-c-extra { stroke: var(--qwr-extra); }
+.qw-results .qw-arc.qw-c-trial { stroke: var(--qwr-trial); }
+.qw-results .qw-arc.qw-c-passed { stroke: var(--qwr-passed); }
+.qw-results .qw-arc.qw-c-failed { stroke: var(--qwr-failed); }
+.qw-results .qw-ring-n { font-size: 20px; font-weight: 700; fill: var(--qwr-ink); }
+.qw-results .qw-ring-s { font-size: 11px; fill: var(--qwr-mut); }
+.qw-results .qw-ring ul { list-style: none; margin: 0; padding: 0; }
+.qw-results .qw-ring li { display: flex; gap: 6px; align-items: center; margin: 0; padding: 2px 0; }
+.qw-results .qw-ring li b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qw-results .qw-ring li .qw-dot { margin-right: 0; }
+
+/* table of the people and "How it is counted" */
+.qw-results .qw-scroll { overflow-x: auto; }
+.qw-results .qw-scroll table { min-width: 560px; }
+.qw-results details.qw-how > summary { cursor: pointer; font-weight: 600; }
+.qw-results details.qw-how p { margin: 8px 0 0; }
+.qw-results .qw-pct { display: inline-block; min-width: 44px; text-align: center; padding: 1px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; background: #fcf0d0; color: #6b4e00; }
+.qw-results .qw-pct.qw-passed { background: #e3f4e1; color: #1e5e1c; }
+
+@media (max-width: 480px) {
+	.qw-results .qw-card { padding: 12px 14px; }
+	.qw-results .qw-space { display: none; }
+	.qw-results .qw-ring { grid-template-columns: 96px 1fr; }
+	.qw-results .qw-ring svg { width: 96px; height: 96px; }
+}

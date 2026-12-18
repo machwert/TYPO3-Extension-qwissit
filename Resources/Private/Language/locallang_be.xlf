@@ -96,6 +96,33 @@
 			<trans-unit id="conf.tileColor" resname="conf.tileColor">
 				<source>Tile colour of my own instead of the colour of each set (empty = colour of each set)</source>
 			</trans-unit>
+			<trans-unit id="flex.sheet.display" resname="flex.sheet.display">
+				<source>Display</source>
+			</trans-unit>
+			<trans-unit id="flex.display" resname="flex.display">
+				<source>Display on the page</source>
+			</trans-unit>
+			<trans-unit id="flex.display.site" resname="flex.display.site">
+				<source>As in the settings of the site (module Qwissit)</source>
+			</trans-unit>
+			<trans-unit id="flex.display.standard" resname="flex.display.standard">
+				<source>Standard: tabs, levels and mosaic</source>
+			</trans-unit>
+			<trans-unit id="flex.display.buttons" resname="flex.display.buttons">
+				<source>Buttons: one button per level, the round opens in a window</source>
+			</trans-unit>
+			<trans-unit id="flex.window" resname="flex.window">
+				<source>Open in a window of its own</source>
+			</trans-unit>
+			<trans-unit id="flex.window.site" resname="flex.window.site">
+				<source>As in the settings of the site (off by default)</source>
+			</trans-unit>
+			<trans-unit id="flex.window.yes" resname="flex.window.yes">
+				<source>Yes: the round plays in a window over the page</source>
+			</trans-unit>
+			<trans-unit id="flex.window.no" resname="flex.window.no">
+				<source>No: the round plays in the content element</source>
+			</trans-unit>
 			<trans-unit id="flex.sheet.access" resname="flex.sheet.access">
 				<source>Who plays</source>
 			</trans-unit>

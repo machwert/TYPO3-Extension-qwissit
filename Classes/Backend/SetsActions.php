@@ -212,7 +212,7 @@ final class SetsActions
     public static function createPage(Site $site, string $set, string $title, int $parent): array
     {
         $title = trim($title);
-        if (!preg_match('/^[ql]:[1-9]\d{0,9}$/', $set) || $title === '' || !self::mayCreatePages() || !isset(self::parentPages($site)[$parent])) {
+        if (!preg_match('/^[ql]:[1-9]\d{0,9}$/D', $set) || $title === '' || !self::mayCreatePages() || !isset(self::parentPages($site)[$parent])) {
             return [false, T::__('Sorry, you are not allowed to do that.'), 0];
         }
         $last = (int)Db::one('pages', 'SELECT uid FROM pages WHERE pid = ? AND deleted = 0 AND sys_language_uid = 0 ORDER BY sorting DESC, uid DESC LIMIT 1', [$parent]);

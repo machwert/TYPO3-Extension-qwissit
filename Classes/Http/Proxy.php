@@ -26,18 +26,26 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 final class Proxy
 {
     public const GET = [
-        '#^/widget/v1/qwissit-(widget|finale)\.js$#',
-        '#^/widget/v1/font/[A-Za-z-]+\.ttf$#',
-        '#^/pages-assets/[A-Za-z0-9_-]+\.(css|js)$#',
-        '#^/pages-assets/fonts/[A-Za-z0-9_-]+\.(ttf|woff2)$#',
-        '#^/question-images/[A-Za-z0-9_./-]+\.(svg|png|jpe?g|webp|gif)$#',
-        '#^/audio/[A-Za-z0-9_.-]+\.(mp3|json)$#',
+        '#^/widget/v1/qwissit-(widget|finale)\.js$#D',
+        '#^/widget/v1/font/[A-Za-z-]+\.ttf$#D',
+        '#^/pages-assets/[A-Za-z0-9_-]+\.(css|js)$#D',
+        '#^/pages-assets/fonts/[A-Za-z0-9_-]+\.(ttf|woff2)$#D',
+        '#^/question-images/[A-Za-z0-9_./-]+\.(svg|png|jpe?g|webp|gif)$#D',
+        '#^/audio/[A-Za-z0-9_.-]+\.(mp3|json)$#D',
     ];
     public const POST_JSON = ['/lms/v1/question', '/lms/v1/answer', '/lms/v1/pause', '/lms/v1/report'];
     public const POST_LEARNING = '/lms/v1/learning';
     public const POST_PLAY = '/lms/v1/play';
     public const HEADERS = ['content-type', 'cache-control', 'content-security-policy', 'content-range', 'accept-ranges', 'last-modified', 'etag'];
     public const IMAGE_CSP = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+    /** Files and JSON answers opened on their own run nothing and have no origin (no effect on a file a page loads). */
+    public const FILE_CSP = "default-src 'none'; sandbox";
+    /** The type of a file comes from its ending, never from the answer of Qwissit. */
+    public const TYPES = [
+        'js' => 'text/javascript; charset=utf-8', 'css' => 'text/css; charset=utf-8', 'json' => 'application/json; charset=utf-8',
+        'ttf' => 'font/ttf', 'woff2' => 'font/woff2', 'mp3' => 'audio/mpeg',
+        'svg' => 'image/svg+xml', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'webp' => 'image/webp', 'gif' => 'image/gif',
+    ];
     public const KEPT = '#^/(widget/v1|pages-assets|question-images)/#';
     public const FONTS = '#^/(widget/v1/font|pages-assets/fonts)/#';
     public const FONT_TTL = 86400;
@@ -46,7 +54,7 @@ final class Proxy
     public const CALL_TIMEOUT = 8;
     public const FILE_TIMEOUT = 20;
     public const AUDIO_TIMEOUT = 120;
-    public const AUDIO_FIXED = '#^/audio/lernseite-[0-9]+-[a-z]{2}-[0-9a-f]{12}-[A-Za-z0-9]+\.(mp3|json)$#';
+    public const AUDIO_FIXED = '#^/audio/lernseite-[0-9]+-[a-z]{2}-[0-9a-f]{12}-[A-Za-z0-9]+\.(mp3|json)$#D';
     public const AUDIO_TTL = 86400;
 
     private Env $env;
@@ -85,7 +93,7 @@ final class Proxy
     {
         $request = $this->env->request;
         $version = (string)($request->getQueryParams()['v'] ?? '');
-        $version = preg_match('/^[A-Za-z0-9]{1,64}$/', $version) ? $version : '';
+        $version = preg_match('/^[A-Za-z0-9]{1,64}$/D', $version) ? $version : '';
         if (!self::allowed($method, $path)) {
             return self::plain(404, 'Not found');
         }
@@ -124,7 +132,7 @@ final class Proxy
         if ($method === 'GET' || $method === 'HEAD') {
             $method = 'GET';
             $range = $request->getHeaderLine('Range');
-            if (preg_match('/^bytes=\d*-\d*$/', $range)) {
+            if (preg_match('/^bytes=\d*-\d*$/D', $range)) {
                 $options['headers']['Range'] = $range;
             } elseif (self::keeps($path, $version)) {
                 // One copy per file: a request with another version replaces it instead of adding one.
@@ -153,7 +161,7 @@ final class Proxy
                 $fields['report'] = '1';
                 // the accent colour of the element (extension configuration or the site's CSS): a plain colour only
                 $accent = (string)($post['accent'] ?? '');
-                if (preg_match('/^#[0-9a-fA-F]{6}$/', $accent)) {
+                if (preg_match('/^#[0-9a-fA-F]{6}$/D', $accent)) {
                     $fields['accent'] = $accent;
                 }
                 // the board of the round in the tile colour of the site (configuration; none = the colour of the set)
@@ -211,7 +219,7 @@ final class Proxy
     {
         $session = is_string($call['session'] ?? null) ? $call['session'] : '';
         $clean = [
-            'session' => strlen($session) <= 4000 && preg_match('/^[A-Za-z0-9._-]+$/', $session) ? $session : '',
+            'session' => strlen($session) <= 4000 && preg_match('/^[A-Za-z0-9._-]+$/D', $session) ? $session : '',
         ];
         switch ($path) {
             case '/lms/v1/question':
@@ -305,7 +313,7 @@ final class Proxy
             'Cache-Control' => 'public, max-age=' . ($fixed ? '31536000, immutable' : self::AUDIO_TTL),
             'Access-Control-Allow-Origin' => '*',
         ];
-        if (preg_match('/^bytes=(\d*)-(\d*)$/', $this->env->request->getHeaderLine('Range'), $m) && $size > 0) {
+        if (preg_match('/^bytes=(\d*)-(\d*)$/D', $this->env->request->getHeaderLine('Range'), $m) && $size > 0) {
             $start = $m[1] === '' ? max(0, $size - (int)$m[2]) : (int)$m[1];
             $end = $m[1] === '' || $m[2] === '' ? $end : min($end, (int)$m[2]);
             if ($start > $end) {
@@ -349,8 +357,19 @@ final class Proxy
         $headers = ['Referrer-Policy' => 'no-referrer', 'X-Content-Type-Options' => 'nosniff', 'X-Robots-Tag' => 'noindex'];
         if (str_starts_with($path, '/question-images/')) {
             $headers['Content-Security-Policy'] = self::IMAGE_CSP;
+        } elseif (self::typeOf($path) !== '') {
+            $headers['Content-Security-Policy'] = self::FILE_CSP;
         }
         return $headers;
+    }
+
+    /** The content type this site sets itself: of a file by its ending, JSON for the calls of a round; '' for pages. */
+    public static function typeOf(string $path): string
+    {
+        if (in_array($path, self::POST_JSON, true)) {
+            return self::TYPES['json'];
+        }
+        return self::isFramePage($path) ? '' : (self::TYPES[strtolower(pathinfo($path, PATHINFO_EXTENSION))] ?? '');
     }
 
     public static function isFramePage(string $path): bool
@@ -366,12 +385,19 @@ final class Proxy
     {
         $headers = self::ownHeaders($path);
         $policy = $headers['Content-Security-Policy'] ?? '';
+        $type = self::typeOf($path);
         foreach ($passed as $name => $value) {
             if (strcasecmp((string)$name, 'Content-Security-Policy') === 0) {
                 $policy = $policy !== '' ? $policy : (string)$value;
                 continue;
             }
+            if ($type !== '' && strcasecmp((string)$name, 'Content-Type') === 0) {
+                continue;
+            }
             $headers[(string)$name] = (string)$value;
+        }
+        if ($type !== '') {
+            $headers['Content-Type'] = $type;
         }
         if (self::isFramePage($path) && !preg_match('/(^|;)\s*sandbox(\s|;|$)/i', $policy)) {
             $policy = (trim($policy) !== '' ? rtrim(trim($policy), ';') . '; ' : '') . 'sandbox ' . Block::SANDBOX;

@@ -33,6 +33,37 @@ final class Mosaic
     const STEP = 7;
 
     /**
+     * Step from one filled tile to the next on a grid: 7, or the next number that shares no divisor with the number
+     * of tiles. A level with 7, 14, 21 or 28 questions has as many tiles; with a step of 7 the same one to four
+     * tiles would light up again and again.
+     *
+     * @param int $tiles Tiles.
+     * @return int
+     */
+    public static function step( $tiles ) {
+        $tiles = max( 1, (int) $tiles );
+        $step  = self::STEP;
+        while ( self::divisor( $step, $tiles ) > 1 ) {
+            $step++;
+        }
+        return $step;
+    }
+
+    /**
+     * Greatest common divisor.
+     *
+     * @param int $a A number.
+     * @param int $b A number.
+     * @return int
+     */
+    private static function divisor( $a, $b ) {
+        while ( 0 !== $b ) {
+            [ $a, $b ] = [ $b, $a % $b ];
+        }
+        return $a;
+    }
+
+    /**
      * Columns: 6 tiles 3×2, 12 tiles 4×3, 20 tiles 5×4, 30 tiles 6×5.
      *
      * @param int $tiles Tiles.
@@ -78,7 +109,7 @@ final class Mosaic
      */
     public static function set_color( $set ) {
         $color = (string) ( $set['color'] ?? '' );
-        return preg_match( '/^#[0-9A-Fa-f]{6}$/', $color ) ? $color : self::DEFAULT_COLOR;
+        return preg_match( '/^#[0-9A-Fa-f]{6}$/D', $color ) ? $color : self::DEFAULT_COLOR;
     }
 
     /**
@@ -162,15 +193,16 @@ final class Mosaic
         $rows   = (int) ceil( $tiles / $cols );
         $filled = self::filled( $tiles, $progress );
         $on     = [];
+        $step   = self::step( $tiles );
         for ( $k = 0; $k < $filled; $k++ ) {
-            $on[ ( $pattern + $k * self::STEP ) % $tiles ] = true;
+            $on[ ( $pattern + $k * $step ) % $tiles ] = true;
         }
         $html = '';
         for ( $i = 0; $i < $tiles; $i++ ) {
             $tone  = self::tone( $pattern, $i % $cols, intdiv( $i, $cols ), $cols, $rows );
             $html .= '<i class="qw-t' . $tone . ( isset( $on[ $i ] ) ? ' qw-on' : '' ) . '"></i>';
         }
-        $color = preg_match( '/^#[0-9A-Fa-f]{6}$/', $color ) ? $color : self::DEFAULT_COLOR;
+        $color = preg_match( '/^#[0-9A-Fa-f]{6}$/D', $color ) ? $color : self::DEFAULT_COLOR;
         $art   = '<div class="qw-mosaic" aria-hidden="true" style="--qw-cols:' . $cols . ';--qw-color:' . htmlspecialchars($color, ENT_QUOTES) . '">' . $html . '</div>';
         if ( ! $caption ) {
             return '<div class="qw-art">' . $art . '</div>';
@@ -214,7 +246,7 @@ final class Mosaic
      * @return string SVG
      */
     public static function icon( $color, $pattern ) {
-        $color = preg_match( '/^#[0-9A-Fa-f]{6}$/', (string) $color ) ? $color : self::DEFAULT_COLOR;
+        $color = preg_match( '/^#[0-9A-Fa-f]{6}$/D', (string) $color ) ? $color : self::DEFAULT_COLOR;
         $svg   = '<svg class="qw-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
             . '<rect width="24" height="24" rx="5.5" fill="' . htmlspecialchars($color, ENT_QUOTES) . '"/>';
         for ( $r = 0; $r < 3; $r++ ) {
@@ -238,7 +270,7 @@ final class Mosaic
      * @return string SVG
      */
     public static function progress_icon( $color, $pattern, $percent, $off = false ) {
-        $color = $off ? '#b9bdc8' : ( preg_match( '/^#[0-9A-Fa-f]{6}$/', (string) $color ) ? $color : self::DEFAULT_COLOR );
+        $color = $off ? '#b9bdc8' : ( preg_match( '/^#[0-9A-Fa-f]{6}$/D', (string) $color ) ? $color : self::DEFAULT_COLOR );
         $lit   = null === $percent ? 0 : (int) round( max( 0, min( 100, (int) $percent ) ) * 9 / 100 );
         $svg   = '<svg class="qw-icon qw-picon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
             . '<rect width="24" height="24" rx="4" fill="' . htmlspecialchars( $color, ENT_QUOTES ) . '"/>';

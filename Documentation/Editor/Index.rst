@@ -18,8 +18,8 @@ tab :guilabel:`Plugins` of the wizard.
 
     The two content elements of the extension in the wizard.
 
-The settings are in the tab :guilabel:`Qwissit` of the form, in three
-tabs of their own. After choosing a set the form reloads and offers its
+The settings are in the tab :guilabel:`Qwissit` of the form, in four
+tabs of their own (Set and course, Tabs and rounds, Display, Who plays). After choosing a set the form reloads and offers its
 courses.
 
 ..  _quiz-set-and-course:
@@ -146,6 +146,29 @@ Tab "Who plays"
     Page with the login form for this element. Empty: the login page of
     the :ref:`display settings <display>`.
 
+..  _quiz-display:
+
+Tab "Display"
+-------------
+
+..  confval:: Display on the page
+    :name: quiz-display-mode
+    :type: select
+    :default: As in the settings of the site
+
+    :guilabel:`Standard`: tabs, levels and mosaic. :guilabel:`Buttons`:
+    one button per level and for the exam, the round opens in a window
+    over the page. Buttons need the tab Practise or Exam.
+
+..  confval:: Open in a window of its own
+    :name: quiz-window
+    :type: select
+    :default: As in the settings of the site (off by default)
+
+    Yes: the round plays in a window over the page, to the end. No: the
+    round plays in the content element. Hidden with
+    :guilabel:`Buttons`, which always use the window.
+
 ..  _quiz-frontend:
 
 On the website
@@ -215,19 +238,51 @@ see.
 Results
 =======
 
-:guilabel:`Content > Qwissit > Results` lists the content elements with
-results. Choose one under :guilabel:`Content`: one row per person with
-the best result per level. With a pass mark, passed results are green.
-:guilabel:`Download CSV` exports the list.
+:guilabel:`Content > Qwissit > Results` shows how much is played, with
+charts. :guilabel:`Content` starts with :guilabel:`All content elements`;
+next to it you choose the period: :guilabel:`Day` (the last 30 days),
+:guilabel:`Week` (12 weeks, Monday to Sunday), :guilabel:`Month`
+(12 months) or :guilabel:`Year` (all years). The choice stands in the
+address of the page.
+
+*   Three numbers: people and rounds of the running section (today, this
+    week, this month, this year) with the change against just as many
+    days of the section before, and rounds per person.
+*   :guilabel:`People and rounds over time` as lines and
+    :guilabel:`Levels over time` as stacked columns (Easy, Medium, Hard,
+    Exam; Extra and Trial when there are such rounds). The last point and
+    the hatched column are still running. The mouse, a tap or the arrow
+    keys show the values of a section.
+*   :guilabel:`Most played content`: the ten elements with the most rounds
+    in the period (only for all content elements).
+*   :guilabel:`Shares in the period` as rings: levels, logged in or
+    guests, and passed. "Passed" counts rounds of elements with a pass
+    mark; without such rounds the ring is left out.
+
+A round counts when it is finished, on the day it ended in the time zone
+of TYPO3. People are different learners (logged in or as a guest) with
+at least one finished round in the section; someone who plays on two
+days counts on both days, but once in the week.
+:guilabel:`How it is counted` at the end of the page says the same.
+
+Choose one element under :guilabel:`Content` to see, below the charts,
+one row per person with the best result per level. With a pass mark,
+passed results are green. :guilabel:`Download CSV` exports the list.
 
 Which sets stand on which pages, in which languages, and how to put
 another set on a new page: :ref:`sets`.
 
 ..  figure:: /Images/BackendModuleResults.png
-    :alt: Area Results: content element Extbase, table with person, Easy, Medium, Hard, Exam, Trial, rounds and last date
+    :alt: Area Results for all content elements, period Week: three numbers, the line chart People and rounds over time, stacked columns Levels over time, the list Most played content and three rings Shares in the period
     :class: with-shadow
 
-    Results of the trial element: a frontend user and several guests.
+    The area :guilabel:`Results` for all content elements, period :guilabel:`Week`.
+
+..  figure:: /Images/BackendModuleResultsPeople.png
+    :alt: Table People of one content element: person, best result for Easy, Medium, Hard and Exam, rounds and last date, with the button Download CSV
+    :class: with-shadow
+
+    One content element chosen: one row per person below the charts.
 
 
 Frontend users are shown with their name and user name, guests as

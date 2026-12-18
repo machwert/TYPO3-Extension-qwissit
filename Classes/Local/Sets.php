@@ -194,10 +194,10 @@ final class Sets
     public static function color(string $color): string
     {
         $color = trim($color);
-        if (preg_match('/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i', $color, $m)) {
+        if (preg_match('/^#([0-9a-f])([0-9a-f])([0-9a-f])$/iD', $color, $m)) {
             $color = '#' . $m[1] . $m[1] . $m[2] . $m[2] . $m[3] . $m[3];
         }
-        return preg_match('/^#[0-9a-f]{6}$/i', $color) ? strtoupper($color) : self::COLORS[2];
+        return preg_match('/^#[0-9a-f]{6}$/iD', $color) ? strtoupper($color) : self::COLORS[2];
     }
 
     /**

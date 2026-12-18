@@ -14,6 +14,7 @@ use Makewert\Qwissit\Results\Results;
 use Makewert\Qwissit\Service\Db;
 use Makewert\Qwissit\Service\Privacy;
 use Makewert\Qwissit\Tests\Functional\Results\RecordingDispatcher;
+use Makewert\Qwissit\Tests\Functional\Support\Scene;
 use PHPUnit\Framework\TestCase;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use TYPO3\CMS\Core\Authentication\CommandLineUserAuthentication;
@@ -24,6 +25,7 @@ use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 require_once __DIR__ . '/../Results/ResultsTest.php';
+require_once __DIR__ . '/../Support/Scene.php';
 
 /**
  * Own sets in a booted TYPO3 with its database.
@@ -87,10 +89,12 @@ final class OwnSetsTest extends TestCase
             if ($uids === []) {
                 continue;
             }
-            Db::execute($table, 'DELETE FROM ' . $table . ' WHERE uid IN (' . Db::marks($uids) . ')', $uids);
             if ($table === Sets::QUESTION) {
-                Db::execute($table, 'DELETE FROM ' . $table . ' WHERE l10n_parent IN (' . Db::marks($uids) . ')', $uids);
+                $uids = array_merge($uids, array_map('intval', array_column(Db::rows($table, 'SELECT uid FROM ' . $table . ' WHERE l10n_parent IN (' . Db::marks($uids) . ')', $uids), 'uid')));
             }
+            Db::execute($table, 'DELETE FROM ' . $table . ' WHERE uid IN (' . Db::marks($uids) . ')', $uids);
+            // history, reference index and log of exactly these records
+            Scene::forgetTraces($table, $uids);
         }
         $this->made = [];
         $installation = Db::one('tx_qwissit_installation', 'SELECT uid FROM tx_qwissit_installation WHERE site_identifier = ?', [self::SITE]);

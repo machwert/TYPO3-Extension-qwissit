@@ -15,6 +15,7 @@ use Makewert\Qwissit\Domain\Installation;
 use Makewert\Qwissit\Frontend\Block;
 use Makewert\Qwissit\Frontend\PageCache;
 use Makewert\Qwissit\Results\Results;
+use Makewert\Qwissit\Results\Stats;
 use Makewert\Qwissit\Service\Db;
 use Makewert\Qwissit\Service\Privacy;
 use Makewert\Qwissit\Service\T;
@@ -40,6 +41,32 @@ final class ModuleController
 {
     private const MODES = ['easy', 'medium', 'hard', 'extra', 'exam', 'trial'];
 
+    /**
+     * Steps that change something, with the area they belong to. They run only as POST of a form of the module (with
+     * its token): TYPO3 passes a plain link to the backend on into the module with a fresh route token, so a link in
+     * a mail or on another website could otherwise delete the data of a person, connect or save settings.
+     */
+    public const WRITING = [
+        'connect' => 'connection',
+        'disconnect' => 'connection',
+        'addresses' => 'connection',
+        'adopt' => 'connection',
+        'display' => 'connection',
+        'redeem' => 'connection',
+        'suggest' => 'connection',
+        'forget' => 'person',
+        'import' => 'sets',
+        'importsave' => 'sets',
+        'setcopy' => 'sets',
+        'setdelete' => 'sets',
+        'settranslate' => 'sets',
+        'pagecreate' => 'sets',
+        'pagetranslate' => 'sets',
+    ];
+
+    /** Steps that only show or download something: they may come as a link. */
+    public const READING = ['results', 'sets', 'setexport', 'template', 'checkout', 'buy', 'csv', 'export', 'connection', 'person'];
+
     private ServerRequestInterface $request;
     private string $notice = '';
     private string $noticeType = 'success';
@@ -58,6 +85,9 @@ final class ModuleController
         $adminOnly = ['connection', 'connect', 'disconnect', 'addresses', 'adopt', 'display', 'redeem', 'checkout', 'buy', 'suggest', 'person', 'forget', 'export'];
         if (in_array($action, $adminOnly, true) && !$admin) {
             return $this->forbidden();
+        }
+        if (isset(self::WRITING[$action]) && $request->getMethod() !== 'POST') {
+            return $this->back(self::WRITING[$action], 'error', T::__('Nothing was changed. Please use the button on this page.'));
         }
         if ($request->getMethod() === 'POST') {
             $post = (array)$request->getParsedBody();
@@ -116,7 +146,7 @@ final class ModuleController
             case 'person':
                 return $this->page('person', $this->personPage());
         }
-        return $this->page('results', $this->resultsPage());
+        return $this->page('results', $this->resultsPage(), true);
     }
 
     /**
@@ -256,11 +286,23 @@ final class ModuleController
         return new Client(Installation::forSite($site->getIdentifier(), SiteBase::of($site)));
     }
 
-    private function page(string $current, string $body): ResponseInterface
+    private function page(string $current, string $body, bool $charts = false): ResponseInterface
     {
         $notice = $GLOBALS['BE_USER']->getSessionData('qwissit_notice');
         $GLOBALS['BE_USER']->setAndSaveSessionData('qwissit_notice', null);
-        $html = '<div class="qw-be"><h1>' . $this->e(T::__('Qwissit')) . '</h1><nav class="qw-nav">';
+        // TYPO3 14 names the module in the bar above already: the heading is only there for screen readers. TYPO3 11–13
+        // show no such bar (BackendPage leaves out their empty doc header), so there the heading is visible, with the
+        // tiles of the module icon before it (as the bar of TYPO3 14 shows them: text colour and the blue accent of the
+        // light scheme).
+        if (Typo3Version::atLeast(14)) {
+            $html = '<div class="qw-be"><h1 class="qw-sr">' . $this->e(T::__('Qwissit')) . '</h1><nav class="qw-nav">';
+        } else {
+            $icon = '<svg class="qw-title-icon" xmlns="http://www.w3.org/2000/svg" viewBox="5 5 14 14" width="22" height="22" aria-hidden="true">'
+                . '<rect x="5" y="5" width="6.5" height="6.5" rx="1.5" fill="currentColor"/><rect x="12.5" y="5" width="6.5" height="6.5" rx="1.5" fill="#2266c3"/>'
+                . '<rect x="5" y="12.5" width="6.5" height="6.5" rx="1.5" fill="#2266c3"/><rect x="12.5" y="12.5" width="6.5" height="6.5" rx="1.5" fill="currentColor"/></svg>';
+            // at the top right, on the line of the tabs (.qw-top puts it there; first in the page for screen readers)
+            $html = '<div class="qw-be"><div class="qw-top"><h1 class="qw-title">' . $icon . $this->e(T::__('Qwissit')) . '</h1><nav class="qw-nav">';
+        }
         $tabs = ['results' => T::__('Results'), 'sets' => T::__('Sets')];
         if ($this->isAdmin()) {
             $tabs['connection'] = T::__('Settings');
@@ -269,11 +311,11 @@ final class ModuleController
         foreach ($tabs as $action => $label) {
             $html .= '<a href="' . $this->e($this->url(['action' => $action])) . '"' . ($action === $current ? ' aria-current="page"' : '') . '>' . $this->e($label) . '</a>';
         }
-        $html .= '</nav>';
+        $html .= Typo3Version::atLeast(14) ? '</nav>' : '</nav></div>';
         if (is_array($notice) && !empty($notice['text'])) {
             $html .= '<div class="alert alert-' . ($notice['type'] === 'error' ? 'danger' : 'success') . '">' . $this->e((string)$notice['text']) . '</div>';
         }
-        return BackendPage::response($this->request, 'Qwissit', $html . $body . '</div>');
+        return BackendPage::response($this->request, 'Qwissit', $html . $body . '</div>', $charts);
     }
 
     // ----- Results -----------------------------------------------------------------------------------------------
@@ -351,11 +393,13 @@ final class ModuleController
         foreach ($raw as $r) {
             $key = (string)$r['learner'];
             if (!isset($people[$key])) {
-                $user = (int)$r['fe_user'] > 0 ? BackendUtility::getRecord('fe_users', (int)$r['fe_user'], 'uid,username,name,first_name,last_name') : null;
+                $user = (int)$r['fe_user'] > 0 ? BackendUtility::getRecord('fe_users', (int)$r['fe_user'], 'uid,pid,username,name,first_name,last_name') : null;
                 $name = $user ? trim((string)($user['name'] ?: trim($user['first_name'] . ' ' . $user['last_name']))) : '';
+                // The name only for someone who may read frontend users and their folder; else the row stays a pseudonym.
+                $named = $user && $this->mayReadUsers((int)$user['pid']);
                 $people[$key] = [
-                    'name' => $user ? ($name !== '' ? $name . ' (' . $user['username'] . ')' : (string)$user['username'])
-                        : ((int)$r['fe_user'] > 0 ? T::__('Deleted user') : T::__('Guest') . ' · ' . substr($key, 0, 4)),
+                    'name' => $named ? ($name !== '' ? $name . ' (' . $user['username'] . ')' : (string)$user['username'])
+                        : ((int)$r['fe_user'] > 0 ? ($user ? T::__('Logged-in user') . ' · ' . substr($key, 0, 4) : T::__('Deleted user')) : T::__('Guest') . ' · ' . substr($key, 0, 4)),
                     'best' => [],
                     'rounds' => 0,
                     'last' => 0,
@@ -367,6 +411,23 @@ final class ModuleController
         }
         uasort($people, static fn($a, $b) => $b['last'] <=> $a['last']);
         return array_values($people);
+    }
+
+    /** @var array<int,bool> */
+    private array $userFolders = [];
+
+    /** Whether the backend user may read frontend users in this folder (right on the table and on the page). */
+    private function mayReadUsers(int $pid): bool
+    {
+        $user = $GLOBALS['BE_USER'];
+        if ($user->isAdmin()) {
+            return true;
+        }
+        if (!isset($this->userFolders[$pid])) {
+            $page = BackendUtility::getRecord('pages', $pid);
+            $this->userFolders[$pid] = $user->check('tables_select', 'fe_users') && is_array($page) && $user->doesUserHaveAccess($page, 1);
+        }
+        return $this->userFolders[$pid];
     }
 
     private function columns(?array $settings, array $rows): array
@@ -406,45 +467,64 @@ final class ModuleController
         if (!$list) {
             return '<div class="qw-card"><p>' . $this->e(T::__('No results yet. They appear here when someone finishes a round in a Qwissit content element.')) . '</p>' . $syncNote . '</div>';
         }
-        $current = (string)($this->request->getQueryParams()['activity'] ?? '');
+        $query = $this->request->getQueryParams();
+        // The choice stands in the address (ids only): "all" or the key of an element, and the period.
+        $current = (string)($query['activity'] ?? 'all');
         if (!isset($list[$current])) {
-            $current = (string)array_key_first($list);
+            $current = 'all';
         }
-        $item = $list[$current];
-        $rows = $this->rows($item['installation'], $item['activity']);
-        $modes = $this->columns($item['settings'], $rows);
-        $pass = $item['settings'] ? (int)$item['settings']['pass'] : 0;
-        $html = '<div class="qw-card"><form method="get" action="' . $this->e($this->url()) . '" class="qw-row">';
+        $period = in_array($query['period'] ?? '', Stats::PERIODS, true) ? (string)$query['period'] : 'w';
+        $stats = Stats::forElements($list, $current, $period);
+
+        $html = '<div class="qw-results"><div class="qw-card"><form method="get" action="' . $this->e($this->url()) . '" class="qw-choice">';
         foreach ($this->hiddenRouteParams() as $name => $value) {
             $html .= '<input type="hidden" name="' . $this->e($name) . '" value="' . $this->e($value) . '">';
         }
-        $html .= '<input type="hidden" name="action" value="results"><label for="qw-activity">' . $this->e(T::__('Content')) . '</label>'
-            . '<select id="qw-activity" name="activity" class="form-select form-control" style="max-width:600px" onchange="this.form.submit()">';
+        $html .= '<input type="hidden" name="action" value="results"><input type="hidden" name="period" value="' . $this->e($period) . '">'
+            . '<label for="qw-activity">' . $this->e(T::__('Content')) . '</label>'
+            . '<select id="qw-activity" name="activity" class="form-select form-control" data-qw-submit>'
+            . '<option value="all"' . ($current === 'all' ? ' selected' : '') . '>' . $this->e(T::__('All content elements')) . '</option>';
         foreach ($list as $key => $entry) {
             $html .= '<option value="' . $this->e($key) . '"' . ($key === $current ? ' selected' : '') . '>' . $this->e($entry['label']) . '</option>';
         }
-        $html .= '</select><noscript><button class="btn btn-default">' . $this->e(T::__('Show')) . '</button></noscript>'
-            . '<a class="btn btn-default" href="' . $this->e($this->url(['action' => 'csv', 'activity' => $current])) . '">' . $this->e(T::__('Download CSV')) . '</a></form>';
-        $html .= '<div class="table-fit"><table class="table table-striped table-hover"><thead><tr><th>' . $this->e(T::__('Person')) . '</th>';
-        foreach ($modes as $mode) {
-            $html .= '<th>' . $this->e(Block::levelName($mode)) . '</th>';
+        $html .= '</select><noscript><button class="btn btn-default">' . $this->e(T::__('Show')) . '</button></noscript><span class="qw-space"></span>'
+            . '<div class="qw-seg" role="group" aria-label="' . $this->e(T::__('Period')) . '">';
+        foreach (['d' => T::__('Day'), 'w' => T::__('Week'), 'm' => T::__('Month'), 'y' => T::__('Year')] as $key => $label) {
+            $html .= '<a href="' . $this->e($this->url(['action' => 'results', 'activity' => $current, 'period' => $key])) . '"' . ($key === $period ? ' aria-current="true"' : '') . '>' . $this->e($label) . '</a>';
         }
-        $html .= '<th>' . $this->e(T::__('Rounds')) . '</th><th>' . $this->e(T::__('Last')) . '</th></tr></thead><tbody>';
-        foreach ($rows as $row) {
-            $html .= '<tr><td>' . $this->e($row['name']) . '</td>';
+        $html .= '</div></form><p class="qw-mut">' . $this->e($stats['range']) . '</p></div>' . ResultsCharts::html($stats);
+
+        if ($current === 'all') {
+            $html .= '<div class="qw-card"><h2>' . $this->e(T::__('People')) . '</h2><p class="qw-mut">'
+                . $this->e(T::__('Choose a content above to see the people with their best results.')) . '</p></div>';
+        } else {
+            $item = $list[$current];
+            $rows = $this->rows($item['installation'], $item['activity']);
+            $modes = $this->columns($item['settings'], $rows);
+            $pass = $item['settings'] ? (int)$item['settings']['pass'] : 0;
+            $html .= '<div class="qw-card"><div class="qw-head"><h2>' . $this->e(T::__('People')) . '</h2><span class="qw-space"></span>'
+                . '<a class="btn btn-default" href="' . $this->e($this->url(['action' => 'csv', 'activity' => $current])) . '">' . $this->e(T::__('Download CSV')) . '</a></div>'
+                . '<div class="table-fit qw-scroll"><table class="table table-striped table-hover"><thead><tr><th>' . $this->e(T::__('Person')) . '</th>';
             foreach ($modes as $mode) {
-                $value = $row['best'][$mode] ?? null;
-                if ($value === null) {
-                    $html .= '<td>–</td>';
-                    continue;
-                }
-                $passed = $mode !== 'trial' && $pass > 0 && $value >= $pass;
-                $html .= '<td><span class="qw-pct' . ($passed ? ' qw-passed' : '') . '">' . $this->e($value . ' %') . '</span></td>';
+                $html .= '<th>' . $this->e(Block::levelName($mode)) . '</th>';
             }
-            $html .= '<td>' . (int)$row['rounds'] . '</td><td>' . $this->e($this->date((int)$row['last'])) . '</td></tr>';
+            $html .= '<th>' . $this->e(T::__('Rounds')) . '</th><th>' . $this->e(T::__('Last')) . '</th></tr></thead><tbody>';
+            foreach ($rows as $row) {
+                $html .= '<tr><td>' . $this->e($row['name']) . '</td>';
+                foreach ($modes as $mode) {
+                    $value = $row['best'][$mode] ?? null;
+                    if ($value === null) {
+                        $html .= '<td>–</td>';
+                        continue;
+                    }
+                    $passed = $mode !== 'trial' && $pass > 0 && $value >= $pass;
+                    $html .= '<td><span class="qw-pct' . ($passed ? ' qw-passed' : '') . '">' . $this->e($value . ' %') . '</span></td>';
+                }
+                $html .= '<td>' . (int)$row['rounds'] . '</td><td>' . $this->e($this->date((int)$row['last'])) . '</td></tr>';
+            }
+            $html .= '</tbody></table></div><p class="qw-mut">' . $this->e(T::__('Best result per level.') . ($pass > 0 ? ' ' . T::f('Green = passed (from %d %%).', $pass) : '')) . '</p></div>';
         }
-        $html .= '</tbody></table></div><p class="qw-muted">' . $this->e(T::__('Best result per level.') . ($pass > 0 ? ' ' . T::f('Green = passed (from %d %%).', $pass) : '')) . '</p>' . $syncNote . '</div>';
-        return $html;
+        return $html . '<div class="qw-card">' . ResultsCharts::how() . $syncNote . '</div></div>';
     }
 
     /** In v11 the route goes as a parameter of index.php; a GET form must keep it (and the token). */
@@ -585,11 +665,23 @@ final class ModuleController
             $inner .= '<input type="hidden" name="link_field" value="1"><div class="form-check"><input type="checkbox" class="form-check-input" id="qw-show-link" name="show_link" value="1"'
                 . ($installation->setting('show_link') ? ' checked' : '') . '> <label class="form-check-label" for="qw-show-link">' . $this->e(T::__('Show a small link to qwissit.com below the Qwissit content elements')) . '</label></div>';
         }
+        $inner .= '<input type="hidden" name="full_field" value="1"><div class="form-check"><input type="checkbox" class="form-check-input" id="qw-show-full" name="show_fullscreen" value="1"'
+            . ($installation->setting('show_fullscreen', true) ? ' checked' : '') . '> <label class="form-check-label" for="qw-show-full">' . $this->e(T::__('Show the full-screen button on the Qwissit content elements')) . '</label></div>';
+        $display = (string)$installation->setting('display', 'standard');
+        $inner .= '<input type="hidden" name="window_field" value="1"><div class="form-check mt-3"><input type="checkbox" class="form-check-input" id="qw-open-window" name="open_window" value="1"'
+            . ($installation->setting('open_window', false) ? ' checked' : '') . '> <label class="form-check-label" for="qw-open-window">' . $this->e(T::__('Open in a window of its own')) . '</label></div>'
+            . '<p class="qw-muted">' . $this->e(T::__('A round opens over the page and is played there to the end; closing the window leads back to the same place on the page.')) . '</p>';
+        $inner .= '<div class="mt-2"><label for="qw-display">' . $this->e(T::__('Display on the page')) . '</label> <select class="form-select" style="max-width:520px" id="qw-display" name="display">';
+        foreach (['standard' => T::__('Standard: tabs, levels and mosaic'), 'buttons' => T::__('Buttons: one button per level, the round opens in a window')] as $value => $label) {
+            $inner .= '<option value="' . $value . '"' . ($display === $value ? ' selected' : '') . '>' . $this->e($label) . '</option>';
+        }
+        $inner .= '</select><p class="qw-muted">' . $this->e(T::__('Both apply to all Qwissit content elements of this site; a content element can choose otherwise (tab Display).')) . '</p></div>';
         $inner .= '<fieldset class="mt-3"><legend class="h5">' . $this->e(T::__('Background')) . '</legend>';
         foreach (['transparent' => T::__('Transparent: the background of the page shows through'), 'theme' => T::__('White'), 'custom' => T::__('Colour of your own')] as $value => $label) {
             $inner .= '<div class="form-check"><input class="form-check-input" type="radio" id="qw-bg-' . $value . '" name="background" value="' . $value . '"' . ($kind === $value ? ' checked' : '') . '> '
                 . '<label class="form-check-label" for="qw-bg-' . $value . '">' . $this->e($label) . '</label>'
-                . ($value === 'custom' ? ' <input type="color" name="background_color" value="' . $this->e($color) . '" aria-label="' . $this->e(T::__('Colour of your own')) . '">' : '') . '</div>';
+                . ($value === 'custom' ? ' <span class="qw-colour"><input type="color" data-qw-pick value="' . $this->e($color) . '" aria-label="' . $this->e(T::__('Colour of your own')) . '">'
+                    . ' <input type="text" class="form-control" data-qw-hex name="background_color" value="' . $this->e($color) . '" maxlength="7" size="8" spellcheck="false" pattern="#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})" aria-label="' . $this->e(T::__('Hex value, e.g. #f5f0e8')) . '" placeholder="#f5f0e8"></span>' : '') . '</div>';
         }
         $inner .= '<p class="qw-muted">' . $this->e(T::__('Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.')) . '</p></fieldset>';
         $inner .= '<div class="mt-3"><label for="qw-login">' . $this->e(T::__('Login page for guests (page uid)')) . '</label> <input type="number" min="0" class="form-control" style="max-width:160px" id="qw-login" name="login_page" value="' . $login . '">'
@@ -950,11 +1042,19 @@ final class ModuleController
         if (!empty($post['link_field'])) {
             $values['show_link'] = !empty($post['show_link']);
         }
+        if (!empty($post['full_field'])) {
+            $values['show_fullscreen'] = !empty($post['show_fullscreen']);
+        }
+        if (!empty($post['window_field'])) {
+            $values['open_window'] = !empty($post['open_window']);
+            $display = (string)($post['display'] ?? 'standard');
+            $values['display'] = in_array($display, \Makewert\Qwissit\Content\Settings::DISPLAYS, true) ? $display : 'standard';
+        }
         if (empty($post['keep_background'])) {
             $kind = (string)($post['background'] ?? 'transparent');
             $values['background'] = in_array($kind, ['transparent', 'theme', 'custom'], true) ? $kind : 'transparent';
-            $color = strtolower((string)($post['background_color'] ?? ''));
-            if (preg_match('/^#[0-9a-f]{6}$/', $color)) {
+            $color = self::hex((string)($post['background_color'] ?? ''));
+            if ($color !== '') {
                 $values['background_color'] = $color;
             }
             $values['login_page'] = max(0, (int)($post['login_page'] ?? 0));
@@ -962,6 +1062,16 @@ final class ModuleController
         $installation->setSettings($values);
         PageCache::flushElementPages();
         return $this->back('connection', 'success', T::__('Saved.'), ['site' => $site->getIdentifier()]);
+    }
+
+    /** A colour typed as hex value (#aabbcc, aabbcc, #abc), as #aabbcc; '' if it is none. */
+    public static function hex(string $value): string
+    {
+        $value = strtolower(ltrim(trim($value), '#'));
+        if (preg_match('/^[0-9a-f]{3}$/D', $value)) {
+            $value = $value[0] . $value[0] . $value[1] . $value[1] . $value[2] . $value[2];
+        }
+        return preg_match('/^[0-9a-f]{6}$/D', $value) ? '#' . $value : '';
     }
 
     private function suggest(): ResponseInterface
