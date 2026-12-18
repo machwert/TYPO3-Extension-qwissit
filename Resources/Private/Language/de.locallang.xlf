@@ -63,6 +63,10 @@
 				<source>Course %s (not available)</source>
 				<target state="translated">Kurs %s (nicht verfügbar)</target>
 			</trans-unit>
+			<trans-unit id="Nothing was changed. Please use the button on this page." resname="Nothing was changed. Please use the button on this page.">
+				<source>Nothing was changed. Please use the button on this page.</source>
+				<target state="translated">Es wurde nichts geändert. Bitte den Knopf auf dieser Seite verwenden.</target>
+			</trans-unit>
 			<trans-unit id="Not found." resname="Not found.">
 				<source>Not found.</source>
 				<target state="translated">Nicht gefunden.</target>
@@ -95,6 +99,10 @@
 				<source>content element removed</source>
 				<target state="translated">Inhaltselement entfernt</target>
 			</trans-unit>
+			<trans-unit id="Logged-in user" resname="Logged-in user">
+				<source>Logged-in user</source>
+				<target state="translated">Angemeldeter Benutzer</target>
+			</trans-unit>
 			<trans-unit id="Deleted user" resname="Deleted user">
 				<source>Deleted user</source>
 				<target state="translated">Gelöschter Benutzer</target>
@@ -115,9 +123,41 @@
 				<source>Content</source>
 				<target state="translated">Inhalt</target>
 			</trans-unit>
+			<trans-unit id="All content elements" resname="All content elements">
+				<source>All content elements</source>
+				<target state="translated">Alle Inhaltselemente</target>
+			</trans-unit>
 			<trans-unit id="Show" resname="Show">
 				<source>Show</source>
 				<target state="translated">Anzeigen</target>
+			</trans-unit>
+			<trans-unit id="Period" resname="Period">
+				<source>Period</source>
+				<target state="translated">Zeitraum</target>
+			</trans-unit>
+			<trans-unit id="Day" resname="Day">
+				<source>Day</source>
+				<target state="translated">Tag</target>
+			</trans-unit>
+			<trans-unit id="Week" resname="Week">
+				<source>Week</source>
+				<target state="translated">Woche</target>
+			</trans-unit>
+			<trans-unit id="Month" resname="Month">
+				<source>Month</source>
+				<target state="translated">Monat</target>
+			</trans-unit>
+			<trans-unit id="Year" resname="Year">
+				<source>Year</source>
+				<target state="translated">Jahr</target>
+			</trans-unit>
+			<trans-unit id="People" resname="People">
+				<source>People</source>
+				<target state="translated">Personen</target>
+			</trans-unit>
+			<trans-unit id="Choose a content above to see the people with their best results." resname="Choose a content above to see the people with their best results.">
+				<source>Choose a content above to see the people with their best results.</source>
+				<target state="translated">Wähle oben einen Inhalt, um die Personen mit ihren besten Ergebnissen zu sehen.</target>
 			</trans-unit>
 			<trans-unit id="Download CSV" resname="Download CSV">
 				<source>Download CSV</source>
@@ -239,6 +279,34 @@
 				<source>Show a small link to qwissit.com below the Qwissit content elements</source>
 				<target state="translated">Kleinen Link zu qwissit.com unter den Qwissit-Inhaltselementen zeigen</target>
 			</trans-unit>
+			<trans-unit id="Show the full-screen button on the Qwissit content elements" resname="Show the full-screen button on the Qwissit content elements">
+				<source>Show the full-screen button on the Qwissit content elements</source>
+				<target state="translated">Vollbild-Knopf an den Qwissit-Inhaltselementen zeigen</target>
+			</trans-unit>
+			<trans-unit id="Open in a window of its own" resname="Open in a window of its own">
+				<source>Open in a window of its own</source>
+				<target state="translated">In eigenem Fenster öffnen</target>
+			</trans-unit>
+			<trans-unit id="A round opens over the page and is played there to the end; closing the window leads back to the same place on the page." resname="A round opens over the page and is played there to the end; closing the window leads back to the same place on the page.">
+				<source>A round opens over the page and is played there to the end; closing the window leads back to the same place on the page.</source>
+				<target state="translated">Eine Runde öffnet sich über der Seite und wird dort zu Ende gespielt; nach dem Schließen ist man wieder an derselben Stelle der Seite.</target>
+			</trans-unit>
+			<trans-unit id="Display on the page" resname="Display on the page">
+				<source>Display on the page</source>
+				<target state="translated">Darstellung auf der Seite</target>
+			</trans-unit>
+			<trans-unit id="Standard: tabs, levels and mosaic" resname="Standard: tabs, levels and mosaic">
+				<source>Standard: tabs, levels and mosaic</source>
+				<target state="translated">Standard: Reiter, Stufen und Mosaik</target>
+			</trans-unit>
+			<trans-unit id="Buttons: one button per level, the round opens in a window" resname="Buttons: one button per level, the round opens in a window">
+				<source>Buttons: one button per level, the round opens in a window</source>
+				<target state="translated">Buttons: ein Button je Stufe, die Runde öffnet sich in einem Fenster</target>
+			</trans-unit>
+			<trans-unit id="Both apply to all Qwissit content elements of this site; a content element can choose otherwise (tab Display)." resname="Both apply to all Qwissit content elements of this site; a content element can choose otherwise (tab Display).">
+				<source>Both apply to all Qwissit content elements of this site; a content element can choose otherwise (tab Display).</source>
+				<target state="translated">Beides gilt für alle Qwissit-Inhaltselemente dieser Site; ein Inhaltselement kann es anders wählen (Reiter Darstellung).</target>
+			</trans-unit>
 			<trans-unit id="Background" resname="Background">
 				<source>Background</source>
 				<target state="translated">Hintergrund</target>
@@ -254,6 +322,10 @@
 			<trans-unit id="Colour of your own" resname="Colour of your own">
 				<source>Colour of your own</source>
 				<target state="translated">Eigene Farbe</target>
+			</trans-unit>
+			<trans-unit id="Hex value, e.g. #f5f0e8" resname="Hex value, e.g. #f5f0e8">
+				<source>Hex value, e.g. #f5f0e8</source>
+				<target state="translated">Hex-Wert, z. B. #f5f0e8</target>
 			</trans-unit>
 			<trans-unit id="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour." resname="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.">
 				<source>Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.</source>
@@ -678,6 +750,122 @@
 			<trans-unit id="Licence needed" resname="Licence needed">
 				<source>Licence needed</source>
 				<target state="translated">Lizenz nötig</target>
+			</trans-unit>
+			<trans-unit id="%d %%" resname="%d %%">
+				<source>%d %%</source>
+				<target state="translated">%d %%</target>
+			</trans-unit>
+			<trans-unit id="%1$s: %2$s" resname="%1$s: %2$s">
+				<source>%1$s: %2$s</source>
+				<target state="translated">%1$s: %2$s</target>
+			</trans-unit>
+			<trans-unit id="Rounds per person" resname="Rounds per person">
+				<source>Rounds per person</source>
+				<target state="translated">Runden pro Person</target>
+			</trans-unit>
+			<trans-unit id="in the same period" resname="in the same period">
+				<source>in the same period</source>
+				<target state="translated">im selben Zeitraum</target>
+			</trans-unit>
+			<trans-unit id="still running" resname="still running">
+				<source>still running</source>
+				<target state="translated">läuft noch</target>
+			</trans-unit>
+			<trans-unit id="People and rounds over time" resname="People and rounds over time">
+				<source>People and rounds over time</source>
+				<target state="translated">Personen und Runden im Verlauf</target>
+			</trans-unit>
+			<trans-unit id="The last point is still running (until today)." resname="The last point is still running (until today).">
+				<source>The last point is still running (until today).</source>
+				<target state="translated">Der letzte Punkt läuft noch (bis heute).</target>
+			</trans-unit>
+			<trans-unit id="Levels over time" resname="Levels over time">
+				<source>Levels over time</source>
+				<target state="translated">Stufen im Verlauf</target>
+			</trans-unit>
+			<trans-unit id="stacked per section of time" resname="stacked per section of time">
+				<source>stacked per section of time</source>
+				<target state="translated">gestapelt je Zeitabschnitt</target>
+			</trans-unit>
+			<trans-unit id="The hatched column is still running (until today)." resname="The hatched column is still running (until today).">
+				<source>The hatched column is still running (until today).</source>
+				<target state="translated">Die schraffierte Säule läuft noch (bis heute).</target>
+			</trans-unit>
+			<trans-unit id="Most played content" resname="Most played content">
+				<source>Most played content</source>
+				<target state="translated">Meistgespielte Inhalte</target>
+			</trans-unit>
+			<trans-unit id="Rounds in the period" resname="Rounds in the period">
+				<source>Rounds in the period</source>
+				<target state="translated">Runden im Zeitraum</target>
+			</trans-unit>
+			<trans-unit id="Shares in the period" resname="Shares in the period">
+				<source>Shares in the period</source>
+				<target state="translated">Anteile im Zeitraum</target>
+			</trans-unit>
+			<trans-unit id="%1$s · finished rounds: %2$s" resname="%1$s · finished rounds: %2$s">
+				<source>%1$s · finished rounds: %2$s</source>
+				<target state="translated">%1$s · abgeschlossene Runden: %2$s</target>
+			</trans-unit>
+			<trans-unit id="Levels" resname="Levels">
+				<source>Levels</source>
+				<target state="translated">Stufen</target>
+			</trans-unit>
+			<trans-unit id="Who plays" resname="Who plays">
+				<source>Who plays</source>
+				<target state="translated">Wer spielt</target>
+			</trans-unit>
+			<trans-unit id="Logged in" resname="Logged in">
+				<source>Logged in</source>
+				<target state="translated">Angemeldet</target>
+			</trans-unit>
+			<trans-unit id="Guests" resname="Guests">
+				<source>Guests</source>
+				<target state="translated">Gäste</target>
+			</trans-unit>
+			<trans-unit id="logged in" resname="logged in">
+				<source>logged in</source>
+				<target state="translated">angemeldet</target>
+			</trans-unit>
+			<trans-unit id="Passed" resname="Passed">
+				<source>Passed</source>
+				<target state="translated">Bestanden</target>
+			</trans-unit>
+			<trans-unit id="Not passed" resname="Not passed">
+				<source>Not passed</source>
+				<target state="translated">Nicht bestanden</target>
+			</trans-unit>
+			<trans-unit id="passed" resname="passed">
+				<source>passed</source>
+				<target state="translated">bestanden</target>
+			</trans-unit>
+			<trans-unit id="No rounds in this period." resname="No rounds in this period.">
+				<source>No rounds in this period.</source>
+				<target state="translated">Keine Runden in diesem Zeitraum.</target>
+			</trans-unit>
+			<trans-unit id="finished rounds, counted on the day they ended in the time zone of the website. Rounds that were started and not finished are not counted." resname="finished rounds, counted on the day they ended in the time zone of the website. Rounds that were started and not finished are not counted.">
+				<source>finished rounds, counted on the day they ended in the time zone of the website. Rounds that were started and not finished are not counted.</source>
+				<target state="translated">abgeschlossene Runden, gezählt am Tag ihres Abschlusses in der Zeitzone der Website. Angefangene, nicht beendete Runden zählen nicht.</target>
+			</trans-unit>
+			<trans-unit id="different learners (logged in or as a guest) who finished at least one round in the section of time. Someone who plays on Monday and on Tuesday counts on both days, but only once in the week." resname="different learners (logged in or as a guest) who finished at least one round in the section of time. Someone who plays on Monday and on Tuesday counts on both days, but only once in the week.">
+				<source>different learners (logged in or as a guest) who finished at least one round in the section of time. Someone who plays on Monday and on Tuesday counts on both days, but only once in the week.</source>
+				<target state="translated">verschiedene Lernende (angemeldet oder als Gast), die im Zeitabschnitt mindestens eine Runde abgeschlossen haben. Wer am Montag und am Dienstag spielt, zählt an beiden Tagen, in der Woche aber nur einmal.</target>
+			</trans-unit>
+			<trans-unit id="Change" resname="Change">
+				<source>Change</source>
+				<target state="translated">Veränderung</target>
+			</trans-unit>
+			<trans-unit id="compared with just as many days of the section before (this week Monday to Thursday with Monday to Thursday of the week before). Otherwise every running week would look like a drop." resname="compared with just as many days of the section before (this week Monday to Thursday with Monday to Thursday of the week before). Otherwise every running week would look like a drop.">
+				<source>compared with just as many days of the section before (this week Monday to Thursday with Monday to Thursday of the week before). Otherwise every running week would look like a drop.</source>
+				<target state="translated">gegenüber genauso vielen Tagen des Abschnitts davor (diese Woche Montag bis Donnerstag gegen Montag bis Donnerstag der Vorwoche). Sonst sähe jede laufende Woche wie ein Einbruch aus.</target>
+			</trans-unit>
+			<trans-unit id="rounds with a grade from the pass mark of their content on, among all rounds with a pass mark. Trial rounds and content without a pass mark are left out; without such rounds there is no ring." resname="rounds with a grade from the pass mark of their content on, among all rounds with a pass mark. Trial rounds and content without a pass mark are left out; without such rounds there is no ring.">
+				<source>rounds with a grade from the pass mark of their content on, among all rounds with a pass mark. Trial rounds and content without a pass mark are left out; without such rounds there is no ring.</source>
+				<target state="translated">Runden mit einer Note ab der Bestehensgrenze ihres Inhalts, unter allen Runden mit Bestehensgrenze. Kostproben und Inhalte ohne Bestehensgrenze bleiben außen vor; ohne solche Runden gibt es keinen Ring.</target>
+			</trans-unit>
+			<trans-unit id="How it is counted" resname="How it is counted">
+				<source>How it is counted</source>
+				<target state="translated">Wie gezählt wird</target>
 			</trans-unit>
 			<trans-unit id="The set could not be copied: %s" resname="The set could not be copied: %s">
 				<source>The set could not be copied: %s</source>
@@ -1127,13 +1315,21 @@
 				<source>Close</source>
 				<target state="translated">Schließen</target>
 			</trans-unit>
+			<trans-unit id="Continue the round" resname="Continue the round">
+				<source>Continue the round</source>
+				<target state="translated">Runde fortsetzen</target>
+			</trans-unit>
+			<trans-unit id="Qwissit: the display &quot;Buttons&quot; needs the tab Practise or Exam." resname="Qwissit: the display &quot;Buttons&quot; needs the tab Practise or Exam.">
+				<source>Qwissit: the display "Buttons" needs the tab Practise or Exam.</source>
+				<target state="translated">Qwissit: Die Darstellung „Buttons“ braucht den Reiter Üben oder Prüfung.</target>
+			</trans-unit>
 			<trans-unit id="Learning page" resname="Learning page">
 				<source>Learning page</source>
 				<target state="translated">Lernseite</target>
 			</trans-unit>
-			<trans-unit id="Levels" resname="Levels">
-				<source>Levels</source>
-				<target state="translated">Stufen</target>
+			<trans-unit id="Preview – does not count" resname="Preview – does not count">
+				<source>Preview – does not count</source>
+				<target state="translated">Vorschau – zählt nicht</target>
 			</trans-unit>
 			<trans-unit id="Here the trial of the learning page ends. With a licence visitors read the whole learning page, practise all questions in the levels and take the exam." resname="Here the trial of the learning page ends. With a licence visitors read the whole learning page, practise all questions in the levels and take the exam.">
 				<source>Here the trial of the learning page ends. With a licence visitors read the whole learning page, practise all questions in the levels and take the exam.</source>
@@ -1163,6 +1359,10 @@
 				<source>One trial round of 12 questions per course.</source>
 				<target state="translated">Je Kurs eine Kostprobe mit 12 Fragen.</target>
 			</trans-unit>
+			<trans-unit id="Choose a course and a level." resname="Choose a course and a level.">
+				<source>Choose a course and a level.</source>
+				<target state="translated">Wähle einen Kurs und eine Stufe.</target>
+			</trans-unit>
 			<trans-unit id="Choose a course: learning page, practice in levels and exam." resname="Choose a course: learning page, practice in levels and exam.">
 				<source>Choose a course: learning page, practice in levels and exam.</source>
 				<target state="translated">Kurs wählen: Lernseite, Üben in Stufen und Prüfung.</target>
@@ -1174,10 +1374,6 @@
 			<trans-unit id="← All courses" resname="← All courses">
 				<source>← All courses</source>
 				<target state="translated">← Alle Kurse</target>
-			</trans-unit>
-			<trans-unit id="Preview – does not count" resname="Preview – does not count">
-				<source>Preview – does not count</source>
-				<target state="translated">Vorschau – zählt nicht</target>
 			</trans-unit>
 			<trans-unit id="Full screen" resname="Full screen">
 				<source>Full screen</source>
@@ -1226,14 +1422,6 @@
 			<trans-unit id="%1$s done · %2$d %%" resname="%1$s done · %2$d %%">
 				<source>%1$s done · %2$d %%</source>
 				<target state="translated">%1$s beendet · %2$d %%</target>
-			</trans-unit>
-			<trans-unit id="Passed" resname="Passed">
-				<source>Passed</source>
-				<target state="translated">Bestanden</target>
-			</trans-unit>
-			<trans-unit id="Not passed" resname="Not passed">
-				<source>Not passed</source>
-				<target state="translated">Nicht bestanden</target>
 			</trans-unit>
 			<trans-unit id="You need at least %d %%. Play a new round." resname="You need at least %d %%. Play a new round.">
 				<source>You need at least %d %%. Play a new round.</source>
@@ -1435,6 +1623,14 @@
 				<source>The translation “%s” was left out: this site has no such language.</source>
 				<target state="translated">Die Übersetzung „%s“ wurde ausgelassen: Diese Site hat keine solche Sprache.</target>
 			</trans-unit>
+			<trans-unit id="The translation “%s” was left out: you may not edit this language." resname="The translation “%s” was left out: you may not edit this language.">
+				<source>The translation “%s” was left out: you may not edit this language.</source>
+				<target state="translated">Die Übersetzung „%s“ wurde ausgelassen: Du darfst diese Sprache nicht bearbeiten.</target>
+			</trans-unit>
+			<trans-unit id="The content of the learning pages of removed courses was kept: you may not edit content elements." resname="The content of the learning pages of removed courses was kept: you may not edit content elements.">
+				<source>The content of the learning pages of removed courses was kept: you may not edit content elements.</source>
+				<target state="translated">Die Inhalte der Lernseiten entfernter Kurse sind geblieben: Du darfst keine Inhaltselemente bearbeiten.</target>
+			</trans-unit>
 			<trans-unit id="Fire safety" resname="Fire safety">
 				<source>Fire safety</source>
 				<target state="translated">Brandschutz</target>
@@ -1518,6 +1714,82 @@
 			<trans-unit id="Trial round saved: %d %%" resname="Trial round saved: %d %%">
 				<source>Trial round saved: %d %%</source>
 				<target state="translated">Kostprobe gespeichert: %d %%</target>
+			</trans-unit>
+			<trans-unit id="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" resname="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec">
+				<source>Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec</source>
+				<target state="translated">Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez</target>
+			</trans-unit>
+			<trans-unit id="Mon,Tue,Wed,Thu,Fri,Sat,Sun" resname="Mon,Tue,Wed,Thu,Fri,Sat,Sun">
+				<source>Mon,Tue,Wed,Thu,Fri,Sat,Sun</source>
+				<target state="translated">Mo,Di,Mi,Do,Fr,Sa,So</target>
+			</trans-unit>
+			<trans-unit id="Wk %d" resname="Wk %d">
+				<source>Wk %d</source>
+				<target state="translated">KW %d</target>
+			</trans-unit>
+			<trans-unit id="%1$d %3$s" resname="%1$d %3$s">
+				<source>%1$d %3$s</source>
+				<target state="translated">%1$d.%2$d.</target>
+			</trans-unit>
+			<trans-unit id="%1$d %3$s %4$d" resname="%1$d %3$s %4$d">
+				<source>%1$d %3$s %4$d</source>
+				<target state="translated">%1$d.%2$d.%4$d</target>
+			</trans-unit>
+			<trans-unit id="Last 30 days" resname="Last 30 days">
+				<source>Last 30 days</source>
+				<target state="translated">Letzte 30 Tage</target>
+			</trans-unit>
+			<trans-unit id="Last 12 weeks" resname="Last 12 weeks">
+				<source>Last 12 weeks</source>
+				<target state="translated">Letzte 12 Wochen</target>
+			</trans-unit>
+			<trans-unit id="Last 12 months" resname="Last 12 months">
+				<source>Last 12 months</source>
+				<target state="translated">Letzte 12 Monate</target>
+			</trans-unit>
+			<trans-unit id="All years" resname="All years">
+				<source>All years</source>
+				<target state="translated">Alle Jahre</target>
+			</trans-unit>
+			<trans-unit id="%1$s · %2$s to %3$s" resname="%1$s · %2$s to %3$s">
+				<source>%1$s · %2$s to %3$s</source>
+				<target state="translated">%1$s · %2$s bis %3$s</target>
+			</trans-unit>
+			<trans-unit id="Today" resname="Today">
+				<source>Today</source>
+				<target state="translated">Heute</target>
+			</trans-unit>
+			<trans-unit id="This week so far" resname="This week so far">
+				<source>This week so far</source>
+				<target state="translated">Diese Woche bis heute</target>
+			</trans-unit>
+			<trans-unit id="This month so far" resname="This month so far">
+				<source>This month so far</source>
+				<target state="translated">Dieser Monat bis heute</target>
+			</trans-unit>
+			<trans-unit id="This year so far" resname="This year so far">
+				<source>This year so far</source>
+				<target state="translated">Dieses Jahr bis heute</target>
+			</trans-unit>
+			<trans-unit id="compared with the same weekday before" resname="compared with the same weekday before">
+				<source>compared with the same weekday before</source>
+				<target state="translated">zum selben Wochentag davor</target>
+			</trans-unit>
+			<trans-unit id="compared with %s of the week before" resname="compared with %s of the week before">
+				<source>compared with %s of the week before</source>
+				<target state="translated">zu %s der Vorwoche</target>
+			</trans-unit>
+			<trans-unit id="compared with %1$d–%2$d of the month before" resname="compared with %1$d–%2$d of the month before">
+				<source>compared with %1$d–%2$d of the month before</source>
+				<target state="translated">zu %1$d.–%2$d. im Vormonat</target>
+			</trans-unit>
+			<trans-unit id="compared with the first day of the month before" resname="compared with the first day of the month before">
+				<source>compared with the first day of the month before</source>
+				<target state="translated">zum 1. im Vormonat</target>
+			</trans-unit>
+			<trans-unit id="compared with %s of the year before" resname="compared with %s of the year before">
+				<source>compared with %s of the year before</source>
+				<target state="translated">zu %s im Vorjahr</target>
 			</trans-unit>
 			<trans-unit id="%d question" resname="%d question">
 				<source>%d question</source>

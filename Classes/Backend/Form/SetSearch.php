@@ -27,9 +27,10 @@ final class SetSearch extends AbstractNode
         if (Typo3Version::atLeast(12)) {
             $result['javaScriptModules'][] = JavaScriptModuleInstruction::create('@makewert/qwissit/SetSearch.js');
         } else {
-            // TYPO3 11: RequireJS loads the same file (it has no define(), which RequireJS accepts).
+            // TYPO3 11: RequireJS loads the same file (it has no define(), which RequireJS accepts). As an
+            // instruction: a plain module name in this list is deprecated in TYPO3 11.5.
             // @extensionScannerIgnoreLine v11 only
-            $result['requireJsModules'][] = 'TYPO3/CMS/Qwissit/Backend/SetSearch';
+            $result['requireJsModules'][] = JavaScriptModuleInstruction::forRequireJS('TYPO3/CMS/Qwissit/Backend/SetSearch');
         }
         return $result;
     }

@@ -27,7 +27,7 @@ Qwissit sets
     fonts, pictures and sounds come through your website.
 
 Results are stored on your website (`tx_qwissit_result`). Guests get
-the cookie `qwissit_guest` with a random value (one year, `HttpOnly`,
+the cookie `qwissit_guest` with a random value and its signature (one year, `HttpOnly`,
 `SameSite=Lax`) so that their progress stays.
 
 Terms and privacy policy of Qwissit are linked in the module

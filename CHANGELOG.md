@@ -2,6 +2,77 @@
 
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3 11.5 (2.1.0 = 1.1.0).
 
+## 2.5.0 / 1.5.0 – 18 December 2026
+
+- Documentation: link to the illustrated guide on qwissit.com (German, English, Spanish, French) on the start page;
+  Settings › Display with the full-screen button and the hex field; new pictures of the area "Results".
+- New setting "Open in a window of its own" (module Qwissit › Settings › Display, off by default; each content
+  element can choose otherwise in its new tab "Display"): a round opens in a window over the page and is played there
+  to the end, with its result and "New round". Closing the window (× or Escape) leads back to the same place on the
+  page, which shows the new standing. A round that is still running is offered with "Continue the round".
+- New setting "Display on the page": Standard (tabs, levels and mosaic, as before) or Buttons – one button per level
+  (Easy, Medium, Hard) and for the exam, each opens its round in the window. In a set element the list of courses
+  stays as it was, each row with its buttons (on a phone right-aligned next to "0 of 3").
+- TYPO3 11–13: the module icon is no longer the coloured logo (TYPO3 11) or four tiles all in black or white
+  (TYPO3 12, 13) but the tiles of TYPO3 14: two in the text colour of the menu, two in the blue of TYPO3 14 (light blue
+  on the dark menu of TYPO3 11 and 12, a darker blue on the light menu of TYPO3 13).
+- TYPO3 11–13: the backend module shows the heading "Qwissit" with these tiles before it again, at the top right on the
+  line of the tabs (these versions have no bar above that names the module, so hiding the heading had left the module
+  without a title there). The empty grey doc header above it is gone. TYPO3 14 stays as it was.
+- Security, access: an element on a page below a page with "Extend to subpages" (hidden, start or stop time, access
+  for groups) could be reached through the routes of the extension by someone who may not see that branch, with the
+  uids of page and element. The routes now check every page above, as TYPO3 does for the page itself.
+- Security, frontend users: the results of a frontend user are deleted only after TYPO3 really deleted the user. Until
+  now a delete that TYPO3 then refused (backend user without the right on the record or its folder) had already
+  removed the results here and at Qwissit.
+- Security, guests: the cookie `qwissit_guest` carries a signature of the site. A value a script makes up no longer
+  counts as a known guest, so the limit of new guests per hour cannot be skipped. Cookies of older versions keep
+  their guest and progress and get the signature with the next call.
+- Security, proxy: files and the calls of a round always get their content type from this site (by the ending of the
+  file) and the policy `default-src 'none'; sandbox`, whatever the server answers. Nothing passed through the proxy
+  can run as a page of this site.
+- Security, workspaces: an element made or changed in a workspace cannot be played before it is published.
+- Security, several sites: the routes of a site answer only for elements on pages of that site. An element of
+  another site of the same TYPO3 is no longer played with the connection and licences of this one.
+- Security, import of own sets: no import in a workspace (own sets have no versions, the import would be live at
+  once). Translations are written only in languages the backend user may edit, the default language included; with
+  "Replace", content elements of the learning page of removed courses stay when the user may not edit content elements.
+- Privacy, results in the module: name and user name of a frontend user are shown only to backend users who may read
+  the table of frontend users and their folder. Others see "Logged-in user" with the first characters of the
+  pseudonym, in the list and in the CSV file.
+- Security, backend module: steps that change something (delete the data of a person, connect, disconnect, save the
+  display settings, redeem a licence key, send a suggestion, import, and the steps of the area "Sets") run only as
+  the form of the module with its token. Until now a plain link to the backend with such a step in its address was
+  carried out for an admin who was logged in (TYPO3 passes links into the module); now the module answers "Nothing
+  was changed. Please use the button on this page."
+- Security, page cache: a visitor whose page came from the page cache with levels the set no longer offers took
+  every page with a Qwissit element out of the page cache, as often as they asked. Now only the page of the element
+  goes, at most once a minute per page; after a start Qwissit refused for want of a licence all element pages go,
+  at most once a minute.
+- Mosaic of the start screen: with 7, 14, 21 or 28 questions in a round only a few tiles were shown as answered,
+  whatever the progress; every tile fills now.
+- Input checks (colours, set and course values of an element, levels, paths of the proxy and of the files of the
+  player) no longer accept a value with a line break at its end.
+- Two texts of Settings › Display (full-screen button, hex value) were English in German, Spanish and French.
+- Backend module, area "Results": charts above the table. The choice "Content" starts with "All content elements",
+  next to it the period Day / Week / Month / Year (last 30 days, 12 weeks, 12 months, all years; for all years the lines have a point per month). Three numbers
+  (people and rounds of the running section with the change against just as many days before, rounds per person), a
+  line chart "People and rounds over time", stacked columns "Levels over time", "Most played content" (for all
+  elements) and three rings "Shares in the period": levels, logged in or guests, passed (only with a pass mark).
+  Every chart shows its values under the mouse, on a tap and with the arrow keys; light and dark scheme, no library
+  and no call to another server. Counted are finished rounds on the day they ended in the time zone of TYPO3, of
+  the elements on pages the backend user may read. The table of the people with the CSV download follows below when
+  one element is chosen; "How it is counted" explains the numbers.
+- Backend module: no visible heading "Qwissit" above the tabs any more (the bar above names the module); it stays for
+  screen readers. The bar above shows icon and name of the module a little larger (also in the dark scheme), and the
+  tabs follow close below it.
+- Icon of the module (TYPO3 12–14): smaller 2×2 tiles without the filled square behind them, two of them in the
+  accent colour of the TYPO3 icons (bluish in TYPO3 14), like the other icons of the module menu.
+- Backend module, Settings › Display: "Show the full-screen button on the Qwissit content elements" (on by default).
+  Switched off, quiz and set elements show no full-screen button.
+- Settings › Display › Colour of your own: a field for the hex value next to the colour picker (#aabbcc, aabbcc or
+  #abc); both show the same colour, and typing or picking a colour chooses "Colour of your own".
+
 ## 2.4.0 / 1.4.0 – 17 December 2026
 
 - Backend module: the area "Own sets" becomes "Sets" with the tabs "In use" and "Add". "In use" lists the sets in

@@ -776,7 +776,7 @@ final class SetsPage
     private function putDialog(string $set): string
     {
         $site = $this->site();
-        if ($site === null || !preg_match('/^([ql]):([1-9]\d{0,9})$/', $set, $m) || !SetsActions::mayCreatePages()) {
+        if ($site === null || !preg_match('/^([ql]):([1-9]\d{0,9})$/D', $set, $m) || !SetsActions::mayCreatePages()) {
             return '';
         }
         $name = '';
@@ -927,7 +927,7 @@ final class SetsPage
     /** @return array{0:string,1:array}|null token and read file */
     private function kept(string $token): ?array
     {
-        if (!preg_match('/^[a-f0-9]{24}$/', $token)) {
+        if (!preg_match('/^[a-f0-9]{24}$/D', $token)) {
             return null;
         }
         $file = $this->file($token);

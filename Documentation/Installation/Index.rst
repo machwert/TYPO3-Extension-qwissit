@@ -23,9 +23,11 @@ Composer picks the line that fits your TYPO3 version (2.x for TYPO3
 Classic mode
 ============
 
-Install the extension "qwissit" with the module
-:guilabel:`Admin Tools > Extensions` (Extension Manager). The database
-tables are created during the installation.
+Download the ZIP file of the extension from
+`www.qwissit.com/en/typo3-extension/ <https://www.qwissit.com/en/typo3-extension/>`__
+(one file for TYPO3 12.4–14, one for TYPO3 11.5) and upload it with the
+module :guilabel:`Admin Tools > Extensions` (Extension Manager). The
+database tables are created during the installation.
 
 ..  _installation-after:
 

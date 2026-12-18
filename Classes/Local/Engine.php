@@ -61,7 +61,7 @@ final class Engine
     /** The round of a signed token of this site, or an error. */
     public static function read(Installation $installation, string $purpose, string $token): int
     {
-        if (!preg_match('/^l1\.(\d{1,19})\.(\d{1,12})\.([a-f0-9]{40})$/', $token, $m)) {
+        if (!preg_match('/^l1\.(\d{1,19})\.(\d{1,12})\.([a-f0-9]{40})$/D', $token, $m)) {
             throw new LocalError(401, $purpose . '_token', 'Token invalid');
         }
         $data = $m[1] . '.' . $m[2];
@@ -278,7 +278,7 @@ final class Engine
         $activity = (string)($body['activity'] ?? '');
         $learner = strtolower((string)($body['learner'] ?? ''));
         $parsed = Settings::parseActivity($activity);
-        if ($parsed === null || !preg_match('/^[a-f0-9]{64}$/', $learner)) {
+        if ($parsed === null || !preg_match('/^[a-f0-9]{64}$/D', $learner)) {
             throw new LocalError(400, 'activity', 'Activity or learner invalid');
         }
         $target = (array)($body['target'] ?? []);
@@ -308,7 +308,7 @@ final class Engine
         $review = $mode === 'exam' && in_array($target['review'] ?? '', self::REVIEWS, true) ? (string)$target['review'] : 'all';
         $preview = !empty($body['preview']) ? 1 : 0;
         // The language of the page the element is on, if it is one of the site; else the original's.
-        $asked = isset($body['locale']) && preg_match('/^\d{1,5}$/', (string)$body['locale']) ? (int)$body['locale'] : -1;
+        $asked = isset($body['locale']) && preg_match('/^\d{1,5}$/D', (string)$body['locale']) ? (int)$body['locale'] : -1;
         $asked = $asked >= 0 && self::hasLanguage($env, $asked) ? $asked : -1;
         $language = max(0, $asked);
         $levelIds = $mode === 'level' ? Sets::levelIds($courseId, $level) : [];

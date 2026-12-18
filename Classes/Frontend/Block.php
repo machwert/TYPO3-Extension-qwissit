@@ -163,12 +163,20 @@ final class Block
         if (!$tabs) {
             return $hint(T::__('Qwissit: this content element has nothing to show (no tab chosen).'));
         }
+        $display = $embedded ? 'standard' : self::display($env, $settings);
         $config = ['post' => (int)$settings['page'], 'uid' => (string)$settings['uid'], 'rest' => $env->restBase(), 'close' => T::__('Close')];
+        if (self::inWindow($env, $settings, $display)) {
+            // Rounds play in a window over the page (qwissit.js): its title, and the button for a round still running.
+            $config += ['window' => true, 'title' => $course ? (string)$course['name'] : (string)$set['name'], 'continue' => T::__('Continue the round')];
+        }
+        if ($display === 'buttons') {
+            return self::renderButtons($env, $settings, $set, $course, $state, $tabs, $config) ?? $hint(T::__('Qwissit: the display "Buttons" needs the tab Practise or Exam.'));
+        }
         $labels = ['learn' => T::__('Learning page'), 'practise' => T::__('Practise'), 'exam' => T::__('Exam')];
         $id = 'qw-' . $settings['uid'];
         $html = '<div class="qw-block' . ($embedded ? ' qw-embedded' : '') . '" id="' . self::e($id) . '"' . ($embedded ? '' : self::backgroundAttrs($env, $set))
             . ' data-qwissit="' . self::e((string)json_encode($config, JSON_UNESCAPED_SLASHES)) . '">';
-        $html .= self::head($set, $course, $settings, !$embedded);
+        $html .= self::head($set, $course, $settings, !$embedded && self::fullScreen($env));
         $first = self::firstTab($settings, $tabs);
         if (count($tabs) > 1) {
             $html .= '<div class="qw-tabs" role="tablist">';
@@ -210,6 +218,94 @@ final class Block
         return $html;
     }
 
+    /**
+     * Display "Buttons": one button per level (and for the exam), each starts its round in a window over the page.
+     * Null if there is no round to start (only the learning page chosen).
+     */
+    private static function renderButtons(Env $env, array $settings, array $set, ?array $course, string $state, array $tabs, array $config): ?string
+    {
+        $modes = self::buttonModes($course, $state, $tabs);
+        if ($modes === []) {
+            return null;
+        }
+        $title = $course ? (string)$course['name'] : (string)$set['name'];
+        return '<div class="qw-block qw-buttons"' . self::backgroundAttrs($env, $set) . self::buttonsAttrs($settings, $config) . '>'
+            . self::buttonsInside($title, $modes)
+            . '<div class="qw-admin-note">' . ($state === 'trial' ? self::licenceNote($env, $set, 'trial') : '') . '</div>' . self::credit($env) . '</div>';
+    }
+
+    /** What the buttons of a course start: its levels (or the trial round) and its exam. */
+    private static function buttonModes(?array $course, string $state, array $tabs): array
+    {
+        $modes = [];
+        if (in_array('practise', $tabs, true)) {
+            if ($state === 'trial') {
+                $modes['trial'] = T::__('Practise');
+            } else {
+                foreach (array_keys(self::levels($course)) as $level) {
+                    $modes[$level] = self::levelName($level);
+                }
+            }
+        }
+        if (in_array('exam', $tabs, true)) {
+            $modes['exam'] = T::__('Exam');
+        }
+        return $modes;
+    }
+
+    /** Data of an element with buttons for the script: its calls, and the window its rounds play in. */
+    private static function windowConfig(Env $env, array $settings, string $title): array
+    {
+        return ['post' => (int)$settings['page'], 'uid' => (string)$settings['uid'], 'rest' => $env->restBase(), 'close' => T::__('Close'),
+            'window' => true, 'title' => $title, 'continue' => T::__('Continue the round')];
+    }
+
+    private static function buttonsAttrs(array $settings, array $config): string
+    {
+        return ' id="' . self::e('qw-' . $settings['uid']) . '" data-qwissit="' . self::e((string)json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '"';
+    }
+
+    /** The buttons of a course in the list of a set element: an element of its own for the script (no title). */
+    private static function directButtons(Env $env, array $settings, string $title, array $modes): string
+    {
+        if ($modes === []) {
+            return '';
+        }
+        return '<div class="qw-block qw-embedded qw-crow-buttons"' . self::buttonsAttrs($settings, self::windowConfig($env, $settings, $title)) . '>'
+            . self::buttonsInside($title, $modes, false) . '</div>';
+    }
+
+    private static function buttonsInside(string $title, array $modes, bool $withTitle = true): string
+    {
+        $play = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+        $html = ($withTitle ? '<p class="qw-buttons-title">' . self::e($title) . ' <span class="qw-pv" hidden>' . self::e(T::__('Preview – does not count')) . '</span></p>' : '')
+            . '<div class="qw-btn-group" role="group" aria-label="' . self::e($title) . '">';
+        foreach ($modes as $mode => $label) {
+            $html .= '<button type="button" data-qw-go="' . self::e($mode) . '" aria-haspopup="dialog">' . $play . '<span>' . self::e($label) . '</span></button>';
+        }
+        return $html . '</div>';
+    }
+
+    /** Display of an element: its own choice, else the setting of the site (standard by default). */
+    public static function display(Env $env, array $settings): string
+    {
+        $display = (string)($settings['display'] ?? '');
+        if ($display === '') {
+            $display = (string)$env->client->installation()->setting('display', 'standard');
+        }
+        return in_array($display, Settings::DISPLAYS, true) ? $display : 'standard';
+    }
+
+    /** Whether the rounds of an element play in a window over the page ("Buttons" always; off by default). */
+    public static function inWindow(Env $env, array $settings, string $display): bool
+    {
+        if ($display === 'buttons') {
+            return true;
+        }
+        $own = (string)($settings['window'] ?? '');
+        return $own === '' ? (bool)$env->client->installation()->setting('open_window', false) : $own === '1';
+    }
+
     public static function trialEndNote(Env $env): string
     {
         $text = $env->isAdmin()
@@ -229,10 +325,10 @@ final class Block
             return 'transparent';
         }
         $color = strtolower((string)$env->client->installation()->setting('background_color', ''));
-        if (preg_match('/^#([0-9a-f])([0-9a-f])([0-9a-f])$/', $color, $m)) {
+        if (preg_match('/^#([0-9a-f])([0-9a-f])([0-9a-f])$/D', $color, $m)) {
             $color = '#' . $m[1] . $m[1] . $m[2] . $m[2] . $m[3] . $m[3];
         }
-        return preg_match('/^#[0-9a-f]{6}$/', $color) ? $color : '';
+        return preg_match('/^#[0-9a-f]{6}$/D', $color) ? $color : '';
     }
 
     /**
@@ -283,6 +379,8 @@ final class Block
             return $env->isAdmin() ? '<div class="qw-block">' . self::setHead($set) . '<div class="qw-body">' . self::licenceNote($env, $set, 'locked') . '</div></div>' : '';
         }
         $courses = $state === 'trial' ? array_values(array_filter($set['courses'], static fn($c) => !empty($c['trial']))) : $set['courses'];
+        // Display "Buttons": the same list, each course with its buttons; a round opens in a window, not in the list.
+        $direct = self::display($env, $settings) === 'buttons';
         $config = [
             'post' => (int)$settings['page'],
             'uid' => (string)$settings['uid'],
@@ -302,28 +400,38 @@ final class Block
         ];
         $html = '<div class="qw-block qw-set" id="' . self::e('qwissit-' . $settings['uid']) . '"' . self::backgroundAttrs($env, $set)
             . ' data-qwissit-set="' . self::e((string)json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '">';
-        $html .= '<div class="qw-set-list">' . self::setHead($set, true) . '<div class="qw-body">';
+        $html .= '<div class="qw-set-list">' . self::setHead($set, self::fullScreen($env)) . '<div class="qw-body">';
         $html .= '<p class="qw-sum">' . self::e(($state === 'trial'
             ? T::__('One trial round of 12 questions per course.')
-            : T::__('Choose a course: learning page, practice in levels and exam.'))
+            : ($direct ? T::__('Choose a course and a level.') : T::__('Choose a course: learning page, practice in levels and exam.')))
             . ($settings['pass'] > 0 ? ' ' . T::f('Passed from %d %%.', $settings['pass']) : '')) . '<span data-qw-sum></span></p><div class="qw-rows">';
         foreach ($courses as $i => $course) {
             // the circles of the row: the trial round, or the levels the course has (Extra only once played)
             $dots = $state === 'trial' ? 'trial' : implode(',', array_diff(array_keys(self::levels($course)), ['extra']));
-            $html .= '<button type="button" class="qw-crow" data-qw-course="' . (int)$course['id'] . '" data-qw-levels="' . self::e($dots) . '">'
-                . Mosaic::icon(Mosaic::color($set), Mosaic::pattern($set, (int)$course['id']))
+            $inside = Mosaic::icon(Mosaic::color($set), Mosaic::pattern($set, (int)$course['id']))
                 . '<span class="qw-crow-name"><b>' . self::e((string)$course['name']) . '</b><small>' . self::e(T::f('Course %d', $i + 1)) . '</small></span>'
-                . '<span class="qw-dots" data-qw-dots></span></button>';
+                . '<span class="qw-dots" data-qw-dots></span>';
+            if ($direct) {
+                $one = Settings::forCourse($settings, (int)$course['id']);
+                $html .= '<div class="qw-crow qw-crow-go" data-qw-course="' . (int)$course['id'] . '" data-qw-levels="' . self::e($dots) . '">' . $inside
+                    . self::directButtons($env, $one, (string)$course['name'], self::buttonModes($course, $state, self::tabs($one, $course, $state))) . '</div>';
+                continue;
+            }
+            $html .= '<button type="button" class="qw-crow" data-qw-course="' . (int)$course['id'] . '" data-qw-levels="' . self::e($dots) . '">' . $inside . '</button>';
         }
         if ($settings['setExam'] && $state === 'full') {
             $size = self::examSize($settings, ['courses' => $courses], null);
             $text = T::n('%1$d question from all %2$d courses', '%1$d questions from all %2$d courses', $size, $size, count($courses));
-            $html .= '<button type="button" class="qw-crow qw-crow-exam" data-qw-course="exam">' . Mosaic::icon(Mosaic::color($set), Mosaic::ICON_EXAM)
-                . '<span class="qw-crow-name"><b>' . self::e(T::__('Exam of the whole set')) . '</b><small>' . self::e($text) . '</small></span><span class="qw-dots" data-qw-dots></span></button>';
+            $inside = Mosaic::icon(Mosaic::color($set), Mosaic::ICON_EXAM)
+                . '<span class="qw-crow-name"><b>' . self::e(T::__('Exam of the whole set')) . '</b><small>' . self::e($text) . '</small></span><span class="qw-dots" data-qw-dots></span>';
+            // the uid of the element itself names the exam of the whole set (Settings::find)
+            $html .= $direct
+                ? '<div class="qw-crow qw-crow-exam qw-crow-go" data-qw-course="exam">' . $inside . self::directButtons($env, $settings, T::__('Exam of the whole set'), ['exam' => T::__('Exam')]) . '</div>'
+                : '<button type="button" class="qw-crow qw-crow-exam" data-qw-course="exam">' . $inside . '</button>';
         }
         // The learning pages of own sets, for courses opened in this element.
         $html .= '</div>' . ($settings['source'] === 'local' ? \Makewert\Qwissit\Local\Learning::templates($courses) : '') . ($state === 'trial' ? self::licenceNote($env, $set, 'trial') : '') . '</div></div>';
-        $html .= '<div class="qw-set-course" hidden><div class="qw-back"><button type="button" data-qw-back>' . self::e(T::__('← All courses')) . '</button>' . self::fullButton() . '</div><div class="qw-set-slot"></div></div>';
+        $html .= '<div class="qw-set-course" hidden><div class="qw-back"><button type="button" data-qw-back>' . self::e(T::__('← All courses')) . '</button>' . (self::fullScreen($env) ? self::fullButton() : '') . '</div><div class="qw-set-slot"></div></div>';
         return $html . self::credit($env) . '</div>';
     }
 
@@ -345,6 +453,12 @@ final class Block
         $icon = Mosaic::icon(Mosaic::color($set), $course ? Mosaic::pattern($set, (int)$course['id']) : Mosaic::ICON_EXAM);
         return '<div class="qw-head"><div class="qw-head-title">' . $icon . '<div><b>' . self::e($title) . '</b><small>' . self::e($sub) . '</small></div></div>'
             . '<div class="qw-head-end"><span class="qw-pv" hidden>' . self::e(T::__('Preview – does not count')) . '</span>' . ($full ? self::fullButton() : '') . '</div></div>';
+    }
+
+    /** Whether the elements of this site show the full-screen button (setting of the module, on by default). */
+    public static function fullScreen(Env $env): bool
+    {
+        return (bool)$env->client->installation()->setting('show_fullscreen', true);
     }
 
     public static function fullButton(): string

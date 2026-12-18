@@ -10,6 +10,7 @@ use Makewert\Qwissit\Content\Usage;
 use Makewert\Qwissit\Local\Import;
 use Makewert\Qwissit\Local\Sets;
 use Makewert\Qwissit\Service\Db;
+use Makewert\Qwissit\Tests\Functional\Support\Scene;
 use PHPUnit\Framework\TestCase;
 use TYPO3\CMS\Core\Authentication\CommandLineUserAuthentication;
 use TYPO3\CMS\Core\Core\Bootstrap;
@@ -18,6 +19,8 @@ use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+
+require_once __DIR__ . '/../Support/Scene.php';
 
 /**
  * Area "Sets" of the module (OpenSpec typo3-sets-overview) in a booted TYPO3 with its database.
@@ -79,8 +82,12 @@ final class SetsPageTest extends TestCase
     {
         if ($this->pages !== []) {
             $pages = array_map('intval', array_column(Db::rows('pages', 'SELECT uid FROM pages WHERE uid IN (' . Db::marks($this->pages) . ') OR l10n_parent IN (' . Db::marks($this->pages) . ')', array_merge($this->pages, $this->pages)), 'uid'));
+            $elements = array_map('intval', array_column(Db::rows('tt_content', 'SELECT uid FROM tt_content WHERE pid IN (' . Db::marks($pages) . ')', $pages), 'uid'));
             Db::execute('tt_content', 'DELETE FROM tt_content WHERE pid IN (' . Db::marks($pages) . ')', $pages);
             Db::execute('pages', 'DELETE FROM pages WHERE uid IN (' . Db::marks($pages) . ')', $pages);
+            // history, reference index and log of exactly these records
+            Scene::forgetTraces('tt_content', $elements);
+            Scene::forgetTraces('pages', $pages);
         }
         // the set tree: sets with translations, then each level below them (originals and translations)
         $ids = $this->sets;
@@ -95,6 +102,7 @@ final class SetsPageTest extends TestCase
             $rows = array_map('intval', array_column(Db::rows($table, $sql, $field === null ? array_merge($ids, $ids) : $ids), 'uid'));
             if ($rows !== []) {
                 Db::execute($table, 'DELETE FROM ' . $table . ' WHERE uid IN (' . Db::marks($rows) . ')', $rows);
+                Scene::forgetTraces($table, $rows);
             }
             $ids = $rows;
         }

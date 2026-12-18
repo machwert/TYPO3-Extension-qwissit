@@ -63,7 +63,7 @@ final class Results
     {
         $mode = self::mode($result);
         $activity = Settings::parseActivity((string)($result['activity'] ?? ''));
-        if ($mode === '' || $activity === null || !preg_match('/^[a-f0-9]{64}$/', (string)($result['learner'] ?? ''))) {
+        if ($mode === '' || $activity === null || !preg_match('/^[a-f0-9]{64}$/D', (string)($result['learner'] ?? ''))) {
             return false;
         }
         $installation = $client->installation();

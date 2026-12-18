@@ -43,6 +43,12 @@ final class FlexForm
                 'timeLimit' => self::number($major, 'flex.timeLimit', 0, 0, 600),
                 'pass' => self::number($major, 'flex.pass', 80, 0, 100),
             ]],
+            'sDisplay' => ['flex.sheet.display', [
+                // Empty = the setting of the site (module Qwissit › Settings › Display).
+                'display' => self::select($major, 'flex.display', [['flex.display.site', ''], ['flex.display.standard', 'standard'], ['flex.display.buttons', 'buttons']], '', true, ''),
+                // "Buttons" always plays in the window: the choice only for the other displays.
+                'window' => self::select($major, 'flex.window', [['flex.window.site', ''], ['flex.window.yes', '1'], ['flex.window.no', '0']], '', false, '', 'FIELD:display:!=:buttons'),
+            ]],
             'sAccess' => ['flex.sheet.access', [
                 'guests' => self::check('flex.guests', false),
                 'loginPage' => self::page('flex.loginPage'),

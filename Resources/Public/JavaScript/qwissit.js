@@ -304,9 +304,9 @@
 				entry.frame.style.height = Math.max( 320, Math.min( 50000, Math.ceil( data.height ) ) ) + 'px';
 			} else if ( data.type === 'qwissit:scroll' && isFinite( data.top ) ) {
 				var top = entry.frame.getBoundingClientRect().top + Math.max( 0, data.top );
-				var full = entry.frame.closest( '.qw-full' );
+				var full = entry.frame.closest( '.qw-window-body' ) || entry.frame.closest( '.qw-full' );
 				if ( full ) {
-					// In full screen the block scrolls, not the page.
+					// In a window or in full screen the box scrolls, not the page.
 					full.scrollTo( { top: top - full.getBoundingClientRect().top + full.scrollTop - 20, behavior: 'smooth' } );
 				} else {
 					window.scrollTo( { top: top + window.scrollY - 70, behavior: 'smooth' } );
@@ -373,6 +373,76 @@
 		var config = JSON.parse( root.getAttribute( 'data-qwissit' ) );
 		var call = caller( config );
 		var loaded = {};
+		// "Open in a window of its own": rounds play in a dialog over the page, the element stays as it is
+		var windowed = !! config.window;
+
+		/**
+		 * A window over the page for a round: title, X, and a slot of its own. Closed (X, Escape), the player stops
+		 * and the slot on the page it came from shows the new state.
+		 *
+		 * @param {string} mode level, exam or trial
+		 * @param {HTMLElement|null} origin the slot on the page, if any
+		 * @return {HTMLElement} the slot in the window
+		 */
+		function windowFor( mode, origin ) {
+			var dialog = document.createElement( 'dialog' );
+			dialog.className = 'qw-window';
+			var head = document.createElement( 'div' );
+			head.className = 'qw-window-head';
+			var title = document.createElement( 'b' );
+			title.textContent = config.title || '';
+			dialog.setAttribute( 'aria-label', config.title || '' );
+			head.appendChild( title );
+			head.appendChild( dialogX( dialog, config.close ) );
+			var body = document.createElement( 'div' );
+			body.className = 'qw-body qw-window-body';
+			var slot = document.createElement( 'div' );
+			slot.className = 'qw-slot';
+			slot.setAttribute( 'aria-live', 'polite' );
+			slot.setAttribute( 'data-qw-mode', mode );
+			slot.qwWindow = dialog;
+			body.appendChild( slot );
+			dialog.appendChild( head );
+			dialog.appendChild( body );
+			// inside the block: the window takes its colours
+			root.appendChild( dialog );
+			dialog.addEventListener( 'close', function () {
+				var frame = slot.querySelector( 'iframe.qw-frame' );
+				if ( frame && frame.contentWindow ) {
+					frame.contentWindow.postMessage( { type: 'qwissit:stop' }, '*' );
+				}
+				dialog.remove();
+				// a list of courses around it shows the new progress
+				root.dispatchEvent( new CustomEvent( 'qwissit:window-closed', { bubbles: true } ) );
+				if ( origin && origin.isConnected ) {
+					loadPane( origin.closest( '[data-qw-pane]' ), origin.getAttribute( 'data-qw-mode' ) || '' );
+				}
+			} );
+			if ( typeof dialog.showModal === 'function' ) {
+				dialog.showModal();
+			} else {
+				dialog.setAttribute( 'open', '' );
+			}
+			return slot;
+		}
+
+		/**
+		 * Start a round in a window (inside the click: sounds, see audioUnlock).
+		 *
+		 * @param {string} mode
+		 * @param {HTMLElement|null} origin
+		 */
+		function startInWindow( mode, origin ) {
+			audioUnlock();
+			var slot = windowFor( mode, origin );
+			call( 'start', { mode: mode } )
+				.then( function ( next ) {
+					show( slot, next );
+				} )
+				.catch( function () {
+					slot.qwWindow.close();
+				} );
+		}
 
 		/**
 		 * Show an answer of pane or start in the slot of its pane.
@@ -416,6 +486,10 @@
 			}
 			slot.querySelectorAll( '[data-qw-start]' ).forEach( function ( button ) {
 				button.addEventListener( 'click', function () {
+					if ( windowed && ! slot.qwWindow ) {
+						startInWindow( button.getAttribute( 'data-qw-start' ), slot );
+						return;
+					}
 					// inside this click: sounds for the start of the round (see audioUnlock)
 					audioUnlock();
 					button.disabled = true;
@@ -431,6 +505,24 @@
 			} );
 			var frame = slot.querySelector( 'iframe.qw-frame' );
 			if ( ! frame || ! answer.token ) {
+				return;
+			}
+			if ( windowed && ! slot.qwWindow && ! answer.review ) {
+				// a round still running: it goes on in the window, the page offers to open it
+				slot.textContent = '';
+				var box = document.createElement( 'div' );
+				box.className = 'qw-continue';
+				var go = document.createElement( 'button' );
+				go.type = 'button';
+				go.className = 'qw-go';
+				go.setAttribute( 'aria-haspopup', 'dialog' );
+				go.textContent = config.continue || 'Continue the round';
+				go.addEventListener( 'click', function () {
+					audioUnlock();
+					show( windowFor( slot.getAttribute( 'data-qw-mode' ) || '', slot ), answer );
+				} );
+				box.appendChild( go );
+				slot.appendChild( box );
 				return;
 			}
 			if ( answer.review ) {
@@ -662,6 +754,12 @@
 				open( pane );
 			}
 		} );
+		// display "Buttons": each button starts the round of its level in a window
+		root.querySelectorAll( '[data-qw-go]' ).forEach( function ( button ) {
+			button.addEventListener( 'click', function () {
+				startInWindow( button.getAttribute( 'data-qw-go' ), null );
+			} );
+		} );
 	}
 
 	/**
@@ -749,7 +847,8 @@
 		function route() {
 			var hash = window.location.hash.slice( 1 );
 			var which = hash.indexOf( prefix + '-' ) === 0 ? hash.slice( prefix.length + 1 ) : '';
-			if ( ! /^([1-9][0-9]*|exam)$/.test( which ) || ! root.querySelector( '[data-qw-course="' + which + '"]' ) ) {
+			// rows with buttons (display "Buttons") start their rounds themselves and open no course here
+			if ( ! /^([1-9][0-9]*|exam)$/.test( which ) || ! root.querySelector( 'button[data-qw-course="' + which + '"]' ) ) {
 				which = '';
 			}
 			if ( which === current ) {
@@ -795,7 +894,8 @@
 				} );
 		}
 
-		root.querySelectorAll( '[data-qw-course]' ).forEach( function ( row ) {
+		root.addEventListener( 'qwissit:window-closed', overview );
+		root.querySelectorAll( 'button[data-qw-course]' ).forEach( function ( row ) {
 			row.addEventListener( 'click', function () {
 				window.location.hash = prefix + '-' + row.getAttribute( 'data-qw-course' );
 			} );

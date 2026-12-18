@@ -62,7 +62,7 @@ final class Client
         if ($url === '') {
             $url = (string)($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['qwissit']['server'] ?? '');
         }
-        $url = preg_match('#^https?://[^\s]+$#', $url) ? $url : self::DEFAULT_SERVER;
+        $url = preg_match('#^https?://[^\s]+$#D', $url) ? $url : self::DEFAULT_SERVER;
         return rtrim($url, '/');
     }
 
@@ -127,7 +127,7 @@ final class Client
         try {
             $answer = $this->request('POST', '/lms/v1/site/disconnect', $keep ? ['keep' => true] : []);
             // an older server ignores keep and deletes at once: then there is no delete_after
-            $deleteAfter = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($answer['delete_after'] ?? '')) ? (string)$answer['delete_after'] : '';
+            $deleteAfter = preg_match('/^\d{4}-\d{2}-\d{2}$/D', (string)($answer['delete_after'] ?? '')) ? (string)$answer['delete_after'] : '';
         } catch (ApiError $e) {
             if ($e->codeName !== 'site_disconnected') {
                 throw $e;
