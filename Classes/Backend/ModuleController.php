@@ -651,7 +651,15 @@ final class ModuleController
         if ($installation->isConnected()) {
             $html .= $this->suggestCard($site);
         }
-        return $html;
+        return $html . $this->privacyCard();
+    }
+
+    /** A text for the privacy policy of the website, in the language of the backend user. */
+    private function privacyCard(): string
+    {
+        return '<div class="qw-card" id="qwissit-privacy"><h2>' . $this->e(T::__('Text for your privacy policy')) . '</h2><p>'
+            . $this->e(T::__('This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.'))
+            . '</p></div>';
     }
 
     private function displayCard(Client $client, Site $site): string
@@ -684,6 +692,23 @@ final class ModuleController
                     . ' <input type="text" class="form-control" data-qw-hex name="background_color" value="' . $this->e($color) . '" maxlength="7" size="8" spellcheck="false" pattern="#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})" aria-label="' . $this->e(T::__('Hex value, e.g. #f5f0e8')) . '" placeholder="#f5f0e8"></span>' : '') . '</div>';
         }
         $inner .= '<p class="qw-muted">' . $this->e(T::__('Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.')) . '</p></fieldset>';
+        // The colours of the site. A site that never saved them shows what the extension configuration held (where
+        // they were before): saving takes these values over, an emptied field means the standard.
+        $inner .= '<fieldset class="mt-3"><legend class="h5">' . $this->e(T::__('Colours')) . '</legend><input type="hidden" name="colour_field" value="1">';
+        $colours = [
+            'accentColor' => [T::__('Accent colour'), T::__('Buttons “Start round” and “New round”, the active tab, the circle of a passed course. Empty = the standard (#e8b04b).'), '#e8b04b'],
+            'mainColor' => [T::__('Main colour'), T::__('Circles of the courses. Empty = the colour of each set.'), '#2a3352'],
+            'tileColor' => [T::__('Tile colour'), T::__('Tiles of the mosaic and the board of the round, instead of the colour of each set. Empty = the colour of each set.'), '#2a3352'],
+        ];
+        foreach ($colours as $key => [$label, $help, $standard]) {
+            $value = \Makewert\Qwissit\Frontend\Renderer::chosenColor($key, $installation);
+            $name = \Makewert\Qwissit\Frontend\Renderer::COLOURS[$key];
+            $inner .= '<div class="qw-colour-row"><label for="qw-' . $name . '">' . $this->e($label) . '</label> <span class="qw-colour">'
+                . '<input type="color" data-qw-pick value="' . $this->e($value !== '' ? $value : $standard) . '" aria-label="' . $this->e($label) . '">'
+                . ' <input type="text" class="form-control" data-qw-hex id="qw-' . $name . '" name="' . $name . '" value="' . $this->e($value) . '" maxlength="7" size="8" spellcheck="false" pattern="#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})" placeholder="' . $this->e(T::__('Standard')) . '"></span>'
+                . '<p class="qw-muted">' . $this->e($help) . '</p></div>';
+        }
+        $inner .= '</fieldset>';
         $inner .= '<div class="mt-3"><label for="qw-login">' . $this->e(T::__('Login page for guests (page uid)')) . '</label> <input type="number" min="0" class="form-control" style="max-width:160px" id="qw-login" name="login_page" value="' . $login . '">'
             . '<p class="qw-muted">' . $this->e(T::__('Shown on content elements only for logged-in users, unless the element names its own login page.')) . '</p></div>';
         return '<div class="qw-card" id="qwissit-display"><h2>' . $this->e(T::__('Display')) . '</h2>'
@@ -1021,12 +1046,12 @@ final class ModuleController
     }
 
     /** A dialog over the page: title, text, the button that does it, and Cancel (back to the page, nothing changes). */
-    private function dialog(string $title, string $html, string $button, array $sid): string
+    private function dialog(string $title, string $html, string $button, array $sid, string $area = 'connection'): string
     {
         // open in the page; backend.js makes it modal (top layer: above the module, whose body contains its own layout)
         return '<dialog class="qw-dialog" open aria-labelledby="qwissit-dialog-title"><div class="qw-card">'
             . '<h2 id="qwissit-dialog-title">' . $this->e($title) . '</h2>' . $html
-            . '<div class="qw-row">' . $button . '<a class="btn btn-default" autofocus href="' . $this->e($this->url(['action' => 'connection'] + $sid)) . '">' . $this->e(T::__('Cancel')) . '</a></div>'
+            . '<div class="qw-row">' . $button . '<a class="btn btn-default" autofocus href="' . $this->e($this->url(['action' => $area] + $sid)) . '">' . $this->e(T::__('Cancel')) . '</a></div>'
             . '</div></dialog>';
     }
 
@@ -1058,6 +1083,12 @@ final class ModuleController
                 $values['background_color'] = $color;
             }
             $values['login_page'] = max(0, (int)($post['login_page'] ?? 0));
+        }
+        if (!empty($post['colour_field'])) {
+            // '' = none chosen (the standard); from now on the site's setting counts, not the extension configuration
+            foreach (\Makewert\Qwissit\Frontend\Renderer::COLOURS as $name) {
+                $values[$name] = self::hex((string)($post[$name] ?? ''));
+            }
         }
         $installation->setSettings($values);
         PageCache::flushElementPages();
@@ -1188,17 +1219,54 @@ final class ModuleController
 
     // ----- Data of a person ----------------------------------------------------------------------------------------
 
+    /** Rows of the list of people shown at first; the others come with "Show more" or with the search. */
+    private const PEOPLE_FIRST = 50;
+
+    /**
+     * The frontend user of the request. Only the uid ever stands in an address: a name or an e-mail address is
+     * content and stays out of addresses, logs and the browser history (the list is searched in the browser).
+     */
     private function personUser(): ?array
     {
         $input = $this->request->getMethod() === 'POST' ? (array)$this->request->getParsedBody() : $this->request->getQueryParams();
         $who = trim((string)($input['who'] ?? ''));
-        if ($who === '') {
+        if ($who === '' || !ctype_digit($who)) {
             return null;
         }
-        $row = ctype_digit($who)
-            ? Db::row('fe_users', 'SELECT uid, username, name, email FROM fe_users WHERE uid = ? AND deleted = 0', [(int)$who])
-            : Db::row('fe_users', 'SELECT uid, username, name, email FROM fe_users WHERE (username = ? OR email = ?) AND deleted = 0', [$who, $who]);
-        return $row;
+        return Db::row('fe_users', 'SELECT uid, username, name, first_name, last_name, email FROM fe_users WHERE uid = ? AND deleted = 0', [(int)$who]);
+    }
+
+    private static function personName(array $user): string
+    {
+        return trim((string)($user['name'] ?: trim(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? ''))));
+    }
+
+    /**
+     * The frontend users something is saved of, on all sites of this TYPO3: results, or rounds in own sets. Newest
+     * result first.
+     *
+     * @return list<array{uid:int,username:string,name:string,email:string,results:int,last:int}>
+     */
+    private function people(): array
+    {
+        $found = [];
+        foreach (Db::rows(Results::TABLE, 'SELECT fe_user, COUNT(*) AS results, MAX(finished_at) AS last FROM ' . Results::TABLE . ' WHERE fe_user > 0 GROUP BY fe_user') as $row) {
+            $found[(int)$row['fe_user']] = ['results' => (int)$row['results'], 'last' => (int)$row['last']];
+        }
+        $rounds = \Makewert\Qwissit\Local\Engine::TABLE;
+        foreach (Db::rows($rounds, 'SELECT DISTINCT fe_user FROM ' . $rounds . ' WHERE fe_user > 0') as $row) {
+            $found += [(int)$row['fe_user'] => ['results' => 0, 'last' => 0]];
+        }
+        $people = [];
+        foreach (array_chunk(array_keys($found), 500) as $uids) {
+            $sql = 'SELECT uid, username, name, first_name, last_name, email FROM fe_users WHERE deleted = 0 AND uid IN (' . implode(',', array_map('intval', $uids)) . ')';
+            foreach (Db::rows('fe_users', $sql) as $user) {
+                $people[] = ['uid' => (int)$user['uid'], 'username' => (string)$user['username'], 'name' => self::personName($user), 'email' => (string)$user['email']]
+                    + $found[(int)$user['uid']];
+            }
+        }
+        usort($people, static fn(array $a, array $b): int => [$b['last'], $a['username']] <=> [$a['last'], $b['username']]);
+        return $people;
     }
 
     /** Results of a frontend user on all sites of this TYPO3. */
@@ -1225,29 +1293,83 @@ final class ModuleController
 
     private function personPage(): string
     {
+        $who = trim((string)($this->request->getQueryParams()['who'] ?? ''));
         $user = $this->personUser();
-        $who = (string)($this->request->getQueryParams()['who'] ?? '');
-        $html = '<div class="qw-card"><h2>' . $this->e(T::__('Data of a person')) . '</h2><p>' . $this->e(T::__('Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself.')) . '</p>'
-            . '<form method="get" action="' . $this->e($this->url()) . '" class="qw-row">';
+        if ($user !== null) {
+            return $this->personCard($user);
+        }
+        $html = '';
+        if ($who !== '') {
+            $html .= '<div class="alert alert-danger">' . $this->e(T::__('No frontend user found.')) . '</div>';
+        }
+        return $html . $this->peopleCard();
+    }
+
+    /** The list: everyone something is saved of, with a search in the browser; below it the way to anyone else. */
+    private function peopleCard(): string
+    {
+        $people = $this->people();
+        $all = !empty($this->request->getQueryParams()['more']);
+        $html = '<div class="qw-card" data-qw-search-card><h2>' . $this->e(T::__('Data of a person')) . ' <span class="qw-count">(' . count($people) . ')</span></h2>'
+            . '<div class="qw-tools"><span class="qw-muted">' . $this->e(T::__('The frontend users with results on the sites of this TYPO3. Choose a person to see, export or delete what is saved – here and at Qwissit. When a frontend user is deleted, this happens by itself.')) . '</span>'
+            // shown by backend.js; without a script the list is complete with "Show more"
+            . '<input type="search" class="form-control" data-qw-search hidden placeholder="' . $this->e(T::__('Search people')) . '" aria-label="' . $this->e(T::__('Search people')) . '"></div>'
+            . '<div class="table-fit qw-scroll"><table class="table table-striped table-hover qw-people"><thead><tr><th>' . $this->e(T::__('User name')) . '</th><th>' . $this->e(T::__('Name')) . '</th><th>'
+            . $this->e(T::__('E-mail')) . '</th><th class="qw-num">' . $this->e(T::__('Results')) . '</th><th>' . $this->e(T::__('Last')) . '</th></tr></thead><tbody>';
+        foreach ($people as $i => $person) {
+            $extra = !$all && $i >= self::PEOPLE_FIRST;
+            $html .= '<tr data-qw-name="' . $this->e(mb_strtolower($person['username'] . ' ' . $person['name'] . ' ' . $person['email'])) . '"' . ($extra ? ' data-qw-extra hidden' : '') . '>'
+                . '<td><a class="qw-link" href="' . $this->e($this->url(['action' => 'person', 'who' => $person['uid']])) . '"><b>' . $this->e($person['username']) . '</b></a></td>'
+                . '<td>' . $this->e($person['name']) . '</td><td>' . $this->e($person['email']) . '</td>'
+                . '<td class="qw-num">' . $person['results'] . '</td><td>' . $this->e($this->date($person['last'])) . '</td></tr>';
+        }
+        $html .= '<tr data-qw-nomatch' . ($people ? ' hidden' : '') . '><td colspan="5">' . $this->e($people ? T::__('No person matches the search.') : T::__('No results of a logged-in person yet.')) . '</td></tr>'
+            . '</tbody></table></div>';
+        if (!$all && count($people) > self::PEOPLE_FIRST) {
+            $html .= '<p class="qw-more"><a class="btn btn-default" data-qw-more href="' . $this->e($this->url(['action' => 'person', 'more' => 1])) . '">' . $this->e(T::__('Show more'))
+                . ' <span class="qw-muted">(' . (count($people) - self::PEOPLE_FIRST) . ')</span></a></p>';
+        }
+        // Someone who started a round and never finished one has no result here, but a round at Qwissit.
+        $html .= '</div><div class="qw-card"><h2>' . $this->e(T::__('Someone is not in the list?')) . '</h2><p class="qw-muted">'
+            . $this->e(T::__('A frontend user who started a round but finished none has no result here, yet rounds at Qwissit. Open the person with the uid of the frontend user (list module). Guests cannot be found: they are known only by a random value in a cookie of their browser.'))
+            . '</p><form method="get" action="' . $this->e($this->url()) . '" class="qw-row">';
         foreach ($this->hiddenRouteParams() as $name => $value) {
             $html .= '<input type="hidden" name="' . $this->e($name) . '" value="' . $this->e($value) . '">';
         }
-        $html .= '<input type="hidden" name="action" value="person"><label for="qw-who">' . $this->e(T::__('User name, e-mail or uid')) . '</label>'
-            . '<input type="text" id="qw-who" name="who" class="form-control" style="max-width:320px" value="' . $this->e($who) . '" required>'
-            . '<button class="btn btn-default">' . $this->e(T::__('Show')) . '</button></form>';
-        if ($who !== '' && $user === null) {
-            $html .= '<p>' . $this->e(T::__('No frontend user found.')) . '</p>';
+        return $html . '<input type="hidden" name="action" value="person"><label for="qw-who">' . $this->e(T::__('uid of the frontend user')) . '</label>'
+            . '<input type="number" min="1" step="1" inputmode="numeric" id="qw-who" name="who" class="form-control" style="max-width:140px" required>'
+            . '<button class="btn btn-default">' . $this->e(T::__('Show')) . '</button></form></div>';
+    }
+
+    /** One person: who it is, the results, export and delete (after a dialog). */
+    private function personCard(array $user, string $dialog = ''): string
+    {
+        $results = $this->personResults((int)$user['uid']);
+        $name = self::personName($user);
+        $who = ['who' => (string)$user['uid']];
+        $html = $dialog . '<p><a class="qw-link" href="' . $this->e($this->url(['action' => 'person'])) . '">← ' . $this->e(T::__('All people')) . '</a></p>'
+            . '<div class="qw-card"><h2>' . $this->e((string)$user['username']) . '</h2>'
+            . '<p class="qw-muted">' . $this->e(implode(' · ', array_filter([$name, (string)$user['email'], 'uid ' . (int)$user['uid'], T::n('%d result', '%d results', count($results))]))) . '</p>'
+            . '<div class="qw-row">' . $this->button('export', T::__('Export as JSON'), $who)
+            . $this->button('forget', T::__('Delete the data of this person'), $who, 'btn btn-danger') . '</div>';
+        if ($results === []) {
+            return $html . '<p>' . $this->e(T::__('No results are saved of this person on this TYPO3. Rounds that were started may still be at Qwissit; deleting removes them as well.')) . '</p></div>';
         }
-        if ($user !== null) {
-            $results = $this->personResults((int)$user['uid']);
-            $html .= '<p><b>' . $this->e((string)$user['username']) . '</b> · ' . $this->e(T::n('%d result', '%d results', count($results))) . '</p><div class="qw-row">'
-                . $this->button('export', T::__('Export as JSON'), ['who' => (string)$user['uid']])
-                . $this->button('forget', T::__('Delete the data of this person'), ['who' => (string)$user['uid']], 'btn btn-danger') . '</div>';
+        $sites = count(array_unique(array_column($results, 'site'))) > 1 || count($this->sites()) > 1;
+        $html .= '<div class="table-fit qw-scroll"><table class="table table-striped"><thead><tr>' . ($sites ? '<th>' . $this->e(T::__('Site')) . '</th>' : '') . '<th>' . $this->e(T::__('Page')) . '</th><th>'
+            . $this->e(T::__('Level')) . '</th><th>' . $this->e(T::__('Result')) . '</th><th>' . $this->e(T::__('Correct')) . '</th><th>' . $this->e(T::__('Finished')) . '</th></tr></thead><tbody>';
+        $titles = [];
+        foreach (array_reverse($results) as $row) {
+            if (!isset($titles[$row['page']])) {
+                $page = $row['page'] > 0 ? BackendUtility::getRecord('pages', $row['page'], 'title') : null;
+                $titles[$row['page']] = is_array($page) ? (string)$page['title'] : '–';
+            }
+            $time = (int)strtotime((string)$row['finished_at']);
+            $html .= '<tr>' . ($sites ? '<td>' . $this->e((string)$row['site']) . '</td>' : '') . '<td>' . $this->e($titles[$row['page']]) . '</td><td>' . $this->e(Block::levelName((string)$row['mode'])) . '</td>'
+                . '<td>' . $this->e($row['grade'] . ' %') . '</td><td>' . $this->e(T::f('%1$d of %2$d', $row['correct'], $row['total'])) . '</td>'
+                . '<td>' . $this->e($this->date($time) . ' ' . date('H:i', $time)) . '</td></tr>';
         }
-        $html .= '</div><div class="qw-card"><h2>' . $this->e(T::__('Text for your privacy policy')) . '</h2><p>'
-            . $this->e(T::__('This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.'))
-            . '</p></div>';
-        return $html;
+        return $html . '</tbody></table></div></div>';
     }
 
     private function export(): ResponseInterface
@@ -1273,15 +1395,22 @@ final class ModuleController
         return $response;
     }
 
+    /** Delete what is saved of a person, here and at Qwissit – after a dialog (Cancel has the focus). */
     private function forget(): ResponseInterface
     {
         $user = $this->personUser();
         if ($user === null) {
             return $this->back('person', 'error', T::__('No frontend user found.'));
         }
+        if (empty(((array)$this->request->getParsedBody())['confirm'])) {
+            $who = ['who' => (string)$user['uid']];
+            $text = '<p>' . $this->e(T::f('The results, rounds and progress of “%s” are deleted on all sites of this TYPO3 and at Qwissit. The frontend user itself stays. This cannot be undone.', (string)$user['username'])) . '</p>';
+            return $this->page('person', $this->personCard($user, $this->dialog(T::__('Delete the data of this person?'), $text,
+                $this->button('forget', T::__('Delete the data'), $who + ['confirm' => 1], 'btn btn-danger'), $who, 'person')));
+        }
         [$removed, $open] = Privacy::forgetUser((int)$user['uid']);
-        $text = ($removed ? T::__('The results on this website were deleted.') : T::__('There were no results on this website.'))
+        $text = ($removed ? T::__('The results on this TYPO3 were deleted.') : T::__('There were no results on this TYPO3.'))
             . ' ' . ($open ? T::__('Qwissit could not be reached; the deletion there is sent again within the hour.') : T::__('The data at Qwissit were deleted as well.'));
-        return $this->back('person', 'success', $text);
+        return $this->back('person', 'success', $text, ['who' => (int)$user['uid']]);
     }
 }

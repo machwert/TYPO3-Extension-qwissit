@@ -6,6 +6,7 @@ namespace Makewert\Qwissit\Frontend;
 
 use Makewert\Qwissit\Compat\CacheControl;
 use Makewert\Qwissit\Content\Settings;
+use Makewert\Qwissit\Domain\Installation;
 use Makewert\Qwissit\Local\Learning;
 use Makewert\Qwissit\Results\Results;
 use Makewert\Qwissit\Service\Db;
@@ -161,11 +162,33 @@ final class Renderer
         return $html . '</div></div>';
     }
 
+    /** The colours a site can choose (module Qwissit › Settings › Display): key => name of the site's setting. */
+    public const COLOURS = ['accentColor' => 'accent_color', 'mainColor' => 'main_color', 'tileColor' => 'tile_color'];
+
     /**
-     * A colour the site chose in the extension configuration (accentColor, mainColor, tileColor), '' = none: empty,
-     * not #rrggbb, or the old default of the key (earlier versions kept it, it counts as not chosen).
+     * A colour the site chose (accentColor, mainColor, tileColor), '' = none. The setting of the site counts (module
+     * Qwissit › Settings › Display; saved empty = none). A site that never saved one falls back to the extension
+     * configuration, where the colours were until 2.5.0 / 1.5.0. Not #rrggbb, or the old default of the key
+     * (earlier versions kept it): not chosen.
+     *
+     * @param Installation|null $installation The site; null = the site of the request.
      */
-    public static function chosenColor(string $key): string
+    public static function chosenColor(string $key, ?Installation $installation = null): string
+    {
+        if ($installation === null) {
+            try {
+                $env = Env::current();
+                $installation = $env !== null ? $env->client->installation() : null;
+            } catch (\Throwable $e) {
+                $installation = null;
+            }
+        }
+        $saved = $installation !== null && isset(self::COLOURS[$key]) ? $installation->setting(self::COLOURS[$key]) : null;
+        return is_string($saved) ? self::plainColor($key, $saved) : self::plainColor($key, self::configuredColor($key));
+    }
+
+    /** The value of the extension configuration (before 2.5.1 / 1.5.1 the only place of the colours). */
+    private static function configuredColor(string $key): string
     {
         static $conf = null;
         if ($conf === null) {
@@ -175,13 +198,18 @@ final class Renderer
                 $conf = [];
             }
         }
-        $value = strtolower(trim((string)($conf[$key] ?? '')));
+        return (string)($conf[$key] ?? '');
+    }
+
+    private static function plainColor(string $key, string $value): string
+    {
+        $value = strtolower(trim($value));
         $old = ['accentColor' => '#e8b04b', 'mainColor' => '#2a3352'][$key] ?? '';
         return preg_match('/^#[0-9a-f]{6}$/D', $value) && $value !== $old ? $value : '';
     }
 
     /**
-     * The two colours of the extension configuration (accent: start buttons, active tab, passed circle; main: the
+     * The two colours of the site (accent: start buttons, active tab, passed circle; main: the
      * circles of the courses), with a readable text colour on each. Empty while none is chosen (the main colour is
      * then the colour of the set, --qw-set on the element, qwissit.css). The chosen level takes the tile colour (Block).
      */

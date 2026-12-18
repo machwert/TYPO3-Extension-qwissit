@@ -38,9 +38,18 @@ Terms and privacy policy of Qwissit are linked in the module
 Data of a person
 ================
 
-:guilabel:`Content > Qwissit > Data of a person` (administrators): enter a
-user name, e-mail address or uid of a frontend user to show the
-results, export them as JSON or delete them – on this website and at Qwissit.
+:guilabel:`Content > Qwissit > Data of a person` (administrators) lists
+the frontend users with results on the sites of this TYPO3, newest
+result first. The search field filters the list by user name, name or
+e-mail address; it works in the browser, so nothing of it appears in an
+address or a log. A click on a person shows the results. There you
+export everything as JSON or delete it – on all sites of this TYPO3 and
+at Qwissit, after a confirmation dialog. The frontend user itself stays.
+
+A frontend user who started a round but finished none is not in the
+list; open such a person with the uid of the frontend user in the field
+below the list. Guests cannot be found: they are known only by a random
+value in a cookie of their browser.
 
 When a frontend user is deleted, this happens by itself (see
 :ref:`deleting-users`).
@@ -56,8 +65,8 @@ latest, everything is deleted.
 Text for your privacy policy
 ============================
 
-The module shows this text in :guilabel:`Content > Qwissit > Data of a
-person`, in the language of the backend user. Adapt it to your website:
+The module shows this text at the end of :guilabel:`Content > Qwissit >
+Settings`, in the language of the backend user. Adapt it to your website:
 
 ..  code-block:: text
 

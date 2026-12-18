@@ -48,7 +48,7 @@ final class FormsTest extends TestCase
                 $fields[$field->getName()] = $field;
             }
         }
-        $read = ['set', 'scope', 'course', 'setExam', 'learn', 'practise', 'exam', 'tabOrder', 'firstTab', 'questions', 'examQuestions', 'timeLimit', 'pass', 'guests', 'loginPage', 'display', 'window'];
+        $read = ['set', 'scope', 'course', 'setExam', 'learn', 'practise', 'exam', 'tabOrder', 'firstTab', 'questions', 'examQuestions', 'timeLimit', 'pass', 'examReview', 'guests', 'loginPage', 'display', 'window'];
         sort($read);
         $have = array_keys($fields);
         sort($have);
@@ -60,7 +60,7 @@ final class FormsTest extends TestCase
         self::assertSame($major >= 12 ? [] : ['int'], array_map('strval', $fields['pass']->xpath('config/eval')));
 
         // items: label/value from TYPO3 12 on, numbered before; no value holds a comma (the form splits there)
-        foreach (['scope', 'tabOrder', 'firstTab', 'questions', 'examQuestions', 'display', 'window'] as $name) {
+        foreach (['scope', 'tabOrder', 'firstTab', 'questions', 'examQuestions', 'examReview', 'display', 'window'] as $name) {
             $values = array_map('strval', $major >= 12 ? $fields[$name]->xpath('config/items/numIndex/value') : $fields[$name]->xpath('config/items/numIndex/numIndex[@index="1"]'));
             self::assertNotSame([], $values, $name);
             foreach ($values as $value) {
@@ -72,6 +72,8 @@ final class FormsTest extends TestCase
                 self::assertSame(array_map('strval', Settings::PRACTICE), $values);
             } elseif ($name === 'examQuestions') {
                 self::assertSame(array_map('strval', Settings::EXAM), $values);
+            } elseif ($name === 'examReview') {
+                self::assertSame(\Makewert\Qwissit\Local\Engine::REVIEWS, $values);
             } elseif ($name === 'firstTab') {
                 self::assertSame(array_merge([''], Settings::TABS), $values);
             } elseif ($name === 'display') {
@@ -145,7 +147,7 @@ final class FormsTest extends TestCase
     public function testEveryLabelOfFormsRecordsAndModuleExistsInEveryLanguage(): void
     {
         $used = ['be' => [], 'mod' => []];
-        $sources = [FlexForm::xml(11), FlexForm::xml(14), (string)file_get_contents(self::root() . '/ext_conf_template.txt'), (string)file_get_contents(self::root() . '/ext_localconf.php')];
+        $sources = [FlexForm::xml(11), FlexForm::xml(14), (string)file_get_contents(self::root() . '/ext_localconf.php')];
         $folders = [self::root() . '/Classes', self::root() . '/Configuration'];
         foreach ($folders as $folder) {
             foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($folder, \FilesystemIterator::SKIP_DOTS)) as $file) {
@@ -178,15 +180,13 @@ final class FormsTest extends TestCase
         }
     }
 
-    public function testEverySettingOfTheExtensionHasALabel(): void
+    public function testTheColoursAreSettingsOfTheSiteNotOfTheExtensionConfiguration(): void
     {
-        $template = (string)file_get_contents(self::root() . '/ext_conf_template.txt');
-        preg_match_all('/^([A-Za-z]+) =/m', $template, $settings);
-        preg_match_all('/locallang_be\.xlf:conf\.([A-Za-z]+)/', $template, $labels);
-        self::assertSame($settings[1], $labels[1], 'one label per setting, named after it');
-        self::assertContains('accentColor', $settings[1]);
-        self::assertContains('mainColor', $settings[1]);
-        self::assertContains('tileColor', $settings[1]);
+        // one place for the display: module Qwissit › Settings › Display (the extension configuration offers nothing)
+        self::assertFileDoesNotExist(self::root() . '/ext_conf_template.txt');
+        self::assertSame(['accentColor' => 'accent_color', 'mainColor' => 'main_color', 'tileColor' => 'tile_color'], \Makewert\Qwissit\Frontend\Renderer::COLOURS);
+        $module = (string)file_get_contents(self::root() . '/Classes/Backend/ModuleController.php');
+        self::assertStringContainsString("name=\"colour_field\"", $module);
     }
 
     public function testNumbersOfTheChartsCannotLeaveTheirScriptElement(): void
@@ -237,5 +237,11 @@ final class FormsTest extends TestCase
         }
         self::assertCount(6, $sorted);
         self::assertSame([], ItemsProc::sorted([]));
+        // sets with the same name can be told apart in the list, a name that stands alone stays as it is
+        self::assertSame(
+            [2 => 'House rules [2]', 5 => 'house rules [5]', 7 => 'Fire safety'],
+            ItemsProc::distinctNames([['id' => 2, 'name' => 'House rules'], ['id' => '5', 'name' => 'house rules'], ['id' => 7, 'name' => 'Fire safety']])
+        );
+        self::assertSame([], ItemsProc::distinctNames([]));
     }
 }

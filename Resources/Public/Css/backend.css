@@ -104,3 +104,6 @@ body:has(.qw-be) typo3-breadcrumb .breadcrumb-element-label { font-size: 16px; f
 /* Colour of your own: picker and hex value side by side */
 .qw-be .qw-colour { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
 .qw-be .qw-colour input[type="text"] { width: 7.5em; display: inline-block; font-family: monospace; }
+.qw-be .qw-colour-row { margin: 0 0 10px; }
+.qw-be .qw-colour-row > label { display: inline-block; min-width: 9em; }
+.qw-be .qw-colour-row .qw-muted { margin: 2px 0 0; }

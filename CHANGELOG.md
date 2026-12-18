@@ -2,6 +2,29 @@
 
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3 11.5 (2.1.0 = 1.1.0).
 
+## 2.5.1 / 1.5.1 – 18 December 2026
+
+- The three colours (accent, main, tiles) moved from the extension configuration to the module: Qwissit › Settings ›
+  Display › Colours, per site, each with a colour picker and a hex field (empty = standard). One place for everything
+  about the display. A site that has not saved its colours in the module keeps the values of the extension
+  configuration: the module shows them and "Save" takes them over. The extension configuration offers no settings any
+  more.
+- New field "After the exam" in the tab "Tabs and rounds" of the element: show all questions with their answers (as
+  before, the default), only the questions answered right, or no questions. The grade is always shown. Questions that
+  are not shown never reach the browser. An exam that does not show everything says so on its start screen.
+- Field "Set" of the element: own sets that share their name show their uid behind it ("House rules [46]"), so
+  that they can be told apart.
+- Result of an exam: the ring around the number of the shown question is no longer cut off at the left edge.
+- Module › Data of a person is a list now: all frontend users with results (on all sites of this TYPO3, newest result
+  first) with a search field that filters in the browser by user name, name or e-mail address. A click on a person
+  shows the results (page, level, result, date) with "Export as JSON" and "Delete the data of this person". Someone
+  without a finished round is opened with the uid of the frontend user.
+- Deleting the data of a person asks first, in a dialog with the focus on Cancel; it did so at once before.
+- A user name or an e-mail address no longer appears in an address of the module (the search was a link with the
+  entered text); only the uid of the frontend user does.
+- The texts say what happens: results are shown and deleted on all sites of this TYPO3, not only "this website".
+- "Text for your privacy policy" moved from "Data of a person" to the end of Settings.
+
 ## 2.5.0 / 1.5.0 – 18 December 2026
 
 - Documentation: link to the illustrated guide on qwissit.com (German, English, Spanish, French) on the start page;

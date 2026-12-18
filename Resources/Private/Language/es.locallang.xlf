@@ -275,6 +275,14 @@
 				<source>Disconnect</source>
 				<target state="translated">Desconectar</target>
 			</trans-unit>
+			<trans-unit id="Text for your privacy policy" resname="Text for your privacy policy">
+				<source>Text for your privacy policy</source>
+				<target state="translated">Texto para tu política de privacidad</target>
+			</trans-unit>
+			<trans-unit id="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests." resname="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.">
+				<source>This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.</source>
+				<target state="translated">Este sitio web utiliza Qwissit (makewert, Alemania) para cuestionarios de aprendizaje. Cuando juegas una ronda, se envían a Qwissit un seudónimo creado en este sitio (sin nombre ni dirección de correo), las rondas y tus respuestas para componer y evaluar las preguntas. Tu navegador no se conecta con Qwissit: todo pasa por este sitio web. Los resultados se guardan en este sitio. Los invitados reciben una cookie con un valor aleatorio para conservar su progreso. Base jurídica: art. 6, apdo. 1, letra b) del RGPD para usuarios registrados; art. 6, apdo. 1, letra f) del RGPD para invitados.</target>
+			</trans-unit>
 			<trans-unit id="Show a small link to qwissit.com below the Qwissit content elements" resname="Show a small link to qwissit.com below the Qwissit content elements">
 				<source>Show a small link to qwissit.com below the Qwissit content elements</source>
 				<target state="translated">Mostrar un pequeño enlace a qwissit.com debajo de los elementos de contenido de Qwissit</target>
@@ -330,6 +338,38 @@
 			<trans-unit id="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour." resname="Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.">
 				<source>Background of the content elements, the learning page and the player. The boxes with questions and answers stay lightly tinted, and the text stays dark: choose a light colour.</source>
 				<target state="translated">Fondo de los elementos de contenido, de la página de aprendizaje y del reproductor. Los recuadros con preguntas y respuestas siguen ligeramente tintados y el texto oscuro: elige un color claro.</target>
+			</trans-unit>
+			<trans-unit id="Colours" resname="Colours">
+				<source>Colours</source>
+				<target state="translated">Colores</target>
+			</trans-unit>
+			<trans-unit id="Accent colour" resname="Accent colour">
+				<source>Accent colour</source>
+				<target state="translated">Color de acento</target>
+			</trans-unit>
+			<trans-unit id="Buttons “Start round” and “New round”, the active tab, the circle of a passed course. Empty = the standard (#e8b04b)." resname="Buttons “Start round” and “New round”, the active tab, the circle of a passed course. Empty = the standard (#e8b04b).">
+				<source>Buttons “Start round” and “New round”, the active tab, the circle of a passed course. Empty = the standard (#e8b04b).</source>
+				<target state="translated">Botones «Iniciar ronda» y «Nueva ronda», la pestaña activa, el círculo de un curso aprobado. Vacío = el estándar (#e8b04b).</target>
+			</trans-unit>
+			<trans-unit id="Main colour" resname="Main colour">
+				<source>Main colour</source>
+				<target state="translated">Color principal</target>
+			</trans-unit>
+			<trans-unit id="Circles of the courses. Empty = the colour of each set." resname="Circles of the courses. Empty = the colour of each set.">
+				<source>Circles of the courses. Empty = the colour of each set.</source>
+				<target state="translated">Círculos de los cursos. Vacío = el color de cada conjunto.</target>
+			</trans-unit>
+			<trans-unit id="Tile colour" resname="Tile colour">
+				<source>Tile colour</source>
+				<target state="translated">Color de las fichas</target>
+			</trans-unit>
+			<trans-unit id="Tiles of the mosaic and the board of the round, instead of the colour of each set. Empty = the colour of each set." resname="Tiles of the mosaic and the board of the round, instead of the colour of each set. Empty = the colour of each set.">
+				<source>Tiles of the mosaic and the board of the round, instead of the colour of each set. Empty = the colour of each set.</source>
+				<target state="translated">Fichas del mosaico y el tablero de la ronda, en lugar del color de cada conjunto. Vacío = el color de cada conjunto.</target>
+			</trans-unit>
+			<trans-unit id="Standard" resname="Standard">
+				<source>Standard</source>
+				<target state="translated">Estándar</target>
 			</trans-unit>
 			<trans-unit id="Login page for guests (page uid)" resname="Login page for guests (page uid)">
 				<source>Login page for guests (page uid)</source>
@@ -655,17 +695,57 @@
 				<source>This set has a licence already.</source>
 				<target state="translated">Este conjunto ya tiene una licencia.</target>
 			</trans-unit>
-			<trans-unit id="Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself." resname="Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself.">
-				<source>Results of a frontend user on this website: show, export or delete them here and at Qwissit. When a frontend user is deleted, this happens by itself.</source>
-				<target state="translated">Resultados de un usuario del frontend en este sitio web: muéstralos, expórtalos o elimínalos aquí y en Qwissit. Cuando se elimina un usuario del frontend, esto ocurre automáticamente.</target>
-			</trans-unit>
-			<trans-unit id="User name, e-mail or uid" resname="User name, e-mail or uid">
-				<source>User name, e-mail or uid</source>
-				<target state="translated">Nombre de usuario, correo electrónico o uid</target>
-			</trans-unit>
 			<trans-unit id="No frontend user found." resname="No frontend user found.">
 				<source>No frontend user found.</source>
 				<target state="translated">No se encontró ningún usuario del frontend.</target>
+			</trans-unit>
+			<trans-unit id="The frontend users with results on the sites of this TYPO3. Choose a person to see, export or delete what is saved – here and at Qwissit. When a frontend user is deleted, this happens by itself." resname="The frontend users with results on the sites of this TYPO3. Choose a person to see, export or delete what is saved – here and at Qwissit. When a frontend user is deleted, this happens by itself.">
+				<source>The frontend users with results on the sites of this TYPO3. Choose a person to see, export or delete what is saved – here and at Qwissit. When a frontend user is deleted, this happens by itself.</source>
+				<target state="translated">Los usuarios del frontend con resultados en los sitios de este TYPO3. Elige una persona para ver, exportar o eliminar lo guardado, aquí y en Qwissit. Cuando se elimina un usuario del frontend, esto ocurre por sí solo.</target>
+			</trans-unit>
+			<trans-unit id="Search people" resname="Search people">
+				<source>Search people</source>
+				<target state="translated">Buscar personas</target>
+			</trans-unit>
+			<trans-unit id="User name" resname="User name">
+				<source>User name</source>
+				<target state="translated">Nombre de usuario</target>
+			</trans-unit>
+			<trans-unit id="Name" resname="Name">
+				<source>Name</source>
+				<target state="translated">Nombre</target>
+			</trans-unit>
+			<trans-unit id="E-mail" resname="E-mail">
+				<source>E-mail</source>
+				<target state="translated">Correo electrónico</target>
+			</trans-unit>
+			<trans-unit id="No person matches the search." resname="No person matches the search.">
+				<source>No person matches the search.</source>
+				<target state="translated">Ninguna persona coincide con la búsqueda.</target>
+			</trans-unit>
+			<trans-unit id="No results of a logged-in person yet." resname="No results of a logged-in person yet.">
+				<source>No results of a logged-in person yet.</source>
+				<target state="translated">Todavía no hay resultados de ninguna persona con sesión iniciada.</target>
+			</trans-unit>
+			<trans-unit id="Show more" resname="Show more">
+				<source>Show more</source>
+				<target state="translated">Mostrar más</target>
+			</trans-unit>
+			<trans-unit id="Someone is not in the list?" resname="Someone is not in the list?">
+				<source>Someone is not in the list?</source>
+				<target state="translated">¿Alguien no está en la lista?</target>
+			</trans-unit>
+			<trans-unit id="A frontend user who started a round but finished none has no result here, yet rounds at Qwissit. Open the person with the uid of the frontend user (list module). Guests cannot be found: they are known only by a random value in a cookie of their browser." resname="A frontend user who started a round but finished none has no result here, yet rounds at Qwissit. Open the person with the uid of the frontend user (list module). Guests cannot be found: they are known only by a random value in a cookie of their browser.">
+				<source>A frontend user who started a round but finished none has no result here, yet rounds at Qwissit. Open the person with the uid of the frontend user (list module). Guests cannot be found: they are known only by a random value in a cookie of their browser.</source>
+				<target state="translated">Un usuario del frontend que empezó una ronda pero no terminó ninguna no tiene resultado aquí, pero sí rondas en Qwissit. Abre la persona con el uid del usuario del frontend (módulo Lista). Los invitados no se pueden encontrar: solo se conocen por un valor aleatorio en una cookie de su navegador.</target>
+			</trans-unit>
+			<trans-unit id="uid of the frontend user" resname="uid of the frontend user">
+				<source>uid of the frontend user</source>
+				<target state="translated">uid del usuario del frontend</target>
+			</trans-unit>
+			<trans-unit id="All people" resname="All people">
+				<source>All people</source>
+				<target state="translated">Todas las personas</target>
 			</trans-unit>
 			<trans-unit id="Export as JSON" resname="Export as JSON">
 				<source>Export as JSON</source>
@@ -675,21 +755,57 @@
 				<source>Delete the data of this person</source>
 				<target state="translated">Eliminar los datos de esta persona</target>
 			</trans-unit>
-			<trans-unit id="Text for your privacy policy" resname="Text for your privacy policy">
-				<source>Text for your privacy policy</source>
-				<target state="translated">Texto para tu política de privacidad</target>
+			<trans-unit id="No results are saved of this person on this TYPO3. Rounds that were started may still be at Qwissit; deleting removes them as well." resname="No results are saved of this person on this TYPO3. Rounds that were started may still be at Qwissit; deleting removes them as well.">
+				<source>No results are saved of this person on this TYPO3. Rounds that were started may still be at Qwissit; deleting removes them as well.</source>
+				<target state="translated">No hay resultados guardados de esta persona en este TYPO3. Las rondas empezadas pueden seguir en Qwissit; al eliminar también se quitan.</target>
 			</trans-unit>
-			<trans-unit id="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests." resname="This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.">
-				<source>This website uses Qwissit (makewert, Germany) for learning quizzes. When you play a round, a pseudonym made on this website (no name, no e-mail address), the rounds and your answers are sent to Qwissit to put the questions together and score them. Your browser does not connect to Qwissit: everything runs through this website. Results are stored on this website. Guests get a cookie with a random value so that their progress stays. Legal basis: Art. 6(1)(b) GDPR for logged-in users, Art. 6(1)(f) GDPR for guests.</source>
-				<target state="translated">Este sitio web utiliza Qwissit (makewert, Alemania) para cuestionarios de aprendizaje. Cuando juegas una ronda, se envían a Qwissit un seudónimo creado en este sitio (sin nombre ni dirección de correo), las rondas y tus respuestas para componer y evaluar las preguntas. Tu navegador no se conecta con Qwissit: todo pasa por este sitio web. Los resultados se guardan en este sitio. Los invitados reciben una cookie con un valor aleatorio para conservar su progreso. Base jurídica: art. 6, apdo. 1, letra b) del RGPD para usuarios registrados; art. 6, apdo. 1, letra f) del RGPD para invitados.</target>
+			<trans-unit id="Site" resname="Site">
+				<source>Site</source>
+				<target state="translated">Sitio</target>
 			</trans-unit>
-			<trans-unit id="The results on this website were deleted." resname="The results on this website were deleted.">
-				<source>The results on this website were deleted.</source>
-				<target state="translated">Se eliminaron los resultados en este sitio web.</target>
+			<trans-unit id="Page" resname="Page">
+				<source>Page</source>
+				<target state="translated">Página</target>
 			</trans-unit>
-			<trans-unit id="There were no results on this website." resname="There were no results on this website.">
-				<source>There were no results on this website.</source>
-				<target state="translated">No había resultados en este sitio web.</target>
+			<trans-unit id="Level" resname="Level">
+				<source>Level</source>
+				<target state="translated">Nivel</target>
+			</trans-unit>
+			<trans-unit id="Result" resname="Result">
+				<source>Result</source>
+				<target state="translated">Resultado</target>
+			</trans-unit>
+			<trans-unit id="Correct" resname="Correct">
+				<source>Correct</source>
+				<target state="translated">Correctas</target>
+			</trans-unit>
+			<trans-unit id="Finished" resname="Finished">
+				<source>Finished</source>
+				<target state="translated">Terminado</target>
+			</trans-unit>
+			<trans-unit id="%1$d of %2$d" resname="%1$d of %2$d">
+				<source>%1$d of %2$d</source>
+				<target state="translated">%1$d de %2$d</target>
+			</trans-unit>
+			<trans-unit id="The results, rounds and progress of “%s” are deleted on all sites of this TYPO3 and at Qwissit. The frontend user itself stays. This cannot be undone." resname="The results, rounds and progress of “%s” are deleted on all sites of this TYPO3 and at Qwissit. The frontend user itself stays. This cannot be undone.">
+				<source>The results, rounds and progress of “%s” are deleted on all sites of this TYPO3 and at Qwissit. The frontend user itself stays. This cannot be undone.</source>
+				<target state="translated">Los resultados, las rondas y el progreso de «%s» se eliminan en todos los sitios de este TYPO3 y en Qwissit. El usuario del frontend se conserva. Esto no se puede deshacer.</target>
+			</trans-unit>
+			<trans-unit id="Delete the data of this person?" resname="Delete the data of this person?">
+				<source>Delete the data of this person?</source>
+				<target state="translated">¿Eliminar los datos de esta persona?</target>
+			</trans-unit>
+			<trans-unit id="Delete the data" resname="Delete the data">
+				<source>Delete the data</source>
+				<target state="translated">Eliminar los datos</target>
+			</trans-unit>
+			<trans-unit id="The results on this TYPO3 were deleted." resname="The results on this TYPO3 were deleted.">
+				<source>The results on this TYPO3 were deleted.</source>
+				<target state="translated">Se eliminaron los resultados de este TYPO3.</target>
+			</trans-unit>
+			<trans-unit id="There were no results on this TYPO3." resname="There were no results on this TYPO3.">
+				<source>There were no results on this TYPO3.</source>
+				<target state="translated">No había resultados en este TYPO3.</target>
 			</trans-unit>
 			<trans-unit id="Qwissit could not be reached; the deletion there is sent again within the hour." resname="Qwissit could not be reached; the deletion there is sent again within the hour.">
 				<source>Qwissit could not be reached; the deletion there is sent again within the hour.</source>
@@ -971,10 +1087,6 @@
 				<source>Open in the page module</source>
 				<target state="translated">Abrir en el módulo Página</target>
 			</trans-unit>
-			<trans-unit id="Name" resname="Name">
-				<source>Name</source>
-				<target state="translated">Nombre</target>
-			</trans-unit>
 			<trans-unit id="Languages" resname="Languages">
 				<source>Languages</source>
 				<target state="translated">Idiomas</target>
@@ -1090,10 +1202,6 @@
 			<trans-unit id="Every set of Qwissit that runs on this site is in a content element." resname="Every set of Qwissit that runs on this site is in a content element.">
 				<source>Every set of Qwissit that runs on this site is in a content element.</source>
 				<target state="translated">Cada conjunto de Qwissit que funciona en este sitio está en un elemento de contenido.</target>
-			</trans-unit>
-			<trans-unit id="Show more" resname="Show more">
-				<source>Show more</source>
-				<target state="translated">Mostrar más</target>
 			</trans-unit>
 			<trans-unit id="Suggest a set to us – for an exam, a subject or a curriculum." resname="Suggest a set to us – for an exam, a subject or a curriculum.">
 				<source>Suggest a set to us – for an exam, a subject or a curriculum.</source>
@@ -1347,10 +1455,6 @@
 				<source>best result %d %%</source>
 				<target state="translated">mejor resultado %d %%</target>
 			</trans-unit>
-			<trans-unit id="%1$d of %2$d" resname="%1$d of %2$d">
-				<source>%1$d of %2$d</source>
-				<target state="translated">%1$d de %2$d</target>
-			</trans-unit>
 			<trans-unit id="%1$d of %2$d courses passed in all levels" resname="%1$d of %2$d courses passed in all levels">
 				<source>%1$d of %2$d courses passed in all levels</source>
 				<target state="translated">%1$d de %2$d cursos aprobados en todos los niveles</target>
@@ -1418,6 +1522,14 @@
 			<trans-unit id="New round" resname="New round">
 				<source>New round</source>
 				<target state="translated">Nueva ronda</target>
+			</trans-unit>
+			<trans-unit id="At the end you see your grade, but not which answers were right." resname="At the end you see your grade, but not which answers were right.">
+				<source>At the end you see your grade, but not which answers were right.</source>
+				<target state="translated">Al final ves tu nota, pero no qué respuestas eran correctas.</target>
+			</trans-unit>
+			<trans-unit id="At the end you see your grade and the questions you answered right." resname="At the end you see your grade and the questions you answered right.">
+				<source>At the end you see your grade and the questions you answered right.</source>
+				<target state="translated">Al final ves tu nota y las preguntas que acertaste.</target>
 			</trans-unit>
 			<trans-unit id="%1$s done · %2$d %%" resname="%1$s done · %2$d %%">
 				<source>%1$s done · %2$d %%</source>

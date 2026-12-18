@@ -123,6 +123,17 @@ Tab "Tabs and rounds"
 
     0 = no pass mark: the player then shows no "passed" or "not passed".
 
+..  confval:: After the exam
+    :name: quiz-exam-review
+    :type: select
+    :default: Show all questions with their answers
+
+    What learners see at the end of an exam besides the grade, which
+    is always shown: all questions with their answers and explanations,
+    only the questions answered right, or no questions. Questions that
+    are not shown are not sent to the browser. An exam that does not
+    show everything says so on its start screen.
+
 ..  _quiz-access:
 
 Tab "Who plays"

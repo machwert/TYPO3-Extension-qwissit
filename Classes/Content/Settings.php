@@ -72,6 +72,8 @@ final class Settings
             'examQuestions' => in_array($exam, self::EXAM, true) ? $exam : 30,
             'timeLimit' => max(0, min(600, (int)($flex['timeLimit'] ?? 0))),
             'pass' => max(0, min(100, (int)($flex['pass'] ?? 80))),
+            // What the exam shows at its end besides the grade: every question, only the ones answered right, none.
+            'examReview' => in_array((string)($flex['examReview'] ?? ''), \Makewert\Qwissit\Local\Engine::REVIEWS, true) ? (string)$flex['examReview'] : 'all',
             'guests' => $bool($flex['guests'] ?? null, false),
             'loginPage' => max(0, (int)($flex['loginPage'] ?? 0)),
             'lang' => '',
@@ -184,7 +186,7 @@ final class Settings
                 'questions' => $settings['examQuestions'],
                 'time_limit' => $settings['timeLimit'],
                 'pausable' => false,
-                'review' => 'all',
+                'review' => (string)($settings['examReview'] ?? 'all'),
             ];
         }
         return $target + ['mode' => 'level', 'level' => $mode, 'questions' => $settings['questions']];

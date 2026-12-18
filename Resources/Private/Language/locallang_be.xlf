@@ -84,17 +84,20 @@
 			<trans-unit id="flex.timeLimit" resname="flex.timeLimit">
 				<source>Time limit of the exam in minutes (0 = none)</source>
 			</trans-unit>
+			<trans-unit id="flex.examReview" resname="flex.examReview">
+				<source>After the exam (the grade is always shown)</source>
+			</trans-unit>
+			<trans-unit id="flex.examReview.all" resname="flex.examReview.all">
+				<source>Show all questions with their answers</source>
+			</trans-unit>
+			<trans-unit id="flex.examReview.right" resname="flex.examReview.right">
+				<source>Show only the questions answered right</source>
+			</trans-unit>
+			<trans-unit id="flex.examReview.none" resname="flex.examReview.none">
+				<source>Show no questions</source>
+			</trans-unit>
 			<trans-unit id="flex.pass" resname="flex.pass">
 				<source>Passed from percent (0 = no pass mark)</source>
-			</trans-unit>
-			<trans-unit id="conf.accentColor" resname="conf.accentColor">
-				<source>Accent colour: buttons "Start round" and "New round", active tab, circle of a passed course</source>
-			</trans-unit>
-			<trans-unit id="conf.mainColor" resname="conf.mainColor">
-				<source>Main colour: circles of the courses (empty = the colour of the set)</source>
-			</trans-unit>
-			<trans-unit id="conf.tileColor" resname="conf.tileColor">
-				<source>Tile colour of my own instead of the colour of each set (empty = colour of each set)</source>
 			</trans-unit>
 			<trans-unit id="flex.sheet.display" resname="flex.sheet.display">
 				<source>Display</source>

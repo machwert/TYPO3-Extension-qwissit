@@ -7,6 +7,23 @@ Changelog
 Two lines with the same features: 2.x for TYPO3 12.4–14, 1.x for TYPO3
 11.5 (2.1.0 = 1.1.0).
 
+2.5.1 / 1.5.1
+=============
+
+Released on 18 December 2026.
+
+*   The colours moved from the extension configuration to
+    :guilabel:`Settings > Display > Colours`, per site; colours set
+    before are kept (see :ref:`extension-configuration`).
+*   New field :guilabel:`After the exam` of the element: all questions
+    with their answers, only the ones answered right, or none (see
+    :ref:`editor`).
+*   :guilabel:`Data of a person` is a list now: all frontend users with
+    results, with a search field; a click shows the results of the
+    person. Deleting asks first. A name or an e-mail address no longer
+    appears in an address (see :ref:`privacy-person`).
+*   The text for the privacy policy moved to :guilabel:`Settings`.
+
 2.5.0 / 1.5.0
 =============
 
